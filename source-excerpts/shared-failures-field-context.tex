@@ -1,0 +1,499 @@
+\section{One experiment, three reports}\label{sec:experiment20}
+
+Take the fields
+\[
+                F=\Q_5(\sqrt{5}),\qquad F'=\Q_5(\sqrt{10}).
+\]
+Both have residue cardinality five and ramification index two.
+If one contained both square roots its residue field would
+contain a square root of $2$. Yet every operator in (H), with
+all its integral central specializations, is the same for
+these two fields. Its definition uses only the residue
+cardinality. Theorem~\ref{thm:read19} exhausts the information
+about the field in that experiment.
+
+Now take two elements $x,y$ of a finite congruence quotient
+in the same group $\GL_2$. Ask a representation $\rho$ whether
+the operator
+\[
+            D_\rho(x,y)=\rho(x)\rho(y)-\rho(y)\rho(x)
+\]
+is singular. For every pair keep the number of failures among
+representations of each dimension. The reports for the two
+fields above agree at every depth. Change just the counting
+rule. For two pairs with a common first input, count how many
+representations fail on both. Already at depth three the two
+fields separate.
+
+\subsection{Exactly what is supplied}
+
+Let $F$ be any nonarchimedean local field with finite residue
+field, in either characteristic. Write $\mathfrak o$ for its
+valuation ring, $\mathfrak p=(\pi)$, $q=|\mathfrak o/\mathfrak p|$,
+$p$ for the residue characteristic and $E=v_F(p)$ with
+$E=\infty$ in equal characteristic. For $s\ge1$ put
+\[
+ K_j=1+\mathfrak p^j M_2(\mathfrak o),\quad
+ G_s=K_s/K_{3s},\quad R=R_s=\mathfrak o/\mathfrak p^s .
+\]
+The inputs are anonymous elements of one set $X$ in bijection
+with $G_s$. The observer knows $s$ and receives no multiplication
+table, matrices, uniformizer, ring coordinates or identification
+between levels. A common permutation of $X$ may be applied
+to all argument places.
+
+Take one representative of each irreducible of $G_s$ over an
+algebraically closed field of characteristic different from $p$,
+including characteristic zero. Write $b_\rho(x,y)=1$ for
+singularity and zero otherwise. Consider three alternative
+reports
+\[
+\begin{aligned}
+ B(x,y)&=\min_\rho b_\rho(x,y),\\
+ N_d(x,y)&=\sum_{\dim\rho=d} b_\rho(x,y),\\
+ J(x;y,z)&=\sum_{\dim\rho=d_{\max}} b_\rho(x,y)b_\rho(x,z).
+\end{aligned}
+\]
+The second includes all occurring dimensions. Counts are
+ordinary integers. The third is one table including $y=z$.
+
+\begin{theorem}[The field in shared failures]\label{thm:main20}
+At fixed depth $s$ the following are complete invariants of
+the respective reports up to simultaneous relabelling.
+\[
+\begin{array}{ll}
+\text{Report}&\text{Complete invariant}\\ \hline
+ B & q\\
+ (N_d)_d & q,\ \min(E,s)\\
+ J & R_s\text{ up to ring isomorphism}
+\end{array}
+\]
+Even the Boolean relation $J(x;y,z)=J(x;y,y)$ suffices for
+the last line. All levels of this relation determine the
+topological field. In mixed characteristic one level
+$s>E+2E v_p(E)$ suffices. All levels of the second report
+together determine exactly $q$ and $E$.
+\end{theorem}
+
+We prove both directions of each classification below.
+In the third line the recoverable ring generally has zero
+divisors. Reconstructing only the geometry over its residue
+field would miss the point of the experiment.
+
+\paragraph{Where the data live.}
+The quotient acts by right translations on the smooth
+permutation object $k[\GL_2(F)/K_{3s}]$, using inverses for
+a left action. This is defined since $K_s$ normalizes $K_{3s}$.
+The orbit of the identity coset carries the regular representation
+of $G_s$. Thus its group algebra is a faithful subalgebra of
+the operators commuting with the left smooth action. Its
+simple modules all occur by semisimplicity since $G_s$ is a
+$p$-group. These are the irreducibles used here. They need
+not extend to $\GL_2(F)$. The experiment requires the choice
+of congruence translations in the smooth category.
+
+\subsection{The integral commutator}
+
+Modulo $K_{3s}$ one has
+\[
+ [1+\pi^s A,1+\pi^s C]=1+\pi^{2s}(AC-CA),
+ \qquad [x,y]=xyx^{-1}y^{-1}.
+\]
+All omitted terms contain three factors of level $s$.
+Both $K_s/K_{2s}$ and the central subgroup $K_{2s}/K_{3s}$
+identify additively with $M_2(R)$. Quotient the former by
+the scalars to get $V=M_2(R)/R I\simeq R^3$. In the basis
+$E_{11},E_{12},E_{21}$ modulo scalars the three brackets in
+increasing order are
+\[
+                     E_{12},\quad -E_{21},\quad E_{11}-E_{22}.
+\]
+They freely span the trace-zero submodule in the latter copy,
+even when the last vector reduces to a scalar. Thus the
+commutator identifies with
+\[
+             V\times V\longrightarrow W=\bigwedge^2_R V,
+                    \qquad (a,b)\longmapsto a\wedge b ,
+\]
+where $W$ identifies with the derived subgroup. A vector
+wedging to zero with every basis vector is zero. Consequently
+$V=G_s/Z(G_s)$, $|G_s|=q^{8s}$, $|Z(G_s)|=q^{5s}$ and
+$|W|=q^{3s}$. Denote the image of $x$ by $\bar x$.
+
+On an irreducible the commutator acts by a scalar
+$\chi_\rho(\bar x\wedge\bar y)$ for a character of $W$.
+Thus $D_\rho$ is the invertible $\rho(y)\rho(x)$ multiplied
+by this scalar minus one. It is either zero or invertible.
+Every character of $W$ occurs by restriction of the regular
+representation. In particular
+\[
+                B(x,y)=1\quad\Longleftrightarrow\quad
+                          \bar x\wedge\bar y=0 .
+\]
+
+
+\section{What separate counts forget}\label{sec:counts20}
+
+For $v$ in a free $R$-module write $\nu(v)$ for the largest
+$t\le s$ with $v\in\pi^t R^m$. We first show that the array
+$t(x,y)=\nu(\bar x\wedge\bar y)$ up to simultaneous permutation
+depends only on $q,s$.
+
+A nonzero $a\in V$ with $\nu(a)=i$ is $\pi^i$ times a
+primitive vector modulo $\pi^{s-i}$. Primitive means having
+a unit coordinate. The direction of $a$ is the rank-one direct
+summand spanned by that vector over $R_{s-i}$. There are
+$q^2+q+1$ directions over $R_1$. Each has $q^2$ children
+at each lifting step, by normalizing a unit coordinate to
+one and lifting the other two freely. At level $h$ a direction
+has $q^h-q^{h-1}$ distinct primitive generators. These data
+describe the set $V$ by a rooted tree with the indicated
+numbers of copies at its vertices and a separate zero.
+
+If $\nu(a)=i,\nu(b)=j$ and the directions agree down to a
+common length $c$ (zero if they differ over the residue field),
+then
+\[
+                         \nu(a\wedge b)=\min(s,i+j+c).
+\]
+Indeed two primitive vectors are proportional modulo $\pi^h$
+if and only if their wedge vanishes there, by normalizing a
+unit coordinate. Only $h\le s-i-j$ need be tested. Zero inputs
+give $s$. Copy every vector $q^{5s}$ times to pass from $V$
+to $X$. This proves the assertion simultaneously for every
+pair. In particular $q$ suffices for $B$ and is read from $|X|$.
+
+\subsection{The dimension of the representation that failed}
+
+A character of $W$ has conductor $k$ if $k$ is the least
+nonnegative integer for which it is trivial on $\pi^k W$. Put
+\[
+ A_k(t)=q^{3k}p^{-c_k(t)},\qquad
+ c_k(t)=
+ \begin{cases}
+ 0&t\ge k,\\
+ \lceil(k-t)/E\rceil&t<k,\ E<\infty,\\
+ 1&t<k,\ E=\infty .
+ \end{cases}
+\]
+Set $A_{-1}=0$.
+
+\begin{lemma}[Individual failure counts]\label{lem:count20}
+The dimensions are $q^k$ for $0\le k\le s$, and
+\[
+ N_{q^k}(x,y)=q^{5s-2k}
+              \big(A_k(t(x,y))-A_{k-1}(t(x,y))\big).
+\]
+Each character of $W$ of conductor $k$ occurs on exactly
+$q^{5s-2k}$ distinct irreducibles, all of dimension $q^k$.
+\end{lemma}
+\begin{proof}
+For $\nu(w)=t$ the additive order of $w$ modulo $\pi^k W$
+is $p^{c_k(t)}$. Thus $A_k(t)$ counts the characters of
+conductor at most $k$ killing $w$, by finite abelian duality.
+
+We recall the elementary class-two calculation. For $k>0$
+choose an additive character $\psi$ on $R_k$ nontrivial on
+its smallest nonzero ideal, by extension from that ideal.
+The map $a\mapsto\psi(a\,\cdot)$ is injective since every
+nonzero ideal contains the smallest one. Counting makes it
+bijective. A character of conductor $k$ on $W$ is therefore
+$\psi$ applied to a primitive linear form on $W/\pi^kW$.
+Its alternating pairing on $V$ has radical of size $q^{3s-2k}$.
+Indeed over $R_k$ split off a unit entry of the alternating
+matrix and subtract multiples of the corresponding two vectors
+from the third to make it orthogonal to both. The remaining
+line is the radical. For the character pairing the same
+conclusion follows by varying the test vector through its
+scalar multiples. For $k=0$ the entire space is the radical.
+
+Write $Z_0=Z(G_s)$. There are $|Z_0/W|=q^{2s}$ extensions
+of the character to $Z_0$. Fix one. The corresponding central
+summand of the group algebra has a basis of units indexed by
+$V$, obtained by projecting coset representatives. Two units
+commute up to their character pairing. Conjugation by the
+units shows that the centre is precisely the span of the
+radical units. This centre is split semisimple and the summand
+is free over it with basis indexed by the cosets of the
+radical. Thus each simple matrix factor has dimension
+$|V|/|\mathrm{radical}|=q^{2k}$ and there are $q^{3s-2k}$
+such factors per extension. Multiplying proves the lemma.
+\end{proof}
+
+The tree and the formula prove sufficiency of $q,\min(E,s)$.
+For the converse recover the additive order of
+$w=\bar x\wedge\bar y$ by
+\[
+ \frac{\sum_d d^2 N_d(x,y)}{|G_s|}
+             =\frac{1}{\operatorname{ord}_{+}(w)} .
+\]
+The numerator is the nullity of the difference of the two
+translations in the regular representation. Translation by
+the commutator has cycles of length $\operatorname{ord}_{+}(w)$.
+In particular one can recognize commuting pairs. For
+$\nu(\bar x)=i$ the fraction of $y$ commuting with $x$
+is $q^{-2(s-i)}$, by taking a primitive lift to the first
+basis vector. Thus $i$ is observable. The largest additive
+order as $y$ varies for this $x$ is the exponent of $R_{s-i}$,
+attained on a complementary basis vector for $i<s$. The
+largest $h=s-i$ in $[1,s]$ for which this maximum is $p$
+is $\min(E,s)$. This proves the second line of
+Theorem~\ref{thm:main20}. The same classification holds for
+the single nullity table of the regular representation.
+
+
+\section{Reconstructing the ring from simultaneous failures}\label{sec:joint20}
+
+For the rest of the reconstruction retain just the relation
+\[
+             I(x;y,z)\quad\Longleftrightarrow\quad
+                         J(x;y,z)=J(x;y,y).
+\]
+This says that every representation of maximum dimension
+failing on $(x,y)$ fails also on $(x,z)$. It discards the
+numbers of failures and all representation labels.
+
+\begin{lemma}[A cyclic subgroup test]\label{lem:cyclic20}
+Put $w=\bar x\wedge\bar y$ and $w'=\bar x\wedge\bar z$. Then
+\[
+                  I(x;y,z)\quad\Longleftrightarrow\quad
+                           w'\in\Z w\subset W .
+\]
+Here $\Z w$ is the additive cyclic subgroup. In general it
+is smaller than $Rw$.
+\end{lemma}
+\begin{proof}
+The forward problem is whether the characters of full
+conductor killing $w$ separate $W/\Z w$. Without the
+conductor restriction this is finite abelian duality.
+There is a character of full conductor killing $w$.
+Indeed $w$ lies in a coordinate line after a change of
+basis, by dividing out its content and completing a
+primitive vector. Use a primitive character on a different
+coordinate. This works also for $w=0$.
+
+If $w'\notin\Z w$, choose a character killing $w$ and
+detecting $w'$. If it has smaller conductor, take the
+full-conductor character just constructed. Either that
+character detects $w'$ already, or multiplying the two
+characters gives one of full conductor detecting $w'$.
+In the latter case restrict to $\pi^{s-1}W$ to see the
+conductor. Apply Lemma~\ref{lem:count20}. The reverse
+implication follows from additivity.
+\end{proof}
+
+\subsection{From cyclic subgroups to lines}
+
+The following construction uses only the relation on $X$.
+First $I(x;x,y)$ is exactly commutation. Write $C(x)$ for
+the set of inputs commuting with $x$. Universal commuters
+form the subset $Z_0$. Inputs minimizing $|C(x)|$ are exactly
+those with $\bar x$ primitive, by the fraction computed above.
+For such an input $C(x)$ is the full preimage of $R\bar x$.
+Identify equal such sets. The resulting points are precisely
+the free rank-one summands of $R^3$.
+
+Call two points distant if their sets meet only in $Z_0$.
+This holds exactly when their reductions are distinct
+projective points over the residue field. Independent
+reductions extend to a basis, proving one direction.
+Proportional reductions give a common nonzero vector after
+scaling and multiplying by $\pi^{s-1}$, proving the other.
+
+For distant $x,y$ declare a point represented by $z$ to be
+on their line if
+\[
+                  \exists\,y'\in C(y)\qquad I(x;y',z).
+                                                               \tag{L}\label{eq:line20}
+\]
+The test is independent of representatives. To see this,
+complete $a=\bar x,b=\bar y$ to a basis $a,b,c$.
+As $y'$ varies, $a\wedge\bar y'$ runs over $R(a\wedge b)$.
+The union of the additive cyclic subgroups of its elements
+is that whole module. Thus (L) tests precisely that the
+$c$-coordinate of $\bar z$ is zero. We have recovered the
+points of every free rank-two summand, since each such
+summand has a basis extending to one of $R^3$.
+
+This is the step at which using the same representation
+twice matters. The separate totals tell how many characters
+annihilate a wedge. They do not say whether the characters
+annihilating another wedge include them. Quantifying over
+$C(y)$ converts that inclusion into a test of linear dependence
+over the unknown ring.
+
+\subsection{Coordinates without division by a nonunit}
+
+The incidence structure just obtained is the projective
+Hjelmslev plane over the finite chain ring $R$. For background
+on this geometry see \cite{Kreuzer20}. We spell out the
+classical coordinatization here to specify the predicates
+needed over very small residue fields.
+
+Choose one recovered line $H$ as infinity. Keep as affine
+points those distant from every point of $H$. In coordinates
+taking $H$ to the last-coordinate-zero plane these are exactly
+the points $[u:v:1]$. Indeed if the last coordinate is a
+nonunit the reduction lies on the reduced line, where every
+point lifts to $H$. Through an affine point and a point of
+$H$ there is a unique recovered line, since they are distant.
+This specifies parallels by their common point at infinity.
+
+Choose an affine origin $O$, two distant directions on $H$,
+and one point on each axis distant from $O$. After a change
+of basis and scaling by units these data are $(0,0)$, the
+horizontal and vertical directions, and $(1,0),(0,1)$.
+Intersections of a horizontal and vertical line identify the
+affine chart with the product of the axes. The line through
+$O$ and $(1,1)$ transfers coordinates between them. Use the
+horizontal axis as the set of scalars.
+
+For inputs $a,b$ the parallel to this diagonal through $(a,0)$
+meets the horizontal through $(0,b)$ at $(a+b,b)$. Read its
+first coordinate. The line through $O$ and $(1,b)$ meets the
+vertical through $(a,0)$ at $(a,ab)$. Read its second
+coordinate. These constructions use only intersections with
+unit determinant. They work for zero divisors and in residue
+characteristic two. Any allowed choice of frame gives the
+original ring up to isomorphism.
+
+Conversely a ring isomorphism identifies $V$, $W$ and the
+wedge operation, and hence the full-conductor characters.
+By Lemma~\ref{lem:count20} each such character contributes
+the same $q^{3s}$ copies. An arbitrary bijection on the
+$q^{5s}$ lifts of each vector now matches the whole $J$
+table. This proves the third classification, including
+the sufficiency of the Boolean relation alone.
+
+\subsection{Two other ways of supplying the shared information}
+
+The count over all dimensions works as well, since all
+characters separate the cyclic quotient in
+Lemma~\ref{lem:cyclic20}. One can even stay inside the regular
+representation. There the kernel for $(x,y)$ consists of
+functions invariant under the cyclic commutator subgroup.
+Inclusion into the kernel for $(x,z)$ tests exactly the
+same relation, by using the indicator of the first subgroup
+for necessity. Thus one may report just whether stacking
+a second operator below the first decreases its nullity.
+No decomposition into irreducibles is needed.
+
+There is also a different experiment with three group inputs.
+Ask whether $D_\rho(x,yz^{-1})$ is singular on every
+irreducible. The group operation here is performed by the
+experimenter. The observer receives only the resulting
+ternary relation. It tests
+$\bar x\wedge(\bar y-\bar z)=0$. Two inputs representing
+the same vector can be identified by requiring this for
+every $x$. The zero vector is the unique universal first
+input in the quotient. Primitive first inputs minimize
+the size of the class of zero. Each such input specifies
+all parallel translates of its direction. Choose two
+directions meeting only in zero and two axis points
+generating them. Taking all translates of one axis through
+points of the other produces a free affine plane.
+The preceding diagonal and slope constructions recover $R$
+again. This experiment supplies a comparison inside the
+input in place of a comparison of the two kernels.
+
+
+\section{How many congruence levels suffice?}\label{sec:bound20}
+
+The passage from a truncated valuation ring to the valued
+field is classical. For more general lifting and reconstruction
+results see J. Lee and W. Lee \cite{Lee20}. Here is an
+elementary bound sufficient for this experiment. We do not
+claim optimality in wild ramification.
+
+\begin{proposition}[A stopping rule]\label{prop:stop20}
+Suppose $F$ has mixed characteristic. Recover $R_s$ and test
+whether $p$ is nonzero in it. Once nonzero, its order in the
+maximal-ideal filtration is $E$. If
+\[
+                       s>E+2E v_p(E),
+\]
+then any local field giving the same report $I$ at that
+level is isomorphic to $F$ as a valued field.
+\end{proposition}
+\begin{proof}
+Any competitor $F'$ has the same residue field and absolute
+ramification index, since $s>E$. Identify the maximal
+unramified subfields via the residue isomorphism. The given
+truncated ring isomorphism agrees on their integers modulo
+the truncation. Indeed it preserves the unique lifts of
+the residue elements satisfying $x^q=x$ by simple-root
+lifting, and these representatives give the successive
+$p$-adic digits in the unramified ring.
+
+For $E=1$ this already suffices. Otherwise take a uniformizer
+$\alpha$ of $F$ with Eisenstein polynomial $P$ of degree $E$
+over the unramified subfield. Lift the image of $\alpha$ to
+a uniformizer $\beta$ of $F'$. Then $v_{F'}(P(\beta))\ge s$.
+The nonzero terms in $P'(\beta)$ have valuations distinct
+modulo $E$, since the exponents range from zero to $E-1$
+and coefficient valuations are multiples of $E$. The leading
+term therefore gives the upper bound
+\[
+                  v_{F'}(P'(\beta))\le E-1+E v_p(E).
+\]
+Use the polynomial $P(\beta(1+T))/\beta^E$. It is integral
+by the Eisenstein divisibilities. Its value at zero has
+valuation at least $s-E$, and its derivative there has
+valuation at most $E v_p(E)$. The strict Hensel inequality
+gives a root in $F'$, hence an embedding of $F$ into $F'$.
+Their degrees over the unramified subfield agree.
+\end{proof}
+
+In particular no compatibility between labellings at different
+depths is required. If $p$ vanishes at every level the field
+has equal characteristic. It is then $\F_q((T))$, by taking
+the roots of $x^q=x$ as coefficient field and expanding in
+a uniformizer. This finishes Theorem~\ref{thm:main20}.
+Alternatively, isomorphisms at all finite levels give compatible
+ones by the finite branching argument on the tree of ring
+isomorphisms, since every isomorphism preserves all powers of
+the maximal ideal. Taking inverse limits and fraction fields
+recovers the topological field.
+
+\begin{corollary}[The first visible layer in tame ramification]
+\label{cor:first20}
+For a mixed characteristic field of absolute ramification
+index $E$ prime to $p$, level $E+1$ suffices. No level
+$s\le E$ distinguishes it from the equal characteristic
+field with the same residue field. No fixed finite level
+suffices uniformly over all local fields.
+\end{corollary}
+\begin{proof}
+For $s\le E$, $R_s$ has characteristic $p$. The roots of
+$x^q=x$ form a subfield mapping bijectively to the residue
+field, by Frobenius and simple-root lifting. Expansion in the
+uniformizer gives $R_s\simeq\F_q[T]/T^s$. This also holds in
+equal characteristic. Arbitrarily large $E$ occur by taking
+Eisenstein extensions. The upper bound is
+Proposition~\ref{prop:stop20}.
+\end{proof}
+
+Return to the opening example. In the truncated ring for
+$\Q_5(\sqrt{5})$ at $s=3$ one can solve $u^2=5$.
+In the ring for $\Q_5(\sqrt{10})$ such a solution would have
+order one. Write $u=\sqrt{10}\,v$. The equation forces
+$2\bar v^2=1$ in $\F_5$, which is impossible. Thus the
+experiment distinguishes these fields by a concrete sentence
+in its recovered arithmetic. At the previous level both
+rings were $\F_5[T]/T^2$.
+
+\paragraph{What the comparison says about the correspondence.}
+A comparison carrying the indicated smooth projective, the
+family of translation operators and their simultaneous kernel
+tests to another such family carries the truncated valuation
+ring as well. Preserving the dimensions of all the individual
+kernels, even separately in each representation dimension,
+does not have that consequence. The two fields just exhibited
+prove the distinction with the input set retained across all
+pairs at each depth. Whether a specified spectral construction
+singles out these operations intrinsically is a separate
+question. No such assertion is used here.
+
+
+\addtocontents{toc}{\protect\newpage}
+\part{Intrinsic translations and independent spectral reconstruction}

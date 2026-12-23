@@ -1,0 +1,1655 @@
+\section{A complete observation on cuspidal points}\label{sec:points22}
+
+Fix a nontrivial additive character $\psi$ of conductor zero
+(trivial on $\OO_F$ and nontrivial on $\mathfrak p^{-1}$).
+Use the same reciprocity and epsilon normalization on both sides,
+and put $T=q^{-s}$. For an irreducible supercuspidal $b$ of rank
+$n>1$ and a supercuspidal $c$ of rank $1\le r\le\lfloor n/2\rfloor$
+form the subset of the labelled punctured line
+\[
+ B_\psi(b,c)=\{T\in\C^\times:
+    1-\gamma(s,b\times c,\psi)\text{ is noninvertible in }\C\}.
+\]
+On the other side use irreducible Weil representations and the
+Artin gamma factor of their tensor product. On the smooth side use
+Rankin--Selberg factors. No ordering of the roots or multiplicities
+is recorded. The test uses the position of a failure, which is
+more informative than counting failures.
+
+\begin{theorem}[Recursive agreement]\label{thm:points22}
+Begin with reciprocity in rank one. In each higher rank match
+two cuspidal points if their sets $B_\psi$ agree against every
+already matched probe of the indicated ranks. This is the graph
+of a bijection. Central characters need not be marked separately.
+The bijection is independent of $\psi$, respects unramified twists
+and is natural under isomorphisms of local fields.
+\end{theorem}
+\begin{proof}
+For unequal ranks the preceding inertia argument kills both $L$-factors
+in the gamma quotient. The conductor $a$ of the tensor product is
+at least $nr$ by the same argument. Hence the spectral factor is
+$uT^a$ for $u\ne0$. The same form on the smooth side follows, for
+example, from the existence and factor compatibility of the classical
+cuspidal correspondence \cite{HT21,Henniart21}. We use this deep
+input also for existence of partners and exhaustion in each rank.
+Now $a=|B_\psi|$ and $u=t^{-a}$ for any $t\in B_\psi$.
+Thus agreement implies equality of the gamma functions. In particular
+the rank-one twists give equality of central characters for two
+smooth candidates (the rank-one implication recalled in
+\cite[Introduction]{JL22}). The local converse theorem
+\cite[Theorem 1.3]{JL22}, with multiplicativity to pass from
+supercuspidal to generic probes, gives equality of the candidates.
+Equivalently one can first twist both by the same real power of
+$\nu$ to make their common central character unitary. Each smooth
+probe is present by induction. Applying this argument to the
+classical partners proves both directions of uniqueness.
+
+The classical graph works for every such $\psi$. Transport of the
+tests along a field isomorphism transports this graph by uniqueness.
+Twisting the first entry by the unramified character of value $z$
+on a uniformizer replaces $T$ by $zT$ on both sides. This proves
+the equivariance directly.
+\end{proof}
+
+In particular an unramified self-twist can be read off without
+a chosen origin on the line. Its group is the common rotational
+stabilizer of the tests, hence has order the gcd of their
+cardinalities for fixed $b$ and varying $c$ when $n>1$. In rank
+one the order is one. In the example of Proposition~\ref{prop:invisible22}
+the trivial probe gives three roots, and the sign change moves
+all three.
+
+\begin{remark}
+The theorem is a characterization using a converse theorem, not
+a local existence proof. It does not reduce the number of probes
+to a fixed finite list. It explains exactly how the phase lost
+by conductor comparison can be retained using a failure test.
+The rest of the argument about maps can also be read conditionally
+on any given equivariant identification of the cuspidal lines.
+\end{remark}
+
+\section{The category defined by one monodromy arrow}\label{sec:orders22}
+
+Fix a finite multiset of unramified twist lines of irreducible
+Weil representations. Index the distinct lines by $i$ and their
+multiplicities by $m_i$. Their weighted sum of dimensions is $n$.
+A line $T_i$ is a torsor under $\C^\times/\mu_{f_i}$, with
+$f_i=f(b_i)$ at any of its points. Choosing an origin makes
+$x=z^{f_i}$ a coordinate, where $z$ is the unramified twist.
+Translation by $\nu$ acts by $Q_i^{-1}$ with $Q_i=q^{f_i}$.
+Form the ordered and unordered spaces and their rings
+\[
+ Y=\prod_i T_i^{m_i},\qquad X=Y/\mathfrak S,\qquad
+ \mathfrak S=\prod_i S_{m_i},\qquad A=\OO(Y),\quad Z=A^{\mathfrak S}.
+\]
+Write $d=|\mathfrak S|$. By symmetric polynomials, $Z$ is a
+localization of a polynomial ring and $A$ is free of rank $d$
+over $Z$ (invert the last elementary symmetric functions).
+Orders within each line are recorded independently.
+
+There is one irreducible divisor $E_i$ for each $m_i\ge2$ on which
+a pair $b,\nu b$ occurs. Indeed it is the finite image of the
+torus cut out by $x_{i1}=Q_i x_{i2}$. Generically there is just
+one such pair and the entries are distinct within each line.
+By the Weil--Deligne relation
+$r(w)Nr(w)^{-1}=\nu(w)N$ there is one possible nonzero arrow,
+up to scalar, from $b$ to $\nu b$. The initial sums in an ordering
+are stable under this arrow precisely when the target comes first.
+Thus inside $A\otimes_Z\kappa(E_i)$ there is a subspace $U_i$
+of functions supported on those sheets. The condition descends
+from a splitting field since it is invariant under permutations
+of the geometric points induced by field automorphisms. Equivalently
+it is the image of multiplication by
+\[
+ D_i=\prod_{j<k}(x_{ij}-Q_i x_{ik}).
+\]
+At a generic point of $E_i$ a single factor vanishes to order one
+on each excluded sheet. The cover is étale there. Equal entries,
+by contrast, ramify the cover and impose no such arrow.
+
+\begin{definition}[The spectral category]\label{def:flag22}
+A bundle with subspaces here means a finite projective $Z$-module
+with a specified subspace at the generic point of each $E_i$.
+Maps are $Z$-linear maps preserving the subspaces. Let
+$\mathcal P_X$ consist of direct summands of finite sums of
+$\mathcal A=(A,(U_i))$ in this category. Set
+\[
+ H_X=\End(\mathcal A),\qquad
+ \mathcal C_X=\operatorname{Fun}_{\C,\mathrm{add}}
+         (\mathcal P_X^{\mathrm{op}},\mathrm{Vect}_{\C}).
+\]
+Take a small skeleton as needed. Evaluation at $\mathcal A$
+identifies $\mathcal C_X$ with all right $H_X$-modules.
+Use the product over all such $X$ for rank $n$.
+\end{definition}
+
+In particular one specifies neither a category at a multiple collision
+nor any relations among intertwiners. The use of summands is a real
+restriction. The theorem below concerns this specified completion,
+not arbitrary bundles with extra subspaces and not all sheaves on
+the parameter stack. For comparison, affine Hecke algebras on the
+parameter side and the block comparison for general linear groups
+are already available in \cite[Section 5.1]{AMS22}. The description
+by preservation of lattices is related to \cite{GKV18} and
+Theorem~\ref{thm:conductor18}. Our problem is to derive the actual
+comparison functor from the two measurements, determine why the
+first power of a wall equation suffices, and classify the remaining
+choices of functor.
+
+\begin{lemma}[Local form]\label{lem:lattice22}
+$H_X$ is a reflexive $Z$-module. Away from the indicated divisors
+it is the full endomorphism algebra. At the generic point of $E_i$
+it is, in a basis lifting the subspace first, the order
+\[
+ \begin{pmatrix}
+ M_h(R)&M_h(R)\\ tM_h(R)&M_h(R)
+ \end{pmatrix},\qquad h=d/2,\quad R=Z_{E_i},
+\]
+where $t$ generates the maximal ideal. Its centre is $Z$.
+\end{lemma}
+\begin{proof}
+Inside the generic matrix algebra take the intersection of the
+specified lattices at height one and the full integral matrices
+elsewhere. Normality gives entries in $Z$ and the remaining
+conditions are exactly the definition. Localization at a prime
+of height one gives the asserted lattice, since the conditions
+at the finitely many other walls can be cleared by a product
+of their equations. The intersection description gives reflexivity
+by the height-one criterion. The centre consists of scalars
+integral at every height-one prime.
+\end{proof}
+
+\section{Recovering every map from the generic subspaces}\label{sec:maps22}
+
+Let $\mathcal B$ be the complex smooth Bernstein block specified
+by the corresponding supercuspidal lines of
+Theorem~\ref{thm:points22}. Its centre is identified with $Z$
+by the Bernstein description. Let $W$ denote the block projection
+of compact induction of a nondegenerate character of the lower
+unitriangular group, obtained from $\psi$ on the simple roots.
+For a compact projective $V$ of this block set
+\[
+ \Phi(V)=\Hom_{G_n}(W,V).
+\]
+At an ordinary closed point $s$ of a wall with distinct entries
+and just the one linked pair, write $V_s=V/\mathfrak m_s V$.
+Measure the subspace
+\[
+ \Hom(W,\operatorname{soc}V_s)\ \subset\ \Hom(W,V_s).
+ \tag{S}\label{eq:soc22}
+\]
+Here the socle is the sum of the simple subobjects. We will show
+that these measurements specify a unique rational subspace along
+the wall. A map acts by postcomposition.
+
+\begin{theorem}[Completeness on maps]\label{thm:maps22}
+The modules $\Phi(V)$ are finite projective over $Z$ and
+\eqref{eq:soc22} gives them generic subspaces as in
+Definition~\ref{def:flag22}. This functor identifies the compact
+projectives of $\mathcal B$ with $\mathcal P_X$. In particular
+\[
+ \Hom_{\mathcal B}(V,V')\ \xrightarrow{\ \sim\ }\
+ \{a\in\Hom_Z(\Phi V,\Phi V'):\ a(U_i(V))\subset U_i(V')
+ \text{ for every }i\}.
+\]
+There is a resulting exact equivalence
+$\mathcal B\simeq\mathcal C_X$ on arbitrary smooth objects,
+including the maps and extension groups at every central support.
+\end{theorem}
+
+\subsection{The projectives used to test the assertion}
+
+We recall the representation-theoretic inputs explicitly. We
+use normalized induction from upper standard parabolics, first
+adjunction with the upper Jacquet functor on the source and second
+adjunction with the lower Jacquet functor on the target. We use
+the geometric lemma, cuspidal support, and the linked-segment
+theorems of Bernstein--Zelevinsky and Zelevinsky
+\cite{BZ22,Z22,BK22}. In particular a product of cuspidals
+with no linked pair is irreducible, including at repetitions.
+We use finite generation in each block and projectivity of the
+Gelfand--Graev representation as in
+\cite[proof of Theorem 3.4 and Corollary 8.6]{CS22}.
+For a simple $\pi$, $\Hom(W,\pi)$ has dimension one for a
+generic $\pi$ and zero otherwise, by admissible duality,
+induction reciprocity on the dual, and Whittaker uniqueness.
+The Jacquet formula of Bushnell--Henniart
+\cite[Theorem 3.10]{Mat22}, with upper and lower exchanged,
+gives the corresponding compact Whittaker object on a Levi
+after projection to the specified Levi component.
+
+Let $M$ be the Levi with one factor per entry in the ordered list,
+grouping like lines together initially. Let $W_M$ be the external
+product of the corresponding cuspidal block Whittaker objects.
+The cuspidal block in one slot is Morita equivalent to its Laurent
+centre by the cuspidal type theorem \cite{BK22}. In that model
+the compact projective Whittaker object has fibre rank one
+everywhere since all supercuspidals are generic, and is free of
+rank one over the Laurent ring. Thus $W_M$ is a generator with
+endomorphisms $A$, identified by the centre without choosing
+trivializations. Its specialization at an ordered point is the
+external product of the corresponding cuspidals. Put
+\[
+ P=i_M^{G_n}W_M,\qquad B=\End_{\mathcal B}(P).
+\]
+
+\begin{lemma}\label{lem:generator22}
+$P$ is a compact projective generator. The action of $A$ by
+induction identifies $\Phi(P)$ with the regular $A$-module.
+Moreover $B$ is free of rank $d$ for postcomposition by $A$
+and free of rank $d^2$ over $Z$.
+\end{lemma}
+\begin{proof}
+The opposite Jacquet functor is exact and commutes with sums,
+giving compact projectivity by second adjunction. Every simple
+is a quotient of a cuspidal induction in some order. Entries of
+distinct lines can be interchanged by isomorphisms, so the orders
+on $Y$ suffice. These inductions are quotients of $P$. To see
+generation, a nonzero smooth object contains a nonzero cyclic
+subobject, which has a simple quotient. Projectivity lifts a
+nonzero map to that subobject.
+
+First adjunction and the Jacquet formula identify
+$\Hom(W,P)$ with $\End_M(W_M)=A$, compatibly with postcomposition.
+For $B$ use $\Hom_M(r_M P,W_M)$ with the upper Jacquet functor.
+Project $r_M P$ to the selected Levi block. In the geometric
+lemma every cut through a cuspidal slot vanishes by cuspidality
+(the whole cuspidal block has zero proper Jacquet modules).
+The surviving arrays permute whole slots, since the input and
+output have the same number of nonempty slots. Projection
+keeps exactly the permutations within lines. Each of these $d$
+pieces is isomorphic to $W_M$ and projective, so the filtration
+splits. Applying $\Hom_M(-,W_M)$ proves the ranks. The restriction
+of the $A$-action to $Z$ is the central action by the support
+map for induction.
+\end{proof}
+
+\subsection{Determining the image before measuring its thickness}
+
+Postcomposition defines
+$\lambda:B\longrightarrow\End_Z(A)$. Both sides are free of
+the same finite rank. At a closed point $s$, the endomorphisms
+of $P_s$ are $B_s=B\otimes_Z\kappa(s)$, and
+$\Hom(W,P_s)=A_s$. Indeed the central ideal is finitely generated,
+and applying either projective Hom functor to the presentation
+by its generators gives precisely these quotients. Also $P_s$
+generates the category with that central character.
+
+If there is no link, take the irreducible induction $\pi$ at
+any ordering. By second adjunction and the geometric lemma
+$\dim\Hom(P,\pi)=d$. Each permutation surviving projection
+contributes one, even if some entries coincide. This simple
+right $B_s$-module forces $B_s$ to surject onto a full matrix
+algebra of dimension $d^2$ by Burnside's theorem. Equality of
+dimensions gives an isomorphism. Its unital action on $A_s$ of
+dimension $d$ is therefore the full endomorphism algebra.
+This proves generic injectivity, hence injectivity over $Z$,
+and equality off the walls by the determinant criterion. In
+particular the branch locus of the ordered cover entails no
+extra restriction.
+
+Now take $s$ as in \eqref{eq:soc22}. The idempotents of $A_s$
+split $P_s$ as the sum of the ordered inductions $I_\alpha$.
+There are two kinds. If the target $\nu b$ precedes $b$, the
+generic constituent $g$ is the simple socle and the other
+constituent $l$ is the simple quotient. In the opposite order
+the roles are reversed. These extensions are nonsplit. Indeed
+one can move all other entries away by unlinked interchanges.
+For the pair this is the two-segment theorem with upper induction
+(the decreasing pair has the generalized Steinberg submodule).
+Inducing the other entries preserves the two irreducible factors
+by the unlinked criterion and its multisegment version, or by
+the classification at this support. For clarity, the merged
+segment times the remaining entries is irreducible. The other
+quotient occurs by the standard module theorem, and there are
+only two multisegments. The ordered induction has endomorphism
+dimension one by the geometric lemma and adjunction, since
+the cuspidals are distinct. Its cuspidal Jacquet module has
+each ordering once, so neither simple can occur twice. This
+also proves nonsplitting. The merged segment is generic and
+the induction has Whittaker dimension one. This verifies the
+stated orientation.
+
+Consequently \eqref{eq:soc22} for $P$ is exactly the indicated
+sum of sheets. Preservation on this dense open of closed points
+implies preservation over $\kappa(E_i)$, so $\lambda(B)\subset H_X$.
+We must still distinguish a simple zero from a higher order zero.
+No computation with just the two simple constituents can do that.
+
+\subsection{A homological test of the order of vanishing}
+
+\begin{lemma}[Thickness]\label{lem:thick22}
+Let $R$ be a discrete valuation ring with uniformizer $t$.
+For an integer $a\ge1$ the order
+\[
+ \Lambda_a=\begin{pmatrix}R&R\\t^aR&R\end{pmatrix}
+\]
+can have finite global dimension only for $a=1$.
+\end{lemma}
+\begin{proof}
+As left modules write $L_j=(R,t^jR)^{\mathrm t}$ for $0\le j\le a$.
+The columns $L_a,L_0$ are projective. For $0<j<a$, addition gives
+\[
+ 0\longrightarrow t^jL_{a-j}\longrightarrow
+ L_a\oplus t^j L_0\longrightarrow L_j\longrightarrow0
+\]
+by taking the intersection with opposite signs. The radical has
+entries $(tR,R;t^aR,tR)$, as follows by reduction and the two
+diagonal characters. The top of $L_j$ contains both characters
+once. If $L_j$ were projective the surjection would split, and
+its nonzero kernel would have zero top, contrary to Nakayama.
+Iteration alternates $j$ and $a-j$ up to scaling, giving infinite
+projective dimension. Transposition and interchange of the two
+coordinates identify the opposite order with the same order.
+\end{proof}
+
+\begin{lemma}\label{lem:dimension22}
+$B$ has finite right global dimension. The same holds after central
+localization, finite étale extension of the localized centre,
+and further central localization.
+\end{lemma}
+\begin{proof}
+Here is a direct bound for the ambient smooth category. Use the
+contractible reduced Bruhat--Tits building of $G_n$, of dimension
+$n-1$, subdivided to avoid inversions. Tensor the augmented
+compactly supported simplicial chain resolution of the trivial
+representation over $\C$ with the given smooth representation.
+Each term is a sum of compact inductions from open simplex
+stabilizers, with the restricted coefficient representation.
+Each stabilizer $J$ is compact modulo the central infinite cyclic
+group $C$ generated by a scalar uniformizer. Its subgroup $J^0$
+of determinant valuation zero is compact open and normal, and
+$J/J^0$ is infinite cyclic by determinant valuation. For a smooth
+$J$-module $V$ the compact induction from $J^0$ of its restriction
+is $V\otimes\C[J/J^0]$ with diagonal action and is projective in
+characteristic zero. Shift minus identity on the second factor
+is injective with cokernel $V$. Thus these stabilizer terms have
+projective dimension at most one, also after compact induction.
+This bounds the ambient dimension by $n$. Projection to a direct
+block factor and Morita equivalence via $P$ give the assertion
+for $B$. Localization of resolutions suffices for central
+localizations. After finite étale extension, a module is a summand
+of extension of its restriction by the separability idempotent,
+and extension is flat. This proves the last assertion.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:maps22}]
+Work at a generic wall and split the sheets by the finite étale
+ordered cover there, localizing at a prime above the wall.
+This is a faithfully flat extension of discrete valuation rings
+of ramification index one. In the split basis the image order
+contains every diagonal idempotent from $A$. Each matrix entry
+is therefore a separate ideal. All are nonzero by generic equality.
+
+Within either half every entry is a unit ideal. From the half
+with generic quotient to the half with generic socle the same
+holds. Indeed at the ordinary closed points used above we have
+isomorphisms within each half. In the indicated direction compose
+the surjection to $g$ with the inclusion of $g$. This map is
+nonzero on Whittaker spaces by projectivity of $W$. All these
+maps lie in the specialized endomorphisms by the quotient
+calculation for $P_s$. Nonvanishing of each indicated entry
+modulo the divisor follows by density on the ordered cover.
+The reverse entries vanish modulo that divisor. Multiplying
+by the available matrix units within each half makes all
+reverse ideals equal. Thus the order is a matrix algebra over
+$\Lambda_a$ for some $a\ge1$. Lemmas~\ref{lem:thick22}
+and~\ref{lem:dimension22} force $a=1$.
+
+Descending the equality gives $\lambda(B)=H_X$ in height one.
+Both modules are reflexive over $Z$, one by freeness, the other
+by Lemma~\ref{lem:lattice22}. Their intersections inside the same
+generic vector space are equal. This is the step that supplies
+all relations at multiple collisions.
+
+Every compact projective is a summand of a finite sum of copies
+of $P$. Taking a summand commutes with taking the socle and
+with the Whittaker functor. Thus the rational subspaces exist,
+are unique by density, and yield precisely the summands in
+Definition~\ref{def:flag22}. Applying the corresponding two
+idempotents to matrices over the proved endomorphism identity
+gives the asserted Hom formula, with ordinary composition.
+Finally send any $V$ to the functor on these projectives with
+value $\Hom_{\mathcal B}(P',V)$ at $\Phi(P')$. Evaluation at
+$\mathcal A$ gives $\Hom(P,V)$, the Morita equivalence. This
+also gives the action on every arrow and, by exactness, on
+Yoneda products of extensions.
+\end{proof}
+
+\begin{example}[The lost map is still present]\label{ex:lost22}
+In the two-column order write $u=e_{12}$ and $v=t e_{21}$.
+Then $uv=t e_{11}$ and $vu=t e_{22}$. Modulo $t$ both products
+vanish but both arrows survive in $\Lambda_1/t\Lambda_1$.
+The action of $v$ on the specialized ordered bundle is zero.
+Recomputing the order as maps of the specialized bundle would
+delete precisely this arrow. The two diagonal simples have
+one extension in each direction in the central fibre, by the
+radical modulo its square. The map on the extra arrow can be
+read by dividing its lower entry by $t$ before reduction.
+For arbitrary base change use the algebra $H_X\otimes_Z S$,
+equivalently objects with compatible $S$-action. The original
+functor transports that action on its endomorphisms. No flatness
+of $S$ is required for this description.
+\end{example}
+
+\section{Induction and the direction of an arrow}\label{sec:ind22}
+
+There is an induction operation defined entirely on the parameter
+spaces. Let $\mathbf m,\mathbf l$ be two multiplicity vectors
+on the set of lines, extended by zeros. The map
+\[
+ p:X_{\mathbf m}\times X_{\mathbf l}\longrightarrow X_{\mathbf m+\mathbf l}
+\]
+takes union of multisets. Push a product of the bundles forward
+by restriction of scalars. This preserves projectivity, since the
+intermediate invariant ring is a direct summand of the free ordered
+ring by averaging. At a generic wall split the fibre by the ways
+to allocate the distinct entries between the two factors. If the
+linked pair lies within a factor, use its specified subspace tensored
+with the whole other factor. If it straddles the factors, take
+the whole summand when the target is in the first factor, and
+zero when it is in the second. This rule descends and is functorial
+on maps. Denote it by $\star$.
+
+On the two ordered generators this is precisely the ordered
+generator for the union, by concatenating the lists within each
+line. It follows by summands that the construction lands in
+$\mathcal P_{X_{\mathbf m+\mathbf l}}$. Extend by presentations
+to a colimit-preserving bifunctor in each argument on the module
+categories. In coordinates this is external tensor product followed
+by extension of scalars along the homomorphism on endomorphisms of
+the ordered generators. The empty multiset gives the unit.
+For three or more factors use allocations to all factors. The
+first factor containing an endpoint decides a separated pair.
+A pair in one factor keeps that factor's subspace. These descriptions
+give the same identifications for every parenthesization.
+
+\begin{theorem}[Comparison of operations]\label{thm:ind22}
+With lower Whittaker datum and normalized upper induction the
+equivalences of Theorem~\ref{thm:maps22} intertwine normalized
+parabolic induction and $\star$, coherently for flags of Levis,
+including on natural maps. They therefore identify the respective
+adjoints with their units and counits.
+\end{theorem}
+\begin{proof}
+For a standard Levi $L$ and compact projectives $V_1,V_2$ in its
+factors first adjunction gives
+\[
+ \Hom(W_G,i_L^G(V_1\boxtimes V_2))
+   \simeq \Hom(W_{L_1},V_1)\otimes_{\C}\Hom(W_{L_2},V_2)
+\]
+with restriction of central scalars understood. Here and below
+the Whittaker objects are projected to the components in question.
+The external Hom formula follows on the compact generators and
+their finite sums and summands. On ordered generators the left
+side comes from the cuspidal induction with concatenated list,
+by transitivity. The proof of Theorem~\ref{thm:maps22} applies to
+any interleaving of distinct lines, since all comparisons within
+a line use only its relative order. Thus the subspaces correspond
+exactly by the allocation rule. Naturality of adjunction identifies
+the tensor product of the two postcomposition maps with the
+actual induced map. Pass to summands, then to arbitrary presentations.
+In particular this also proves exactness in either argument.
+
+For precision on scalars, take additive volume one on $\OO_F$ on
+every root group and product measure in triangular coordinates.
+In the Jacquet formula the test functions supported in the
+opposite parabolic times a sufficiently small compact open in
+the Jacquet radical, invariant on the right by that compact open,
+go to restriction to the Levi times the volume and the normalized
+modulus factor \cite[Theorem 3.10]{Mat22}. For nested standard
+parabolics one may take principal small subgroups, which factor
+as products for the two successive radicals. Their volumes multiply
+by triangular coordinates and the modulus factors multiply on the
+smaller Levi. The two prescriptions therefore agree on such
+functions. Their images span the final Jacquet module, since any
+compact Whittaker function modulo the smaller unipotent extends
+by this formula on the open cell, using a sufficiently small
+subgroup and zero outside its support there. Both maps factor
+through that Jacquet module and the direct formula is an isomorphism.
+This proves transitivity. First adjunction uses evaluation at the
+identity and is transitive as well. These equalities give the
+associativity diagrams on generators and hence everywhere.
+Uniqueness of adjoints with adjunction data proves the last claim.
+\end{proof}
+
+\paragraph{Reading the labels back.}
+On the parameter side take a point module on each single line.
+For a string $b,\nu b,\ldots,\nu^{h-1}b$ take the unique simple
+subobject of their $\star$-product in reverse order. For a multiset
+of strings take the unique irreducible quotient of the product
+of these subobjects in decreasing order of real exponents of
+their centres (twist to unitary centre to measure the exponent).
+These operations are internal to the just defined category.
+Existence, uniqueness and exhaustion follow by Theorem~\ref{thm:ind22}
+and the generalized Steinberg and Langlands classifications
+\cite{Z22,BK22}. Ties give the same class since the corresponding
+tempered products commute. With the usual extension of cuspidal
+local Langlands by segments, these are the Frobenius-semisimple
+Weil--Deligne labels. This argument identifies the simple labels
+after the functor on maps has been constructed.
+
+\paragraph{The normalized exchange.}
+Over the open set of distinct, unlinked entries, the two ordered
+products of two cuspidal point families are isomorphic. On
+the smooth side choose the isomorphism inducing the identity on
+their Whittaker lines under the preceding tensor identification
+and the ordinary interchange of factors. It exists and is unique
+since the products are simple and the lines have dimension one.
+Equivalently use the generic map of families. On the spectral
+side take the interchange of the two orders on that open set.
+The generic algebra is a full matrix algebra, so the same
+prescription makes sense there. The construction above carries
+one map to the other, by its definition on Whittaker spaces.
+This requirement is imposed only on the open set. At the wall
+the interchange need not be invertible.
+
+\section{How many comparisons are there?}\label{sec:rigidity22}
+
+Fix a block and abbreviate $H=H_X$. We first compute the ambiguity
+when we require only the correct action on the centre. Then we
+put back induction. The second step must address the comparison
+isomorphisms for induction themselves.
+
+\begin{theorem}[Independent wall exchanges]\label{thm:pic22}
+The group of isomorphism classes of $Z$-linear autoequivalences
+of $\mathcal C_X$ is
+\[
+ \prod_{i:\ m_i\ge2}\Z/2.
+\]
+The $i$th coordinate records permutation of the two simple modules
+at the generic point of $E_i$. Natural automorphisms of any one
+equivalence form $Z^\times$.
+\end{theorem}
+\begin{proof}
+An equivalence of module categories preserves sums and is tensor
+product with an invertible bimodule $J$, as seen by evaluation
+on the regular module and free presentations. Over $K=\Frac Z$
+the matrix algebra has trivial $K$-linear Picard group by matrix
+Morita equivalence. Trivialize $J_K$ as a bimodule. Then $J$ is
+a fractional two-sided lattice in $M_d(K)$ and is reflexive over
+$Z$, being a summand of a finite sum of copies of $H$. Its right
+order $\{b:Jb\subset J\}$ is exactly $H$ by full faithfulness
+on the left regular module under the corresponding left equivalence.
+At a height-one full matrix order the lattice is a scalar multiple
+of that order by matrix units.
+
+At a wall pass to the full corner with one index from each half.
+The other entries are recovered by matrix units. The corner order
+is $\Lambda_1$ of Lemma~\ref{lem:thick22}. Each column of the
+corner lattice is a homothetic copy of $L_0$ or $L_1$. Indeed
+the two diagonal idempotents give two fractional ideals and
+stability requires their valuation difference to be zero or one.
+The columns have different types, since the equivalence sends
+the two nonisomorphic indecomposable projectives to distinct
+ones. Their tops record the permutation of simples. If the types
+are fixed the columns are $t^a L_1,t^b L_0$. The upper-right
+ideal in the right order has valuation $b-a$ since it describes
+the scalars taking the first column into the second. Thus $a=b$.
+If exchanged, the columns are $t^a L_0,t^b L_1$ and the same
+ideal has valuation $b-a+1$, so $b=a-1$. The latter lattice is
+homothetic to the radical. In particular trivial permutation
+everywhere gives a scalar multiple locally everywhere in height
+one. Only finitely many valuations are nonzero and $Z$ is
+factorial. A single element of $K^\times$ realizes them all.
+Reflexivity now gives $J\simeq H$ globally.
+
+For surjectivity let $w_i$ reverse the slots of line $i$ and set
+$S_i=D_i w_i$ on $A_K$. At its wall the order stabilizes both
+$A_R$ and $D_i A_R$, the inverse image of $U_i$ under reduction.
+The operator $S_i$ takes the former to the latter and the latter
+to $D_i w_i(D_i)A_R=tA_R$ up to a unit. Indeed the product is
+symmetric and has exactly one vanishing factor on every sheet
+at the generic wall. Hence conjugation normalizes the order,
+exchanging the two successive lattice quotients and the two
+simple types. At every other height-one point it is integral
+invertible and preserves any prescribed subspace there.
+Intersection gives a global automorphism of $H$ with the desired
+single exchange. Finally natural endomorphisms of the identity
+are central multiplications by evaluation on $H$. Transport by
+an equivalence gives the same assertion for it.
+\end{proof}
+
+\begin{corollary}[The Whittaker marking]\label{cor:mark22}
+$\Phi(W)$ is isomorphic to $(Z,0)$, with zero subspace on every
+wall. Among centre-compatible equivalences, prescribing the
+Whittaker object removes all exchanges. Prescribing also the
+isomorphism on this object leaves a unique comparison isomorphism
+between any two such solutions.
+\end{corollary}
+\begin{proof}
+$\End(W)$ is finite projective over $Z$ by Theorem~\ref{thm:maps22}.
+Off the walls it has rank one by multiplicity one and the matrix
+description. In the generic scalar field it is integral over $Z$
+and contains $Z$, so it equals $Z$. At an ordinary wall point
+$W_s$ is the projective cover of the generic simple, by its Hom
+dimensions to the two simples. Indeed in the central fibre the
+ordered summands are indecomposable projectives with the two
+possible simple tops. The one with generic top has nongeneric
+socle, proving the zero subspace. At the generic wall the two
+types are likewise distinguished by this subspace, or directly
+by the two diagonal projectives of the local order. Thus an
+exchange moves the marking. The remaining natural automorphisms
+act on $W$ by exactly $Z^\times$.
+\end{proof}
+
+\subsection{Coherent induction still has an ambiguity}
+
+Work in the sum of ranks with rank zero as unit. A comparison
+now consists of $\C$-linear equivalences in all ranks, a unit
+identification, and associative unital natural identifications
+of the image of induction with $\star$ of the images. Require the
+cuspidal point rule of Theorem~\ref{thm:points22}. Isomorphisms
+between comparisons must respect the identifications.
+
+\begin{lemma}\label{lem:centralizer22}
+Such comparisons induce the specified centres and are isomorphic
+as plain functors. Natural automorphisms of the binary induction
+operation on a fixed pair of blocks are exactly the units in
+$\OO(X_{\mathbf m}\times X_{\mathbf l})$.
+\end{lemma}
+\begin{proof}
+Every simple is a quotient of an ordered cuspidal product. Thus
+the image block and central support are forced, since every
+constituent of the spectral product has that support. Equivalences
+permute the primitive block idempotents and closed points determine
+functions in the reduced centres. At an ordinary wall point, the
+ordered product with target first specifies its simple socle
+and quotient separately. Thus there can be no generic exchange.
+More explicitly an exchange representative in Theorem~\ref{thm:pic22}
+interchanges the two tops at every point of a dense open of
+that wall, by the same lattice calculation after splitting sheets.
+This contradicts the prescribed ordered product. Apply that
+theorem block by block.
+
+For the last assertion evaluate at the two ordered generators.
+The endomorphisms sought form the centralizer in $H$ of their
+two endomorphism algebras, by naturality and presentations.
+These include multiplication by $A$. A $Z$-endomorphism of $A$
+commuting with $A$ is multiplication by its value at one.
+Over the generic field the two smaller orders together are
+the full endomorphism algebra over the intermediate ring of
+invariants (after scalar extension to the generic point).
+Equivalently, after splitting the sheets they give all matrices
+within each fixed allocation. Therefore the multiplier must be
+invariant under the within-factor permutations, which is also
+sufficient. Taking units proves the assertion.
+\end{proof}
+
+\begin{theorem}[Classification of the coherence choices]\label{thm:scalar22}
+Relative to the comparison of Theorem~\ref{thm:ind22}, the remaining
+isomorphism classes of comparisons are in bijection with the
+following independent functions on pairs of cuspidal lines.
+For each unordered pair of different lines choose one orientation
+and an arbitrary unit $r_{ij}$ on $T_i\times T_j$. Set
+$r_{ji}(y,x)=r_{ij}(x,y)^{-1}$. For each single line choose
+$r_{ii}(x,y)=(x/y)^{a_i}$ with $a_i\in\Z$ in twist coordinates.
+These are exactly the possible discrepancies on normalized generic
+exchanges, with the direction of the discrepancy chosen as below.
+\end{theorem}
+\begin{proof}
+Identify the underlying functors and normalize at the unit.
+By Lemma~\ref{lem:centralizer22} the new product identifications
+differ by units $u_{\mathbf m,\mathbf l}(X,Y)$ in the two
+unordered lists. Associativity says
+\[
+ u(X,Y)u(X\sqcup Y,Z')=u(Y,Z')u(X,Y\sqcup Z').
+\]
+A change by a natural isomorphism of the underlying functors
+multiplies these by $v(X)v(Y)/v(X\sqcup Y)$ with $v$ a unit on
+each block. Hence the ratios
+\[
+ r_{ij}(x,y)=u(\{x\},\{y\})/u(\{y\},\{x\})
+\]
+are invariant. Comparing the two routes around the generic
+exchange square gives precisely this ratio or its inverse
+according to the direction around the square. Units on a pair
+of tori are Laurent monomials times constants, giving the
+asserted restriction on a repeated line.
+
+Every indicated choice occurs. Pick pair units $p_{ij}$ with
+the indicated ratios, using $r_{ij}$ and $1$ on opposite
+orientations and $p_{ii}(x,y)=x^{a_i}$ after choosing an origin.
+Take $u(X,Y)$ to be the product of $p_{ij}(x,y)$ over all
+cross pairs with multiplicities. It descends to unordered
+lists and satisfies the displayed identity.
+
+Finally divide two systems having the same ratios. For the
+resulting system form the iterated product of the $u$ factors
+for a word of singleton entries. It is independent of parentheses.
+Two adjacent entries can be combined first, so their interchange
+does not change the product when the ratios are one. Thus it
+descends to a unit $w$ of the unordered list, with
+$w(X\sqcup Y)=w(X)w(Y)u(X,Y)$. This is precisely a change of
+comparison by units, and $w$ is one on singletons. This proves
+completeness of the list.
+\end{proof}
+
+\begin{theorem}[Natural reconstruction]\label{thm:natural22}
+Require the rank-one identification by reciprocity, agreement of
+the failure sets of Section~\ref{sec:points22} on cuspidals,
+coherent ordered induction, and agreement on the normalized
+generic exchanges of two cuspidals. Then the groupoid of
+comparisons is nonempty and connected. Its automorphism group is
+\[
+             \prod_i\OO(T_i)^\times ,
+\]
+over all cuspidal lines. Fixing an identification of each
+cuspidal Whittaker generator with the structure module of its
+line makes the groupoid contractible. In particular the
+comparison on arbitrary maps is unique up to a unique compatible
+isomorphism with these markings.
+\end{theorem}
+\begin{proof}
+Existence was proved above. The exchange condition forces all
+ratios in Theorem~\ref{thm:scalar22} to be one, since equality
+on the generic locus implies equality of regular functions.
+The remaining automorphisms are exactly $v$ with
+$v(X\sqcup Y)=v(X)v(Y)$. These are products of the singleton
+units, freely chosen, and can therefore accommodate any given
+identifications on the cuspidal generators in exactly one way.
+Here the rank-one rule specifies point classes, with no prior
+choice of isomorphisms on families.
+\end{proof}
+
+\paragraph{Naturality in the field.}
+Use the groupoid of local fields with conductor-zero additive
+character and field isomorphisms transporting that character.
+Pushforward of smooth functions, pullback along the induced
+Weil identification in the corresponding direction, and transport
+of the ordered spaces carry the tests, markings and normalized
+exchanges to their counterparts. Inner changes of Weil lift act
+trivially on the parameter classes used here. Root volumes are
+preserved. Theorem~\ref{thm:natural22} now supplies a unique
+marked comparison isomorphism for every transport square. For
+two composable field isomorphisms the composite comparison and
+the direct one coincide by the same uniqueness. This is
+naturality on functors and their maps, beyond invariance of the
+list of irreducible classes. For fields without a chosen character
+the point assignment is independent of that choice. We have
+specified the datum for the normalized comparison of arrows.
+
+\paragraph{What the requirement has bought.}
+A match of fields permits the change in
+Proposition~\ref{prop:invisible22}. A match of centres permits
+the independent exchanges in Theorem~\ref{thm:pic22}. Even
+induction with its associativity permits a power of $x/y$ on
+a single line. Agreement on one kind of generic map removes
+that last ambiguity. The map which vanishes on the specialized
+Whittaker space in Example~\ref{ex:lost22} is then transported
+as well. It was never supplied as an extra comparison datum.
+
+\begin{corollary}[Removing the auxiliary field marking]\label{cor:trace22}
+Over finite extensions of $\Q_p$ the normalized comparison can
+be made natural for all field isomorphisms, without choosing a
+uniformizer or additive character separately on each field.
+\end{corollary}
+\begin{proof}
+Fix once the rational character of $\Q_p$ obtained by
+$\Q_p/\Z_p\simeq\Z[1/p]/\Z$ and $x\mapsto\exp(2\pi\mathrm i x)$.
+Compose with $\operatorname{Tr}_{F/\Q_p}$. The resulting nontrivial
+character is functorial since a topological field isomorphism
+fixes $\Q_p$ and preserves trace. Use it for the Whittaker
+generators and the exchange maps. Its conductor may be nonzero.
+The sole use of conductor zero was in Theorem~\ref{thm:points22},
+whose output is independent of the character. Thus use any
+conductor-zero character there, or impose agreement for all of
+them. The constructions from Section~\ref{sec:orders22} onward
+use only nondegeneracy and the same compatible characters on
+standard Levis. The preceding transport argument now applies.
+\end{proof}
+
+\section{Complete failure tests for maps and their sharp precision}\label{sec:read22}
+
+Can one read a map without being given its matrix? There is
+a distinction between the outcomes of experiments and their
+addresses. We use labelled tests on the Whittaker spaces, with
+the vector and covector supplied as probes. Losing the labels
+would allow changes of basis. We will also distinguish a family
+of failures from the invertibility predicate in a single local
+algebra.
+
+\begin{theorem}[Image of the measurement on maps]\label{thm:probe22}
+Let $V,V'$ be compact projectives, $E=\Phi V$, $E'=\Phi V'$.
+At every closed point $s$ off the walls, for each $v\in E_s$,
+$\ell\in(E'_s)^*$ and $z\in\C^\times$, record whether
+\[
+              1-z\,(\Phi(f)_s v)\ell
+\]
+fails to be invertible on $E'_s$. These observations are faithful.
+A proposed table comes from a map $f:V\to V'$ exactly under the
+following conditions.
+\begin{enumerate}[label=(\roman*),nosep]
+\item For fixed $s,v,\ell$ the failure set is empty or a singleton.
+Assign it value zero or the reciprocal of its unique member,
+respectively.
+\item These values are bilinear in $v,\ell$. On global sections
+of $E$ and the target dual $(E')^\vee$ the resulting functions
+extend regularly over $X$.
+\item Along each generic wall the extended pairing vanishes on
+$U_i(V)$ paired with the annihilator of $U_i(V')$.
+\end{enumerate}
+The recovered maps compose by contraction of the recovered
+pairings. It suffices for recovery to use any finite module
+generators of $E$ and $(E')^\vee$ as the vector and covector
+addresses, still varying $s$ and $z$.
+\end{theorem}
+\begin{proof}
+The determinant of the indicated rank-one perturbation is
+$1-z\ell(\Phi(f)_sv)$. Off the walls these perturbations also
+represent actual endomorphisms of $V'_s$, by the matrix algebra
+calculation. On global sections the extensions are unique by
+density. All relations among sections and all scalar linearity
+identities hold on the dense open and hence globally. Thus (ii)
+gives a $Z$-linear map $E\to E'$ by finite projective duality.
+Its fibres realize the full table since sections span the fibres.
+Condition (iii) is exactly the lifting condition of
+Theorem~\ref{thm:maps22}. The inverse construction respects
+composition by inserting the identity tensor of the intermediate
+projective module. This also proves its independence of coordinates.
+\end{proof}
+
+The probes in this theorem are independently chosen vectors and
+linear functionals. The result does not assume access to a
+pre-existing identification of the sets of smooth and spectral
+arrows. For general objects use projective presentations as in
+Theorem~\ref{thm:maps22}. A bare Whittaker space of a nongeneric
+simple can be zero.
+
+\begin{theorem}[Uniform precision for the correspondence]\label{thm:precision22}
+Fix any closed point $s$. Write $S=\widehat{Z_s}$ with maximal
+ideal $\mathfrak m$. For each twist line write $n_b$ for the
+multiplicity of $b$ in the support. Put
+\[
+              c(s)=\sum_i\ \sum_{b\in T_i:\ n_b>0}
+                          \min(n_b,n_{\nu b}).
+\]
+For $k\ge1$, to determine a lifted map of compact projectives
+modulo $\mathfrak m^k$ in its Hom module it suffices to know
+its pairing coefficients modulo $\mathfrak m^{k+c(s)}$.
+This shift is least possible uniformly over projectives, already
+for $P\to P$. For fixed projectives of positive generic ranks
+there is the following refinement. Write $\rho$ for their map
+of completed Hom modules into all linear maps of completed
+Whittaker spaces, and $\Delta$ for a reduced equation of the
+union of walls at $s$ (one off them). Put
+\[
+           j=\operatorname{ord}_{\mathfrak m}(\Delta\rho^{-1})
+\]
+using the inverse over the fraction field. Then $0\le j\le c(s)$
+and the least shift is $c(s)-j$ for every $k>j$. It is at most
+that for smaller $k$.
+\end{theorem}
+\begin{proof}
+Here is a direct version of the precision argument of
+Theorem~\ref{thm:jets18} suited to all the complex blocks.
+For each line the product of $x_a-Q_i x_b$ over ordered pairs
+of distinct slots is symmetric. Its divisor downstairs is
+reduced, as is seen at a generic linked pair where the cover
+is étale. Multiply these equations over lines to obtain $\Delta$.
+In the completed symmetric coordinates, a polynomial of roots on
+one line factors into monic polynomials for the clusters at the
+distinct values, by coprime factorization. Their coefficients
+are independent formal coordinates, since multiplication has
+invertible differential at coprime factors (reduce the differential
+modulo each factor).
+
+Up to units the equation is now a product of resultants between
+linked clusters, rescaling one variable to align their centres.
+For multiplicities $a,b$ the resultant at $X^a,X^b$ has order
+$\min(a,b)$. The Sylvester matrix has that corank by the common
+factor, giving the lower bound by determinant expansion. Moving
+the constant term of the larger degree polynomial alone gives
+the opposite bound. Orders add since the associated graded
+ring is a domain. Thus $\operatorname{ord}(\Delta)=c(s)$.
+
+Write $N$ for the completed Hom lattice and $M$ for all linear
+maps of the completed bundles. Both are free, by the generator
+calculation and summands. We have
+$\Delta M\subset\rho N\subset M$ by the subspace criterion,
+first globally and then by flat completion. Thus
+$C=\Delta\rho^{-1}$ is integral and $C\rho=\Delta$ times
+identity gives $j\le c(s)$. For any nonzero $u$,
+\[
+        c(s)+\operatorname{ord}(u)
+           =\operatorname{ord}(C\rho u)
+           \ge j+\operatorname{ord}(\rho u).
+\]
+This proves the bound. Choose a basis vector $v$ of $M$ with
+$\operatorname{ord}(Cv)=j$. If $k>j$, multiply $Cv$ by a
+scalar of order $k-1-j$. The result has order $k-1$ and image
+of order $k-1+c(s)-j$, proving sharpness. The order of a
+matrix here is the minimum order of its entries, unchanged by
+invertible changes of bases.
+
+For the uniform lower bound, if there is a link split the
+completed ordered algebra into factors indexed by the different
+orderings of the multiset of special values. This is lifting
+idempotents of a finite algebra over a complete local ring.
+Repeated entries remain together in the corresponding local
+factor. Choose one ordering with every target before every source,
+and another with every source before every target, placing whole
+clusters consecutively. They exist since the directed graphs
+are disjoint unions of paths. On every local branch of every
+wall through $s$, the first factor belongs wholly to the
+specified subspace at the generic point and the second wholly
+to its complementary sheets. Indeed a linking pair specializes
+to two distinct linked clusters and their order in either
+factor cannot change. Formally the local resultant equations
+are reduced and distinct by coprime cluster coordinates: after
+passing to ordered cluster roots their product is a product of
+distinct linear differences in a power series ring. The extension
+is finite free, so a repeated factor downstairs is impossible.
+The generic conditions pull back to these branches by flatness
+(a height-one branch contracts to the corresponding height-one
+prime). Consequently the corner from the first to the second
+in the image order is exactly $\Delta$ times the full rectangular
+matrix lattice. The upper inclusion follows by divisibility on
+every branch and the lower one from $\Delta M\subset\rho N$.
+The corner is a summand using the two lifted multiplication
+idempotents. A matrix unit times $\Delta$ there is primitive
+in $\rho N$. This gives $j=0$ for $P$, proving the claim.
+Finite jets of these completed witnesses lift to the original
+Hom module by the definition of completion.
+\end{proof}
+
+\paragraph{How to observe the precision.}
+In a local ring invertibility alone factors through the residue
+field. Consequently testing the same perturbations inside a
+nilpotent thickening with no further operations cannot attain
+this bound. One option is to know the family of
+Theorem~\ref{thm:probe22} and extend its regular coefficients.
+There is also a finite directional procedure for a prescribed
+jet if one can take successive divided differences. In regular
+parameters $y$ restrict a coefficient $a$ to $y=t h$. Once
+the first $r$ coefficients have been found, subtract them,
+divide by $t^r$ and reduce at zero. The unique scalar $\lambda$
+for which this value minus $\lambda$ is noninvertible is the
+next coefficient. It is the degree-$r$ homogeneous part evaluated
+at $h$. For precision $N$ the grid $\{0,\ldots,N-1\}^{\dim X}$
+suffices by repeated univariate interpolation, using $0\le r<N$.
+The directions and orders are finite. The scalar failure location
+is still a labelled observation, not a bounded number of binary
+queries over $\C$.
+
+For instance three consecutive distinct entries require two
+extra orders. Two copies of $b$, three of $\nu b$ and two of
+$\nu^2 b$ require four. A map invisible to all the lower orders
+exists in each case. For a fixed pair of summands the inverse
+matrix in Theorem~\ref{thm:precision22} can reduce this cost,
+and for maps out of $W$ there is no loss at all since its
+subspaces are zero. Thus even at one support the cost of
+recovering a relation can depend on its source and target.
+
+\section{A criterion which does not assume equivalence}\label{sec:automatic22}
+
+The uniqueness question in Section~\ref{sec:rigidity22} began
+with equivalences. For testing an independently supplied functor
+this hypothesis would ask for much of what one wants to prove.
+It can be removed.
+
+\begin{theorem}[Automatic equivalence]\label{thm:auto22}
+Suppose given $\C$-linear colimit-preserving functors from the
+complex smooth categories to the spectral categories of
+Definition~\ref{def:flag22}, in all ranks, with the following
+properties.
+\begin{enumerate}[label=(\roman*),nosep]
+\item On irreducible supercuspidals they give the point modules
+specified by Theorem~\ref{thm:points22}.
+\item They take compact projective generators of the single
+cuspidal lines to compact projectives. It suffices to check
+this on the cuspidal Whittaker objects.
+\item There are natural isomorphisms of the image of ordered
+parabolic induction with $\star$ of the images.
+\end{enumerate}
+Then these functors are exact equivalences in positive ranks.
+There is no prior linearity assumption over a Bernstein centre,
+no requirement on nonsupercuspidal points, and no hypothesis
+of faithfulness, fullness or exactness. For equivalence alone
+one may restrict (iii) to iterated products of the generators
+in (ii) and naturality for their individual endomorphisms.
+With the unit, coherence and the normalized generic exchange
+condition of Theorem~\ref{thm:natural22} the result is the
+unique marked comparison upon fixing the cuspidal identifications.
+\end{theorem}
+
+\begin{proof}
+Choose one line with coordinate $x$. Its generator $W_1$ has
+invertible endomorphism $x$ and the cokernel of $x-\lambda$ is
+the simple point at $\lambda\ne0$. Denote the image generator
+by $D$ and the image of $x$ by $T$. By preservation of cokernels,
+$D/(T-\lambda)D$ is the specified point module, where the notation
+means the cokernel of $T-\lambda$.
+
+First $D$ is supported only in the specified target block.
+Otherwise some other component has a simple quotient $S'$,
+by compact projectivity and the module description. Then
+$\Hom(D,S')$ is nonzero finite dimensional, since each block
+algebra is module finite over its affine centre and its simples
+are finite dimensional. Precomposition by $T$ has a nonzero
+eigenvalue $\lambda$ there. An eigenvector factors through the
+cokernel just described, which is impossible in a different
+block.
+
+On the specified line $D$ is free of finite rank $r$ over
+$\C[y^{\pm1}]$, using the matched coordinate $y$. At $y=\mu$
+the only possible eigenvalue of $T$ is $\mu$, again by the
+cokernel test. Hence
+\[
+               \det(X-T)=(X-y)^r
+\]
+by density. At $y=\lambda$ the cokernel of $T-\lambda$ has
+length one, whereas the determinant gives length $r$ by the
+elementary divisor theorem. Thus $r=1$ and $T=y$. In particular
+the functor on the cuspidal generator and on its entire endomorphism
+ring has been forced by the point modules.
+
+Now take the induced generator $P$ of any block.
+Condition (iii) identifies its image with $\mathcal A$ in the
+projective description, or the regular right module in the
+module description. Naturality on the factors and the preceding
+calculation identify the action of the whole ordered algebra
+$A$, hence also $Z$. Use Theorem~\ref{thm:maps22} to identify
+the two endomorphism rings for this argument. The induced map is
+a unital $Z$-algebra endomorphism
+\[
+                         H_X\longrightarrow H_X .
+\]
+Over the fraction field it is an automorphism of the full matrix
+algebra by simplicity and dimension. Every such automorphism is
+inner. Conjugation has determinant one on the vector space of
+matrices, since left and right multiplication contribute opposite
+powers of the same determinant. But $H_X$ is finite free over
+$Z$ by Lemma~\ref{lem:generator22} and Theorem~\ref{thm:maps22}.
+The determinant over $Z$ is consequently one as well. The map
+is an isomorphism even at multiple collisions.
+
+A colimit-preserving linear functor carrying a compact projective
+generator to one and inducing the isomorphism on its endomorphisms
+is an equivalence by free presentations. This also shows that the
+whole source block goes to the prescribed target block. The
+cuspidal match exhausts the lines, and every object is the
+coproduct of its block components. This proves the assertion
+in each positive rank. Apply Theorem~\ref{thm:natural22} for the
+last assertion.
+\end{proof}
+
+\begin{remark}[Why check the generator?]
+Agreement even on all point modules cannot by itself exclude
+an invisible summand. On $R=\C[x^{\pm1}]$ the functor
+$V\mapsto V\oplus(V\otimes_R\Frac R)$ is exact and preserves
+colimits and every simple point. It fails fullness already on
+$R$, since projection to the first summand is outside its image
+on endomorphisms. Its value on $R$ is not compact. This is an
+obstruction at the very first step of a test by points.
+\end{remark}
+
+The final determinant argument separates two tasks. Constructing
+one comparison required finding the order of vanishing. Testing
+a second construction with the same ordered generator does not
+require repeating that calculation or checking every reducible
+fibre individually. Its action on the centre already forces
+invertibility on the entire endomorphism lattice. The normalized
+exchange then specifies how the comparison respects induction.
+
+\clearpage
+\part{Integral reconstruction and geometric comparison}
+\section{The lattice of maps to be recovered}\label{sec:plan23}
+
+Two restrictions on Part XIV have quite different causes.
+Its proof of thickness uses finite global dimension. Over a
+modular field even the group algebra of a finite cyclic group
+of order $\ell$ violates that hypothesis. Its target also concerns
+one smooth group. A geometric correspondence has to remember
+all bundle strata. We first remove the coefficient restriction
+for the smooth group, then compare the resulting construction
+with independently specified geometric objects.
+
+Let $F$ be a finite extension of $\Q_p$, $k=\overline{\F}_\ell$,
+$\ell\ne p$, and work over $\OO=W(k)$, adjoining a square root
+of $q$ by a finite extension of discrete valuation rings if needed (see the start of Section 3 of \\cite{HelmBernsteinGeneral} for $\\ell=2$).
+Use $\varpi$ for the coefficient uniformizer, $K$ for the fraction
+field and $\overline K$ for an algebraic closure. Fix reciprocity,
+the square root for normalized induction and compatible lower
+Whittaker data. We use the entire summand of an integral Bernstein
+projector, including after change of coefficients.
+
+On the parameter side take the integral rings of invariant
+functions $Z_\nu$ of the prime-to-$\ell$ inertia types of
+Section~\ref{sec:analytic17}. For an ordered list
+$\alpha=(\nu_1,\ldots,\nu_s)$ with direct sum $\nu$, put
+\[
+       Z=Z_\nu,\qquad A_\alpha=\bigotimes_{j=1}^s Z_{\nu_j}.
+\]
+Tensor products here are over $\OO$. Use strictly positive
+ranks for the entries. Direct sum makes $A_\alpha$ a $Z$-algebra.
+The one-entry list is denoted by $*$. The notation includes
+all ordered distributions of the type, including ones in which
+the same orbit occurs in several entries. There are only finitely
+many in this block.
+
+Over $\overline K$ the type separates into the ordinary inertial
+supports of its lifts. On each such component $X$ of the total
+support, $A_{\alpha,\overline K}$ records unordered entries
+within each of the $s$ boxes, with the boxes ordered. It is
+the direct sum over the distributions of the lifted lines among
+those boxes that give the specified types. A missing distribution
+contributes zero. Thus we have finite projective modules over
+the corresponding characteristic-zero centres. At each generic
+wall of Section~\ref{sec:orders22}, use the subspace of functions
+supported on allocations in which the target of the arrow
+$b\to\nu_{\rm abs}b$ is in a \emph{strictly earlier} box than
+the source. Here $\nu_{\rm abs}=|\cdot|$ avoids confusion with
+the type. A pair within one box contributes zero to the subspace.
+Write $U_{\alpha,i}$ for this prescription on the $i$th wall.
+
+\begin{definition}[Integral spectral maps]\label{def:integral23}
+Take the category with objects the lists and maps
+\[
+ \mathcal H_{\alpha\beta}=
+ \left\{h\in\Hom_Z(A_\alpha,A_\beta):
+ h_{\overline K}(U_{\alpha,i})\subset U_{\beta,i}
+ \ \text{on every component and wall}\right\}.                     \tag{I}\label{eq:I23}
+\]
+Compose as linear maps. For an $\OO$-algebra $D$ (commutative
+throughout), tensor the Hom modules with $D$ and take the
+category of contravariant $D$-linear modules over this small
+category. Denote it by $\mathcal C_{\nu,D}$.
+\end{definition}
+
+This definition uses invariant rings, direct sum, ordinary
+Weil lines and their one-arrow incidence. It involves no smooth
+intertwining algebra. In particular, for $D=k$ it uses an
+integral construction. The reduction of the integral Hom is
+specified before taking the module category. Computing only
+with the reduced variety of modular parameters would discard
+part of the input.
+
+\begin{theorem}[Integral comparison of the smooth category]\label{thm:integral23}
+For every rank, depth and $\ell\ne p$, the corresponding smooth
+summand of $\GL_n(F)$ over $D$ is equivalent to
+$\mathcal C_{\nu,D}$. On the generating projectives the map on
+arrows is postcomposition on Whittaker spaces, in the integral
+coordinates of \eqref{eq:I23}. In particular
+\[
+  \mathcal H_{\alpha\beta}\otimes D
+     \longrightarrow
+  \Hom_{Z\otimes D}(A_\alpha\otimes D,A_\beta\otimes D)
+\]
+is injective. Concatenation gives normalized induction on
+projectives and its colimit extension on modules. These
+identifications are compatible with change of coefficients.
+\end{theorem}
+
+Here is the main issue in the proof. Rational comparison gives
+a subspace of operators. Integral smooth maps have to preserve
+the indicated lattices. Why should \emph{every} rational map
+preserving those lattices be integral? A single missing factor
+of $\varpi$ would give an actual nonzero modular arrow invisible
+on Whittaker spaces. The next two sections exclude precisely
+this possibility. They are independent of any geometric trace
+comparison.
+
+\section{A filtration with independent twists}\label{sec:filtration23}
+
+For an integral or residual block write $W_\nu$ for the
+corresponding summand of the compact Gelfand--Graev representation.
+For a list $\alpha$ with Levi $M_\alpha$ let
+\[
+ W_\alpha=\boxtimes_j W_{\nu_j},\qquad P_\alpha=i_\alpha W_\alpha,
+ \qquad W=P_* .
+\]
+Use normalized upper induction. We detail the inputs to avoid
+requiring an assertion about the modular centre beyond what
+the argument actually needs.
+
+\begin{lemma}[Coordinates and finiteness]\label{lem:input23}
+The $P_\alpha$ are compact projectives. Their Hom modules are
+finite over $Z$, and the integral Hom modules are $\OO$-torsion
+free and commute with coefficient extension. There are transitive
+identifications
+\[
+ \End(W_\alpha)= A_\alpha,\qquad
+ \Hom_G(W,P_\alpha)=A_\alpha                                      \tag{W}\label{eq:W23}
+\]
+over $\OO$ and after base change, with $G=\GL_n(F)$. In these
+formulas the centre acts through direct sum. In particular
+$A_\alpha$ is finite over $Z$. On residual closed points, direct
+sum takes the union of supercuspidal supports.
+\end{lemma}
+\begin{proof}
+Use Helm's block finiteness and description of central characters
+\cite[Sections 11--12]{HelmBernsteinGeneral}, the projective
+Whittaker theorem \cite[Sections 3 and 5]{HelmWhittakerIntegral2016}
+and the integral identification of the centre
+\cite[Corollary 7.7]{HelmMoss}. The first assertion on compact
+projectives uses also exact second adjunction
+\cite{DHKMFin17}. In particular the appropriate opposite Jacquet
+functor commutes with sums. The compact projectives are summands
+of finite sums of compact inductions from pro-$p$ opens. This
+proves torsion freeness and the base change assertion by averaging.
+It gives the external product Hom formula as well. Finiteness
+of Hom follows by admissibility of finitely generated block
+objects over their centre applied to these compact inductions
+as sources. These statements pass to our finite flat coefficient
+extension by the same projective description.
+
+First adjunction and the Jacquet formula
+\cite[Proposition 5.9]{DHKMBanal2024} identify the second
+space in \eqref{eq:W23} with the first. We project the Jacquet
+module of the full Whittaker object onto the given Levi block.
+Only the indicated total block contributes, by cuspidal support
+in the generic fibre and torsion freeness. The restriction
+of the centre on this space is direct sum. Indeed this is true
+on the generic fibre by the ordinary support description and
+Helm--Moss, hence holds integrally since $A_\alpha$ is torsion
+free. The same argument gives the action of $Z$ on $P_\alpha$
+itself and the action on each projected Jacquet module of $W$.
+The statements about the ordinary components and allocations
+preceding Definition~\ref{def:integral23} also follow from
+the generic Bernstein description and this identification.
+Use the volume conventions in Theorem~\ref{thm:ind22} for
+transitivity. Alternatively verify transitivity over $\overline K$
+and descend the equality on torsion-free objects.
+
+For the assertion on closed points one can use the description
+by supercuspidal supports in \cite[Section 12]{HelmBernsteinGeneral}.
+More explicitly, the restriction of a central operation to
+induction agrees with the direct-sum map on inducing projective
+generators by the same torsion-free characteristic-zero argument.
+Pass to their quotients and use uniqueness of supercuspidal
+support for modular $\GL_n$ \cite[Section 8]{MS23}. This proves
+the asserted formula without inferring an identity on nilpotents
+from the closed points.
+\end{proof}
+
+From now through Theorem~\ref{thm:faithful23} work over $k$,
+writing $Z,A_\alpha$ also for their reductions. For a pair
+$\alpha,\beta$, a refinement is an array $\gamma_{ij}$ of
+types with row sums $\alpha_i$ and column sums $\beta_j$.
+Allow empty cells and omit them from products. Write
+$A_\gamma$ for the tensor product of the cell rings. Its two
+actions by $A_\alpha,A_\beta$ use row and column sums.
+
+\begin{lemma}[The two supports of a map]\label{lem:array23}
+As an $(A_\beta,A_\alpha)$-bimodule,
+$\Hom_G(P_\alpha,P_\beta)$ has a finite filtration with
+successive pieces $A_\gamma$ over the possible refinements.
+For $\alpha=\beta$ the diagonal piece comes from the usual
+induced endomorphisms under the identity-cell adjunction.
+\end{lemma}
+\begin{proof}
+Apply first adjunction to obtain
+$\Hom_{M_\beta}(r_\beta i_\alpha W_\alpha,W_\beta)$.
+The geometric lemma gives a filtration of its first argument.
+The intersection sizes are the ranks of the cells. In each row,
+Jacquet restriction of the corresponding $W$ gives the product
+Whittaker object, projected to cell types with the indicated
+row sum. This is the Jacquet formula and the central restriction
+in Lemma~\ref{lem:input23}. Permuting the cells and inducing
+inside each column gives a product of induced Whittaker
+projectives. Projection to the $\beta$ block keeps exactly the
+specified column sums. All these subquotients are projective,
+so the filtration splits as representations, without needing
+a splitting for the two scalar actions. Applying contravariant
+Hom is therefore exact on the steps. Second adjunction within
+each column and the opposite Jacquet formula identify its Hom
+piece with the endomorphism ring of the product Whittaker
+object for the cells. The two actions are exactly the two
+restrictions in the statement. In the diagonal case the
+identity-cell quotient is evaluation at the identity, giving
+the usual map on induced endomorphisms by adjunction.
+\end{proof}
+
+
+\paragraph{Audit of the two actions.}
+Here is a way of checking the bimodule assertion without choosing
+an equivariant splitting. Use the geometric lemma on the \emph{functor}
+of the inducing representation. Naturality gives the row action on
+each graded piece before applying Hom. In row $i$ an element of
+$Z_{\nu_i}$ acts on the projected Jacquet module of the Whittaker
+object by its restriction to the cells of that row, by
+Lemma~\ref{lem:input23}. Apply contravariant Hom to this filtration
+in reverse order. It is exact here because the successive quotients
+are induced projectives. By naturality of second adjunction,
+postcomposition by a column scalar becomes its action on the
+opposite Jacquet module in that column. The same restriction
+formula applies there (conjugate to a standard Levi and permute
+the entries). Thus on the Hom of the two copies of the cell
+Whittaker object the actions are right and left multiplication by
+the two direct-sum restrictions. All equalities on the inducing
+objects descend from the torsion-free models of
+Lemma~\ref{lem:input23} before reduction. No equality of operators
+on a nonreduced ring is being inferred from central characters.
+For the identity cell the counit is a quotient, hence gives a
+submodule after Hom. Under adjunction its inclusion is the map
+on endomorphisms induced by induction.
+
+\begin{lemma}[Supports of possible invisible maps]\label{lem:orbit23}
+Every associated prime of $\Hom_G(P_\alpha,P_\beta)$ as an
+$A_\alpha$-module is stable under independent unramified twists
+of the rows. Thus the support of any nonzero $A_\alpha$-submodule
+contains the full orbit of some closed point under these twists.
+\end{lemma}
+\begin{proof}
+Each $A_\gamma$ is finite over $A_\alpha$ by
+Lemma~\ref{lem:input23} in each row. Twist every cell of row
+$i$ by the same unramified character, independently in each
+row. This is an action on the cell ring compatible with the
+action on the row ring, including the nonreduced structure.
+It may be seen on parameters or by twisting the inducing
+representations. In particular the finite set of associated
+primes of $A_\gamma$ over $A_\alpha$ is permuted by
+$(k^\times)^s$. This abelian group is divisible and hence has
+no nontrivial finite quotient. Each prime is fixed. Associated
+primes of a filtered finite module are contained in the union
+of those of its pieces, and those of a submodule in those of
+the ambient module. Take a closed point over such a prime of
+the submodule. Its entire orbit lies over that prime, in the
+support of the submodule.
+\end{proof}
+
+The whole Hom module need not have an independent twist action.
+The point of passing to associated primes is that the pieces
+do. Restricting the argument to minimal primes would unjustifiably
+discard precisely the possible contributions supported on smaller
+subsets in characteristic $\ell$.
+
+\section{Faithfulness before central specialization}\label{sec:faithful23}
+
+Call a closed point $x$ of $A_\alpha$ separated if the
+supercuspidal supports of its different rows have no entry
+in common. This permits arbitrary repetitions, cycles and
+nonbanal support within each row. Write $z$ for its total
+support in $\Spec Z$.
+
+\begin{lemma}[The diagonal corner]\label{lem:corner23}
+Complete the block algebra at $z$. In the completed $P_\alpha$
+take the summand $P_{\alpha,x}$ for the idempotent of the
+local factor at $x$ of $A_\alpha\otimes_Z\widehat Z_z$.
+For separated $x$ its endomorphism ring is the completed
+local factor $\widehat{(A_\alpha)}_x$.
+\end{lemma}
+\begin{proof}
+One may do everything with the endomorphism algebra of a
+finite compact projective generator containing $P_\alpha$ and
+$W$, by Lemma~\ref{lem:input23} and Helm's block generator.
+Completion is flat on the centre. The algebra of the inducing
+scalars is finite over it, so after completion it is a finite
+product of the completed local factors. Apply the left and
+right $x$ idempotents to the filtration of
+Lemma~\ref{lem:array23}. A nonzero resulting piece would have
+a closed point giving an array with both row and column supports
+equal to $x$, by finiteness and Nakayama. Any nonempty
+off-diagonal cell would contribute a common entry to two
+different rows of $x$, which is impossible. Exactly the
+diagonal piece remains. Its map into the endomorphisms is
+induction, a ring homomorphism. This proves the ring assertion,
+including nilpotents.
+\end{proof}
+
+\begin{lemma}[Meeting the Whittaker summand]\label{lem:meet23}
+On every orbit of independent row twists there is a separated
+point $x$ at which $P_{\alpha,x}$ is a summand of the completed
+$W_z$.
+\end{lemma}
+\begin{proof}
+Starting anywhere on the orbit, choose in each row a generic
+irreducible quotient of the corresponding Whittaker projective
+at that row character. Indeed its specialization is nonzero
+by projectivity and $\End(W_j)=Z_j$ (the endomorphisms of the
+central specialization are $k$). Any simple quotient is generic
+by representability of the top derivative. The supports are
+the specified ones by Helm's point description. Their external
+product is an irreducible representation of the Levi.
+
+Twist the rows independently. Dat's generic irreducibility
+theorem \cite[Theorem 5.1]{Dat23} gives a Zariski dense set
+of twists for which the induction of this irreducible is
+irreducible. Its lattice hypothesis holds over finite extensions
+of $\Q_p$, as recalled immediately before that theorem. Separation
+is a nonempty open condition on the twisting torus, since a
+coincidence between rows imposes a nontrivial ratio condition
+up to a finite stabilizer. Choose a twist satisfying both.
+The resulting induced irreducible $\pi$ is generic by the
+Whittaker formula for induction. One can see this directly
+by first adjunction from the full Gelfand--Graev object and
+the Jacquet formula. It is a quotient of $P_\alpha$ on which
+the inducing scalars on the source specialize at $x$, so the
+quotient survives on $P_{\alpha,x}$.
+
+This last projective has local endomorphism ring by
+Lemma~\ref{lem:corner23}. Both it and $W_z$ map onto $\pi$.
+Lift the two quotient maps through one another by projectivity.
+The composite on $P_{\alpha,x}$ induces identity on the indicated
+quotient. If it were a nonunit, its difference from identity
+would be a unit, impossible since that difference maps to
+zero under the quotient. This splits the summand.
+\end{proof}
+
+\begin{theorem}[No invisible modular projective arrow]\label{thm:faithful23}
+For arbitrary compact projectives $V,V'$ in a residual block
+the homomorphism
+\[
+  \Hom_G(V,V')\longrightarrow
+   \Hom_Z\big(\Hom_G(W,V),\Hom_G(W,V')\big)
+\]
+is injective.
+\end{theorem}
+\begin{proof}[Direct proof by Fourier inversion]
+We give a second route to the assertion, independent of
+Lemmas~\ref{lem:array23}--\ref{lem:meet23} and of any generation
+claim for the lists. In fact the source may be arbitrary.
+For the block in question $\Hom_G(W,-)$ represents the top
+derivative, that is, twisted coinvariants for the standard
+nondegenerate character $\chi$ of the upper unitriangular group.
+Here we use the full Gelfand--Graev representability in the
+coefficient convention of \cite[Section 3]{HelmWhittakerIntegral2016},
+then project to the block. A map from the full object to the
+block factors through that projection.
+
+We check explicitly the coefficient issue in using
+Lemma~\ref{lem:inverse18} outside the standing odd-prime convention
+of Part IX. Choose a smooth additive character of conductor
+$\mathfrak o$ over $k$ by the trace pairing and a compatible
+system of $p$-power roots of unity. These roots exist and remain
+distinct for every $\ell\ne p$. Volumes of the lattices used there
+are powers of $p$ up to inversion. At column $j$ the character sum
+on $\pi^{-R}\mathfrak o^{j-1}/\pi^m\mathfrak o^{j-1}$ vanishes
+away from zero by translation by a character with value different
+from one. At zero the sum is $q^{(R+m)(j-1)}$, a unit also for
+$\ell=2$. The replacement of the zero frequency by a nonzero lift
+uses the infinitude of $F$, and the changes of variables use only
+units and powers of $q$. Thus the proof of the inversion formula
+applies verbatim over this $k$.
+
+Let $b:D\to Q$ have zero derivative with $Q$ projective. Embed
+$Q$ as a summand of a sum of $k[G/J]$ for compact open pro-$p$
+subgroups $J$ (averaging and smoothness). Project onto any
+coordinate and denote the composite by $b_J$. For $d\in D$ put
+$f=b_J(d)$, viewed as a compactly supported function on $G$.
+For every mirabolic $a$,
+$[L(a)f]_\chi=[b_J(ad)]_\chi=0$.
+For any $g$, choose a left invariance level and a support bound
+for $f$ as in Lemma~\ref{lem:inverse18}. Each summand of its
+formula for $f(g)$ factors through one of these zero classes.
+Thus $f=0$. All coordinate projections vanish, proving $b=0$.
+This argument precedes specialization in the centre.
+\end{proof}
+
+\begin{proof}[Alternative proof by independent twists]
+First take $V=P_\alpha,V'=P_\beta$. The kernel $N$ is a
+right $A_\alpha$-submodule, since precomposition preserves
+invisibility. If nonzero, by Lemmas~\ref{lem:orbit23}
+and~\ref{lem:meet23} it has a point $x$ of support with
+$P_{\alpha,x}$ a summand of $W_z$. After completing at $z$,
+the source $x$ component of $N$ is nonzero by faithful local
+completion. More precisely localize the finite source-scalar
+module at $x$ and then complete. This is faithfully flat there,
+and equals the right $x$ factor of completion at $z$ since the
+source algebra is finite over the centre. The entire completed
+kernel need not be concentrated at this factor. Every arrow in
+the indicated factor kills every map from $W_z$ to
+$P_{\alpha,x}$. Indeed the vanishing composition pairing
+extends by scalar extension and ordinary matrix corners compute
+all completed Hom spaces. Taking a split projection onto
+$P_{\alpha,x}$ gives zero for the arrow itself, a contradiction.
+
+The $P_\alpha$ generate by the minimal Jacquet argument of
+Theorem~\ref{thm:fullcenter17}. In particular this includes
+the one-row Whittaker objects, which see the cuspidal but
+nonsupercuspidal cases. Passing to finite sums and summands
+finishes the proof.
+\end{proof}
+
+There is no conflict with Example~\ref{ex:lost22}. Reduction
+of the coefficient ring modulo $\varpi$ retains the variables
+in the Bernstein centre. Subsequent specialization at a closed
+central character need not preserve this injectivity. There is
+also no faithfulness assertion on the Whittaker spaces of all
+smooth objects.
+
+\section{Saturation, induction and uniqueness}\label{sec:saturation23}
+
+\begin{lemma}[Integral generation]\label{lem:igen23}
+The sum of the $P_\alpha$ generates the integral block, and
+continues to generate the whole indicated summand after arbitrary
+change of coefficients.
+\end{lemma}
+\begin{proof}
+Use the module algebra of a compact projective generator from
+Helm. The trace ideal of the sum of the $P_\alpha$ is the ideal
+of endomorphisms of that generator factoring through finite
+sums of them. Its quotient vanishes after reduction by the
+minimal Jacquet argument in the proof of
+Theorem~\ref{thm:fullcenter17} and the base change of Hom.
+For clarity, that part works at $\ell=2$ as well: the column
+character projections there average only over finite $p$-groups,
+and exact Jacquet functors and second adjunction require
+$\ell\ne p$. The opposite parabolic used there is conjugate to
+an upper parabolic with reversed list. Every such list is present.
+Generation gives a surjection from a sum of lists onto the reduced
+block generator, hence a splitting through a finite subsum by
+projectivity and compactness. This is exactly vanishing of the
+trace quotient modulo $\varpi$ by right exactness of reduction.
+It vanishes upon inverting $\varpi$ as well. Indeed after
+extension to $\overline K$ the list of ordinary cuspidal
+generators inducing the generator of Lemma~\ref{lem:generator22}
+occurs as a summand in the list indexed by their integral
+types. Here the integral Whittaker object on a given row
+splits into the ordinary Whittaker objects of its lifts,
+including the specified cuspidal block. The generic Bernstein
+decomposition is the one used in Lemma~\ref{lem:input23}.
+Faithful extension of fields descends this vanishing.
+The quotient ideal calculation is in a finite module over
+a Noetherian centre. Hence the quotient is killed by a
+uniform power of $\varpi$, and equals its own multiple by
+$\varpi$. It is zero. This expresses identity by a finite
+factorization which persists under base change.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:integral23}]
+Apply \eqref{eq:W23} to the integral projectives and let
+$L_{\alpha\beta}$ be the image of smooth maps in
+$\Hom_Z(A_\alpha,A_\beta)$. Over $\overline K$ the comparison
+of Part XIV applies, using the characteristic-zero argument
+over an algebraically closed coefficient field, or an abstract
+identification with $\C$ with matching conventions.
+Corollary~\ref{cor:mark22} gives the zero subspace for an
+individual Whittaker factor. The allocation rule of
+Theorem~\ref{thm:ind22} therefore gives exactly the strict
+box inequality in Definition~\ref{def:integral23}.
+This proves injectivity integrally by torsion freeness and
+identifies the rational image. Hom here commutes with field
+extension since its source module is finitely presented over
+the centre. All tests on the split components descend by
+faithfully flat scalar extension. In particular
+\[
+ L_{\alpha\beta}\subset\mathcal H_{\alpha\beta},
+ \qquad L_{\alpha\beta}[1/\varpi]
+            =\mathcal H_{\alpha\beta}[1/\varpi].
+\]
+
+Let $h$ be any operator in the right lattice, and choose the
+least $a\ge0$ with $\varpi^a h$ represented by a smooth map
+$f$. If $a>0$, the reduction of $f$ acts by zero in the
+coordinates \eqref{eq:W23}. Theorem~\ref{thm:faithful23}
+forces that reduction to be zero as a map of representations.
+Lemma~\ref{lem:input23} gives $f=\varpi f'$ integrally.
+Indeed the reduction kernel on Hom is $\varpi$ times Hom,
+by the base-change isomorphism. Cancel $\varpi$ in the torsion-free
+operator module to contradict minimality. This proves
+\eqref{eq:I23} on the nose.
+
+For the injectivity after arbitrary coefficient change, regard
+the action as an injection into $\Hom_{\OO}(A_\alpha,A_\beta)$.
+It remains injective as an action modulo $\varpi$ by
+Theorem~\ref{thm:faithful23}. Successive division proves the
+same modulo every $\varpi^r$ using torsion freeness of $A_\beta$.
+For any finitely generated coefficient module the result follows
+by the structure theorem over a discrete valuation ring. For
+an arbitrary coefficient algebra each proposed kernel element
+uses finitely many coefficients. Put them in a finitely
+generated $\OO$-submodule. The equations on each input vector
+already vanish there by flatness of $A_\beta$ over $\OO$.
+This proves injectivity without commuting an infinite product
+with tensor product.
+
+Finally use Lemma~\ref{lem:igen23} and restricted Yoneda on
+the lists. Normalized induction of two projectives on the lists
+is the concatenated list by transitivity. Under \eqref{eq:W23}
+the induced map on operators is the tensor product by naturality
+of adjunction and transitivity of the Jacquet formula, just as
+in Theorem~\ref{thm:ind22}. This also gives an independent
+description on the spectral side. Tensor two operators, retaining
+the order of the boxes. A crossing pair between the factors
+allows either the entire corresponding summand or zero. A
+pair inside one factor is handled by its own subspace condition.
+The same argument works factorwise if the total supports
+are first separated into the allocations to the two factors.
+Thus the operation preserves \eqref{eq:I23}. Passing to
+presentations gives the asserted coherent induction comparison
+and the compatibility with coefficient extension.
+\end{proof}
+
+\begin{corollary}[A modular recognition theorem]\label{cor:rigid23}
+Over any of the coefficient algebras above, identify the
+Whittaker projectives in all ranks with the one-box
+representables and identify their scalar actions by the
+specified invariant rings. Require a linear colimit-preserving
+comparison to respect ordered induction coherently and carry
+the adjunction map
+\[
+       j_\alpha:W\longrightarrow P_\alpha
+           \quad\text{to the map corresponding to }1\in A_\alpha
+\]
+with the prescribed identifications. Then it is an equivalence.
+Two such comparisons admit a unique isomorphism respecting
+the markings and induction identifications.
+\end{corollary}
+\begin{proof}
+On lists the object identifications are forced. Every map
+$W\to P_\alpha$ is $a j_\alpha$ for an inducing scalar $a$
+by \eqref{eq:W23}. It is enough to prescribe $j$ for binary
+splittings and their block projections by transitivity.
+Consequently every comparison has the same action on maps
+out of $W$. For $f:P_\alpha\to P_\beta$ its composites with
+all those maps are known, so injectivity in
+Theorem~\ref{thm:integral23} forces its entire action.
+Presentations extend the identifications uniquely.
+The induction diagrams agree on the generators by construction
+and therefore on all objects. Existence is the preceding theorem.
+\end{proof}
+
+\begin{remark}[Which structure is retained?]
+The construction works even when $q=1$ in $k$, and when the
+multiplicity is at least $\ell$. No averaging by a Weyl group
+in the residue field has been used. Its price is the integral
+parameter ring and the complete list of inducing types. It
+does not show that taking invariants on the residual stack
+commutes with reduction. Nor does it reconstruct those integral
+data from the set of residual irreducibles. The markings in
+Corollary~\ref{cor:rigid23} specify more than the modular
+point assignment. They have the advantage of using only
+one sort of map in addition to the scalar operations.
+\end{remark}

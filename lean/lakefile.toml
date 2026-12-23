@@ -1,0 +1,14 @@
+name = "MathOS"
+defaultTargets = ["TameGL2AndLocalDetection", "MathOS"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "TameGL2AndLocalDetection"
+
+[[lean_lib]]
+name = "MathOS"
+roots = ["MathOS.Epoch5Audit"]

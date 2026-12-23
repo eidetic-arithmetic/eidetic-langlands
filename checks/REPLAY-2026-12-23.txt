@@ -1,0 +1,95 @@
+Fresh finite-check replay of exact source scripts for this draft export (23 December 2026).
+Source snapshot: 5a0e2c706b2da6f1413477364ae533e7dff721fe
+Each script executed with python3 -B and assertions enabled. All nine scripts exited successfully. No Lean build/replay performed.
+
+verify_torus.py — PASS
+32 nonreduced matrix witnesses checked
+216 cyclic homotopy powers checked
+512 two-sided identities (15) checked over the integers
+1127 weighted Hilbert coefficients (12)-(13) checked
+
+
+verify_saturation.py — PASS
+2882 refinement multiplicities
+1348 cycle transfer values including inverse monomials
+338832 flag tests on 48 path profiles
+28 truncated node annihilator tests
+
+
+verify_naturality.py — PASS
+1225 periodic steps and 37 normalizing lattices
+930318 ordered flag and allocation tests
+1800 associativity tests with nontrivial changes of identification
+1296 cluster profiles and 5 distinct-chain maxima
+625 rank-one failure tables
+480 conjugation determinants
+
+
+verify_missing_object.py — PASS
+p=3 n=2 q=4 length=6 blocks={3: 2, 6: 1}
+p=3 n=3 q=4 length=12 blocks={3: 3, 6: 2, 15: 1}
+p=3 n=3 q=additive length=18 blocks={3: 3, 6: 2, 33: 1}
+p=2 n=2 q=7 length=10 blocks={2: 1, 18: 1}
+linear p=2 P=4 s=4 d=2 survived=146/256
+linear p=2 P=8 s=4 d=3 survived=3760/4096
+linear p=3 P=9 s=4 d=2 survived=3445/6561
+linear p=3 P=3 s=6 d=4 survived=651/729
+nonlinear d=2 p=2 P=4 first zero=7 bound=7
+nonlinear d=3 p=2 P=4 first zero=9 bound=10
+nonlinear d=3 p=2 P=4 first zero=10 bound=10
+disk P=2 transgression units=[1, 1, 1, 1]
+disk P=3 transgression units=[2, 2, 1, 1]
+disk P=4 transgression units=[1, 1, 1, 1]
+disk P=5 transgression units=[3, 3, 3, 3]
+disk P=8 transgression units=[1, 1, 1, 1]
+linear p=2 P=4 s=7 d=4 survived=11622/16384
+four-variable product ranks [9, 35, 84, 156, 196, 156, 84, 35, 10, 1, 0]
+
+
+verify_inertia_flags.py — PASS
+n=2 ell=2 q=3: twisted, pairs, columns, critical = [6, 12, 12, 48]
+n=2 ell=3 q=2: twisted, pairs, columns, critical = [24, 96, 192, 240]
+n=2 ell=3 q=4: twisted, pairs, columns, critical = [24, 96, 192, 912]
+n=3 ell=2 q=3: twisted, pairs, columns, critical = [336, 504, 504, 0]
+Finite common lines and quotients, cyclic pencil: 78 of 108
+Ordered socle tests over F5: 64
+
+
+verify_smooth.py — PASS
+Bruhat labels 347741
+finite double cosets 50
+carry coboundaries 19733
+skew monomials 10343
+projected inertia orbits 123
+
+
+verify_failures.py — PASS
+Matrix commutators 73728
+2 1 equal 64 implications, 7 points, 4 ring pairs
+3 1 equal 729 implications, 13 points, 9 ring pairs
+2 2 equal 4096 implications, 28 points, 16 ring pairs
+2 2 mixed 4096 implications, 28 points, 16 ring pairs
+2 3 equal 262144 implications, 112 points, 64 ring pairs
+2 3 mixed 262144 implications, 112 points, 64 ring pairs
+Implication checks 533273
+Solutions of u^2=5 at depth three: 10 0
+
+
+verify_reconstruction.py — PASS
+Finite orientation tests: 45200
+Exhaustive and sampled logarithmic-derivative tests: (6561, 240)
+Central lift tests by linear algebra: 33
+
+
+verify_whittaker.py — PASS
+Leaf counts [2, 4, 8, 64, 64]
+p_coeff 7 q 2 roots (1, 2) seed 1 orders {0: 3, 1: 1}
+p_coeff 3 q 2 roots (1, 2) seed 5 orders {0: 2, 1: 2}
+p_coeff 7 q 2 roots (1, 1, 1) seed 1 orders {0: 36}
+p_coeff 7 q 2 roots (1, 2, 4) seed 6 orders {0: 12, 1: 21, 2: 3}
+p_coeff 7 q 2 roots (1, 1, 2) seed 1 orders {0: 27, 1: 9}
+p_coeff 5 q 2 roots (1, 2, 4) seed 1 orders {0: 19, 1: 16, 2: 1}
+p_coeff 5 q 2 roots (1, 1, 2, 2) seed 1 orders {0: 324, 1: 216, 2: 36}
+p_coeff 3 q 2 roots (1, 1, 2, 2) seed 3 orders {0: 136, 1: 304, 2: 136}
+p_coeff 7 q 2 roots (1, 1, 2, 4) seed 1 orders {0: 192, 1: 336, 2: 48}
+p_coeff 5 q 2 roots (1, 2, 3, 4) seed 3 orders {0: 132, 1: 316, 2: 124, 3: 4}

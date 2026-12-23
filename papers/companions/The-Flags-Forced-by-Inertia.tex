@@ -1,0 +1,1982 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\uu}{\mathfrak u}
+\newcommand{\Gr}{\operatorname{Gr}}
+\setlength{\emergencystretch}{3em}
+\title{The flags forced by inertia\\[3pt]
+\large Spectral generation in every tame rank and a test for the local comparison}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra.}}
+\date{December 16, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every tame inertia type in characteristic prime to $q$
+we generate the bounded equivariant coherent category with
+nilpotent singular support by derived partial flags, with
+constant coefficient bundles on the flags. The kernel filtration
+of an obstruction matrix specifies the parabolic. The equation
+on the corresponding projective hypersurface is linear in
+Frobenius. Its zero-coefficient locus can be built by successive
+affine bundles even at repeated blocks. This replaces a
+rank-two determinant calculation. We then give an equivalence
+criterion for an independently defined analytic action.
+After identification of the probes of the generators,
+faithfulness into the generators supplies fullness. We specify
+the outstanding analytic assertions separately. In rank three
+at $q\equiv1\bmod\ell$ with $\ell$ odd we give ten sheaves
+up to constant tensor factors on the unipotent component.
+The first lost power recovers the plane quotient.
+A failure of full faithfulness after the object tests forces
+an exact shift of the error at every successive kernel.
+For the analytic Whittaker object the degree-zero kernel
+of torus restriction is supported exactly at Frobenius roots
+of multiplicity at least $\ell$. We compare all unit maps
+including collisions, give generators of the lost ideal and
+compute sharp Artin detection costs.
+\end{abstract}
+
+\section{The target and the result}
+
+Let $k$ be algebraically closed of characteristic $\ell>0$,
+$q>1$ a prime power coprime to $\ell$,
+$V=k^n$, $G=\GL(V)$ and $E=\End(V)$. We study
+\[
+             F=\Phi S-S^q\Phi=0,\qquad S,\Phi\in G,
+\]
+on the scheme $X$ of all tame pairs, or on any union
+of the open and closed factors indexed by the characteristic
+polynomial of $S$ on geometric points. Impose the full
+matrix equation, including its nilpotents. Write $\mathcal X=[X/G]$ for simultaneous
+conjugation. This is the tame problem in the Frobenius convention
+of \cite{Torus}. The original case has $q\equiv1\bmod\ell$
+and geometrically unipotent $S$.
+The problem here is the spectral half of a local categorical
+comparison. The analytic half concerns the independently
+defined spectral action on sheaves on the stack of bundles
+of Fargues--Scholze \cite{FS}.
+
+For each ordered composition of $n$ let $P$ stabilize a flag
+of those successive dimensions, with Lie algebra $\pp$ and
+strictly upper block ideal $\uu$. Use the same letters for
+the associated bundles on $G/P$. The space of pairs preserving
+the flag is smooth before imposing the equation. On this
+space form the Koszul complex of $F$ as a section of $\pp$,
+with its exterior powers in nonpositive degrees.
+For a finite-dimensional rational $P$-module $D$ tensor this
+complex by the corresponding bundle and push it to $\mathcal X$
+on the chosen component. Denote the result by $I_P(D)$.
+
+More precisely, the inclusion of upper pairs and the quotient
+$E^*\to\pp^*$ give a map of Koszul algebras from the ambient
+equation algebra to this one. The ambient algebra resolves
+$\cO_X$ on the open used below. Restriction of scalars and
+proper projection in the flag variable define the indicated
+derived pushforward. Thus the construction does not require
+the upper equations to be a regular sequence. For $P=G$ one
+gets the constant bundles. For a proper $P$ it is spectral
+induction of a constant Levi bundle when $D$ is inflated from
+the Levi, in the untwisted derived pull-push convention.
+
+\begin{theorem}[Spectral generators]\label{gen}
+The thick closure of the $I_P(D)$ is exactly
+$D^b\Coh_{\rm nil}(\mathcal X)$, with the hypersurface
+definition below. It suffices to use the compositions
+\[
+                  b_1\ge b_2\ge\cdots\ge b_h>0
+\]
+and simple Levi coefficients. No bound $\ell>n$ is needed.
+\end{theorem}
+
+There are finitely many flag types, with a family of
+coefficients for each. A finite-dimensional $P$-module
+has a composition series with the unipotent radical acting
+trivially on each simple, by normality and existence of
+invariants for unipotent groups. Hence the two formulations
+agree once the assertion for those flag types is proved.
+In rank three only $(3),(2,1),(1,1,1)$ are needed.
+The intermediate plane is forced by a square-zero obstruction
+of rank one. For rank four a square-zero obstruction of rank
+two forces a plane with a two-dimensional quotient. This
+statement concerns generators of the whole support category.
+It does not assert that a particular power image has every
+one of those directions in its singular support.
+
+\section{Equation variables and the meaning of nilpotent}
+
+We work on a $G$-invariant principal affine open $A$ of the
+smooth pair space, large enough to contain $X$ and cutting
+out the other components of the equation. Here is a precise
+choice. The multiset of eigenvalues is permuted by powering
+by $q$ at any solution. Hence only finitely many characteristic
+polynomials occur. Separate the chosen polynomials from the
+others by a polynomial in the coefficients. Also invert the
+symmetric product over pairs of roots $\alpha,\beta$ of
+$(\alpha^q-\beta^q)/(\alpha-\beta)$, interpreted by polynomial
+division. At a repeated nonzero root the factor is invertible.
+At distinct roots it is nonzero because powering permutes
+the spectrum.
+On this open $S$ is a polynomial in $S^q$ universally.
+Indeed in the monic root algebra the change from the power
+basis to powers of the $q$th power has this Vandermonde
+quotient as determinant, by the polynomial identity for
+distinct indeterminate roots. This observation works over
+arbitrary test rings.
+
+The $n^2$ equations cut out a complete intersection on $A$.
+For each occurring conjugacy class of $S$ its $q$th power
+has that class. There are only finitely many choices.
+The fibre of conjugators is a torsor for the centralizer,
+so each stratum has dimension $n^2$. Regularity of the
+ambient and the count of equations now suffice. Compare
+\cite[\S4]{Missing}. The case $n=1$ is included.
+
+Put $e=n^2$ and use the trace pairing. Consider
+\[
+ Y=\{(S,\Phi,[N])\in A\times\mathbb P(E):
+                  \tr(NF)=0\},\qquad
+ X\xleftarrow{\pi}X\times\mathbb P(E)\xrightarrow{j}Y .
+\]
+Our condition on a bounded equivariant coherent object $M$
+is that $\Psi M=j_*\pi^* M$ be perfect on the frame off
+the projectivized nilpotent matrices. All derived operations
+on the quotient use rational equivariance.
+
+\begin{lemma}[Normalization of the dual variable]\label{norm}
+At a critical direction over a solution, nilpotence of $N$
+is equivalent to nilpotence of the dual variable for the
+equation $\Phi S\Phi^{-1}-S^q$, and also for its
+multiplicative normalization.
+\end{lemma}
+\begin{proof}
+The derivative in $\Phi$ gives $SN=NS^q$. Thus
+$B=N\Phi$ commutes with $S$, and $\Phi N$ commutes
+with $S^q$, hence with $S$. Differentiating in $S$ gives
+\[
+ B=\sum_{i=0}^{q-1} S^{q-1-i}\Phi N S^i
+   =qS^{q-1}\Phi N .
+\]
+Here $q$ is a unit in $k$. The dual variable for the additive
+conjugacy equation is $\Phi N$. Conjugation by $\Phi$
+takes $B$ to $q^{-1}S^{1-q}B$ and normalizes the algebra
+generated by $S,S^{-1}$. Therefore $(B\Phi^{-1})^j$
+is $B^j$ times invertible factors, proving the equivalence.
+The multiplicative normalization multiplies the dual by a
+commuting unit. Only critical points matter since at all
+other points the hypersurface is regular.
+\end{proof}
+
+\begin{lemma}[Projection back to the frame]\label{projection}
+The right adjoint $\Psi^!=R\pi_*j^!$ satisfies
+$\Psi^!\Psi M\simeq M$. It takes restrictions of ambient
+equivariant bundles and their thick closure into the thick
+closure of constant bundles on $X$.
+\end{lemma}
+\begin{proof}
+The normal bundle of $j$ is the kernel $K$ of
+$E\otimes\cO\to\cO(1)$, namely $\Omega^1(1)$ under the
+trace identification. The embedding is regular of
+codimension $e-1$ by the ambient regular sequence after
+omitting the tautological combination locally. The
+self-intersection filtration for $j^!j_*$ has the unit
+and terms tensored by $\bigwedge^a K[-a]$ for $a>0$.
+It follows by the Koszul resolution of the embedding,
+or by filtering the derived self-intersection bimodule
+before tensoring with the input. The exterior Euler
+sequences give $R\Gamma(\Omega^a(a))=0$ for $1\le a<e$.
+For ambient bundles use $j^!=Lj^*(-)\otimes\det K[1-e]$
+and the projective bundle formula. Ambient generation
+is detailed below.
+\end{proof}
+
+
+
+\section{Localizing the equation direction}
+
+We record the equivariant details that enter the proof.
+Use $D^b\Coh$ throughout. All the spaces in the argument
+have equivariant ample bundles, or are invariant locally
+closed subspaces of such spaces. On an invariant open an
+equivariant coherent sheaf extends to the ambient space.
+Indeed take the quasi-coherent direct image and choose
+finitely many generators after twists by ample line bundles,
+then take finite-dimensional rational spans and the coherent
+image. The same argument extends coherent subobjects inside
+a given extension by intersection with the direct image.
+It gives coherent localization for the bounded categories
+by lifting finite complexes and roofs, with kernel generated
+by sheaves on the closed complement via the ideal-power
+filtration. One can work up to summands throughout.
+In particular to generate it suffices to generate on the
+open by restrictions of available objects and to have the
+pushforwards from the closed complement. This follows
+also by taking the Verdier quotient by the supported
+subcategory and then taking thick closures.
+
+On a product of projective spaces of representations the
+diagonal resolutions generate by line twists with constant
+representation coefficients. Indeed the other factor of
+each term after projection gives a bounded complex of
+finite-dimensional representations. This proof works for
+a nonreductive stabilizer as well. Restriction gives the
+same assertion on invariant opens of affine representations
+and on their products with the projective factors.
+For vector bundles over a base or torsors under vector
+bundles the pullbacks of generators suffice. For the latter,
+compactify the torsor by the projective bundle of the
+extension by a trivial line classified by the torsor.
+The relative diagonal resolution applies and the tautological
+line becomes trivial on the affine part. Equivalently the
+affine transition maps act linearly in one more homogeneous
+coordinate. These arguments apply also to invariant opens
+of those towers.
+
+\begin{lemma}[From perfection to support]\label{cut}
+For $M$ with the indicated nilpotent condition, $\Psi M$
+belongs to the thick closure in $Y$ of ambient restrictions
+and equivariant coherent sheaves supported over the
+projective nilpotent cone.
+\end{lemma}
+\begin{proof}
+The equation of $Y$ is a section of $\cO(1)$. For any
+bounded coherent $L$ on $Y$ the hypersurface triangle for
+the immersion $i:Y\to A\times\mathbb P(E)$ gives an
+operator $L\to L(-1)[2]$ invertible modulo ambient
+restrictions. Indeed the middle term $Li^*i_*L$ in the
+self-intersection triangle is such a restriction, by the
+ambient calculation above.
+
+Take a nonzero-degree characteristic coefficient $s$ of
+$N$ of degree $a$ and work on $D_+(s)$. There $L=\Psi M$
+is perfect after forgetting equivariance. The affine
+ambient coordinate ring there has good filtration as a
+$G$-module. For each matrix factor the Cauchy filtration
+for the polynomial matrix algebra has induced factors for
+the two general linear groups. Restrict to conjugation
+using duality of the defining spaces with the corresponding
+change of Borel, and the good filtration tensor product
+theorem \cite{J}. Localization at invariant polynomials
+is a filtered colimit, and the degree zero part after
+homogeneous localization is a direct summand. These
+operations preserve good filtration by the usual Ext test.
+The ambient algebra is finitely generated.
+
+The underlying derived self-Hom of $L$ on this open is
+bounded with coherent cohomology. The twists have only
+$a$ possibilities there. Each cohomology module is finite
+over the ambient algebra. The theorem of Srinivas and
+van der Kallen \cite[Theorem 1.1]{SVK} gives finite good
+filtration dimension and hence bounded rational cohomology
+for each. The equivariant Hom spectral sequence therefore
+kills a sufficiently high iterate of the operator on this
+open. This is where nonequivariant perfection must be
+supplemented in modular characteristic.
+
+Multiplying that iterate by a sufficiently high power
+of $s$ kills it globally, with the appropriate twist.
+Indeed the direct limit of Hom along multiplication by
+$s$ computes Hom on the principal open. To see this take
+a bounded-above equivariant vector bundle resolution of
+the source using the ample line and finite rational spans.
+Against a bounded target the Hom complex is bounded below.
+A finite affine \v Cech calculation of underlying cohomology
+commutes with this limit, as does rational group cohomology
+by the cochain bar complex. Equivalently compute derived
+global Hom first with its rational action and then take
+derived invariants. In fixed degree only a bounded range
+of these bounded-below complexes contributes.
+
+Modulo ambient restrictions the operator is invertible.
+Thus $L$ is a summand there of a cone of multiplication
+by a power of $s$, up to a shift and twist. This cone
+is supported on the zero locus of $s$ and is still perfect
+on all remaining nonnilpotent opens. Repeat on the cone
+for every characteristic coefficient. The final support
+is nilpotent. Passing from the quotient back to the thick
+closure and filtering by powers of the closed ideal proves
+the assertion.
+\end{proof}
+
+\begin{lemma}[The flags have the required support]\label{upper}
+Every $I_P(D)$ satisfies the nilpotent condition.
+\end{lemma}
+\begin{proof}
+Retain the flag variable before proper projection. Over
+the upper pair space the functional defined by $N$ on
+$\pp$ is nonzero unless $N\in\pp^\perp=\uu$, which
+would imply nilpotence. Where it is nonzero one can use
+$\tr(NF)$ as one of the Koszul equations for the upper
+pair. It is a non-zero-divisor on the smooth upper
+ambient with variable $[N]$, since $F$ is not identically
+zero there. After resolving this one equation the remaining
+Koszul complex is perfect on the restricted hypersurface.
+The latter embeds regularly in the hypersurface with
+flag variable by the lower entries of the pair, by
+Tor independence of the hypersurface equation. Proper
+projection along the smooth projective flag preserves
+perfection. This calculation computes $\Psi I_P(D)$
+by flat base change in the projective direction and
+composition of pushforwards.
+\end{proof}
+
+\section{The coefficient of Frobenius}
+
+Fix a nonzero projective nilpotent orbit $\mathcal O$,
+write $H$ for the stabilizer of its chosen line, and
+temporarily work over that orbit, equivalently with
+$H$-equivariance on a fibre. Line twists from rescaling
+the representative are understood. Set
+\[
+ K_i=\ker N^i,\quad b_i=\dim K_i/K_{i-1},\quad
+ P=\operatorname{Stab}(K_\bullet),\quad c=\dim\uu .
+\]
+The $b_i$ decrease weakly, and $2c=n^2-\sum b_i^2$.
+The advantage of the equation of \S1 is
+\[
+                   \tr(NF)=\tr((SN-NS^q)\Phi).
+\]
+Write $L(S)=SN-NS^q$. Denote by $Z$ the zero locus of
+$L$ on the allowed $S$-space.
+
+\begin{lemma}[The twisted centralizer]\label{twisted}
+Scheme-theoretically, $Z$ lies in the upper $S$-space.
+It is smooth of dimension $\sum b_i^2$, and can be built
+by invariant opens and affine bundle torsors starting
+from a point, equivariantly for $H$. Inside the upper
+space it is cut out regularly by the $c$ entries of
+$L(S)$ in $\uu$.
+\end{lemma}
+\begin{proof}
+First use just invertibility and the Vandermonde open
+of \S2, imposing the remaining open at the end. From
+$SN=NS^q$ the kernel $K=\ker N$ is preserved by $S^q$,
+hence by $S$ by polynomial inversion. The induced
+operator $S'$ on $V'=V/K$ satisfies the same equation
+for $N'$ induced by $N$. The open condition descends to
+the quotient since the Vandermonde product for a block
+triangular matrix factors into the two diagonal products
+and the cross factors. Iterating proves the upper
+assertion over all base rings.
+
+Conversely, fix $S'$ solving the smaller equation.
+The isomorphism $\bar N:V'\to\im N$ prescribes the
+restriction of $S$ to $\im N$ as
+$\bar N(S')^q\bar N^{-1}$. It also has to induce $S'$
+on $V'$. Compatibility of the two prescriptions is
+exactly $S'N'=N'(S')^q$. Lifts exist by linear algebra,
+locally in families, and form a torsor under
+\[
+                          \Hom(V/\im N,K).
+\]
+Indeed one extends the prescribed map on $\im N$ using
+arbitrary lifts of the prescribed quotient map on a
+complement. Conversely the equation follows on composing
+with $N$ since $NS^q$ factors through $V'$.
+The construction is unchanged under rescaling $N$.
+Retain the invariant open of invertible lifts satisfying
+the open condition. The fibre step contributes $b_1^2$
+parameters, and the new column lengths are $b_2,b_3,\ldots$.
+When $N'=0$ the remaining operator is free. This proves
+the dimension and smoothness, with nonempty opens at
+the identity. In the upper space $L$ takes values in
+$\uu$. Since the upper space has dimension $n^2-c$,
+the $c$ equations have precisely the required codimension.
+\end{proof}
+
+
+\section{Exchanging two closed loci}
+
+\begin{proposition}\label{exchange}
+On $Y_{\mathcal O}$ the bounded equivariant coherent
+category is generated by the structure sheaf and the
+pushforward of the structure sheaf of the upper pair
+locus, both with arbitrary finite $H$-coefficients.
+\end{proposition}
+\begin{proof}
+On $L(S)\ne0$ the equation cuts out a hyperplane bundle
+in the $\Phi$ variable, with the open of invertible
+matrices retained. By \S3 its category is generated by
+the restrictions of constant $H$-representations.
+On $L(S)=0$ all $\Phi$ are allowed. This closed locus
+is $Z$ times the open of invertible matrices and has
+the same generation property by Lemma~\ref{twisted}.
+Thus we need only produce its pushed structure sheaf
+with coefficients.
+
+Pass first to the hypersurface $Y'$ on which $S$ is
+upper. Its inclusion into $Y_{\mathcal O}$ is regular
+with Koszul resolution by the lower $S$ entries.
+Indeed the hypersurface equation on the upper ambient
+is a non-zero-divisor, since $L$ is generically nonzero
+there by Lemma~\ref{twisted}. Consequently the structure
+sheaf of $Y'$ with coefficients is already available.
+
+On $Y'$ let $v$ be the lower part of $\Phi$, valued in
+$E/\pp=\uu^*$. The equation reads $\langle L,v\rangle=0$.
+Remove $v=0$. The section $L$ now takes values in the
+rank $c-1$ kernel of evaluation by $v$ on $\uu$, with
+the harmless line for $N$ understood. It is a regular
+section there. Its zero locus is $Z$ with the free
+$\Phi$ open, and has codimension $c-1$ by the dimension
+calculation above. Its Koszul resolution uses only
+bundles generated by constant coefficients, by the exact
+sequence of the kernel and its exterior sequences.
+For $c=1$ the section has rank zero, giving the same
+conclusion directly.
+
+On the complement $v=0$ in $Y'$ we have exactly the
+upper pairs. Their ambient space is open in two copies
+of the linear $H$-space $\pp$. Thus their coherent
+category is generated by constant coefficients.
+Localization on $Y'$ now produces the pushed sheaf of
+$Z$ times the $\Phi$ open, modulo the upper pairs and
+the constant bundles on $Y'$. Push this calculation to
+$Y_{\mathcal O}$. This proves the proposition.
+\end{proof}
+
+\section{Closing the orbits and proving generation}
+
+\begin{proof}[Proof of Theorem~\ref{gen}]
+The inclusion into the nilpotent category is
+Lemma~\ref{upper}. By Lemmas~\ref{projection} and
+\ref{cut} it suffices to apply $\Psi^!$ to generators
+over the projective nilpotent cone. We explain the
+compactifications needed for this step. In particular,
+restriction to one orbit alone would not justify
+a generation claim on its closure.
+
+For the flag type of \S4 use the proper map
+\[
+                B_P=\mathbb P_{G/P}(\uu)
+                        \longrightarrow \mathbb P(E).
+\]
+Its image is the orbit closure and it is an isomorphism
+over the orbit. Indeed a strictly lowering endomorphism
+has each flag step contained in the corresponding kernel,
+forcing equality on the specified orbit. The kernels
+are subbundles there and give the inverse in families.
+The orbit is open in the image by the maximum rank
+conditions on all powers, and the source is irreducible.
+Every $H$-coefficient on the orbit is generated by
+restrictions of bundles $D\otimes\cO_{B_P}(t)$, with $D$
+from $G/P$. Extend the coefficient equivariantly to
+$B_P$ and use the relative projective diagonal resolution.
+Equivariant coherent sheaves on $G/P$ are precisely
+bundles of finite $P$-modules.
+
+Consider two proper pushforwards to $Y$, in each case
+using these coefficients. The first source is
+$Y\times_{\mathbb P(E)} B_P$, the second consists of
+upper pairs over $B_P$, where the hypersurface equation
+holds identically. They restrict over the orbit to the
+two types of Proposition~\ref{exchange}. These global
+objects generate the supported category up to taking
+their thick closure in $Y$. To see this, order the
+finitely many orbits by successive removal of an open
+orbit from a closed union. In that union the objects
+for the removed orbit come from its closure and restrict
+to generators on the open. Use coherent localization
+there, then push to $Y$ and continue on the boundary.
+Nilpotent thickenings are handled by the ideal-power
+filtration. This argument only needs generation of the
+pushforwards, with no assertion of full faithfulness
+for a closed immersion.
+
+The first type is an ambient restriction. Before taking
+the hypersurface, push the coefficient from $A\times B_P$
+to $A\times\mathbb P(E)$. The defining equation remains
+regular on the source, since for fixed nonzero $N$ the
+coefficient $L(S)$ is not identically zero. The two-term
+resolution of the hypersurface and projection formula
+give the asserted derived restriction. Lemma~\ref{projection}
+therefore treats this type.
+
+For the second type compute $Lj^*$ by the Koszul complex
+of $F$ in $K$ on the hypersurface, then include the
+determinant and shift for $j^!$. Over the upper pairs
+on $B_P$ there is an exact sequence
+\[
+                    0\to\pp\to K\to K/\pp\to0 ,
+\]
+and the section belongs to $\pp$. The filtration on
+$\bigwedge K^*$ by the factors from $(K/\pp)^*$ gives
+graded pieces the Koszul complex on $\pp$ tensored by
+$\bigwedge^i(K/\pp)^*[i]$. This is a filtration of
+modules over the pulled-back equation algebra. Indeed
+the exterior action by $K^*$ preserves the filtration by
+at least $i$ quotient-dual factors, and on a graded piece
+acts through $\pp^*$. Thus it computes the object over
+$X$, not merely a complex after forgetting to $A$.
+One can make this base change on the derived fibre
+product using the free Koszul algebra resolving $j$.
+Proper pushforward and this pullback commute in that
+description by derived base change, equivalently by
+tensoring with the finite Koszul resolution locally.
+The determinant twist and all other coefficient factors
+come from $B_P$. Pushing first along its projective
+fibres over the flag gives bounded complexes of finite
+$P$-modules. The remaining push gives exactly objects
+in the thick closure of the $I_P(D)$. This proves the
+reverse inclusion.
+\end{proof}
+
+\subsection*{Rank three in coordinates}
+For the plane flag use blocks $2,1$ and let $N$ have
+only an upper column $w\ne0$. For upper
+$S=\left(\begin{smallmatrix}A&b\\0&t\end{smallmatrix}\right)$
+the entire coefficient $L$ is the upper column
+$(A-t^q I)w$. Thus the restricted equation pairs two
+entries with the two lower entries of $\Phi$. Removing
+the zero lower row leaves just one Koszul equation for
+the coefficient-zero locus. The full flag type has
+three such entries. The construction supplies the
+intermediate plane generator even though restriction to
+a sum of three ordered lines forgets the off-diagonal
+information.
+
+\section{An analytic criterion using maps into the flags}
+
+Work with enhanced stable categories and exact functors.
+Let $\cD=D^b\Coh_{\rm nil}(\mathcal X)$ and let $\cP$
+be the thick subcategory of constant bundles. It is
+closed under tensors and duals. Write $\mathcal F$ for
+the generators of Theorem~\ref{gen}, including constant
+bundles. In the independent idempotent complete analytic
+category $\cA$ of compacts suppose a $\cP$-action and
+an object $W$ are given. Write $T(U)=U\star W$.
+The tests below require naturality over the enhanced
+category $\cP$, including its morphisms.
+
+\begin{theorem}[Detection supplies fullness]\label{criterion}
+The following conditions suffice for an equivalence
+$\cA\simeq\cD$ taking $T(U)$ to $U$ and respecting
+the $\cP$-action.
+\begin{enumerate}
+\item The unit test is an isomorphism
+$\RHom_{\cD}(U,\cO)\to\RHom_{\cA}(T(U),W)$ for every
+$U\in\cP$.
+\item For $F\in\mathcal F$ there are compact objects $A_F$
+generating $\cA$ thickly, with $A_U=T(U)$ on constants,
+and equivalences of right $\cP$-modules
+\[
+           \RHom_{\cA}(T(-),A_F)\simeq
+                           \RHom_{\cD}(-,F)|_{\cP}.         \tag{1}
+\]
+Use the unit identifications on constants.
+\item For every $F$ a morphism $X\to A_F[i]$ from a
+compact object is zero if all its composites with maps
+$T(U)\to X$ vanish, for $U\in\cP$. Shifts are included.
+\end{enumerate}
+Conversely a compatible equivalence with these markings
+implies the three conditions. In the third condition for
+sufficiency it is enough to test sources $A_E$ and the
+shifted cones of the approximations below for $E\in\mathcal F$.
+\end{theorem}
+
+\begin{proof}
+By rigidity the unit assertion gives full faithfulness
+on $\cP$. For any bounded coherent $E$ take a bounded-above
+resolution by finite free frame modules with rational
+coefficients. These exist by taking finite rational spans
+of generators on the affine frame and resolving successive
+kernels, or by resolving a bounded complex from the top
+degree down. Let $U_j\to E$ be its finite brutal truncations
+starting at degree $-j$. Their cones are cohomologically
+bounded above by $-j-1$ for large $j$. Consequently for
+each fixed bounded coherent $F$ and integer $i$,
+\[
+          \Hom(E,F[i])\longrightarrow\Hom(U_j,F[i])         \tag{2}
+\]
+is an isomorphism for large $j$, by the ordinary
+cohomological truncation bounds on maps out of the cone
+and its shift. This also proves the required detection
+on the spectral side. Neither uniform vanishing in $i$
+nor bounded cohomological dimension of rational invariants
+is assumed.
+
+We recall why restricted enhanced Yoneda $Y_{\cP}$ is
+fully faithful on bounded coherent objects. This point
+matters since the finite truncations in (2) need not
+converge after testing in the other variable. On the
+affine frame with ring $R$ use the free-forgetful bar
+resolution from rational representations to equivariant
+$R$-modules. Its free terms have the form $R\otimes L$
+for bounded complexes of possibly infinite rational
+representations. For finite $L$ the assertion for maps
+out of such a term is Yoneda. For arbitrary $L$ write it
+as a filtered union of finite subcomplexes. The restricted
+modules of free terms commute with this union since the
+rational bar cochains computing maps from a finite
+coefficient commute with filtered unions in the fixed
+bounded-below range. Mapping out of a filtered colimit
+takes the homotopy limit on both sides. Finally the
+augmented bar resolution is split on forgetting to
+rational complexes. Testing by a free finite coefficient
+amounts to derived rational Hom into that split diagram,
+hence still realizes to its augmentation. This extends
+to every test in $\cP$ by finite cones and summands.
+The original resolution realizes to its target as well.
+Mapping out of the realizations proves the assertion.
+All these unbounded constructions can be taken in the
+derived category of equivariant modules. Bounded coherent
+objects compute the same maps there by cutting down
+finite extensions and roofs to coherent ones using
+Noetherianity and rational spans.
+
+Analytic testing $X\mapsto\RHom(T(-),X)$ thus lands in
+the essential image of $Y_{\cP}$ by (1) and thick
+generation. Composing with its inverse on that image
+gives an exact functor $C:\cA\to\cD$, fully faithful
+on maps from any $T(U)$ into any compact by evaluation.
+Rigidity identifies its action on $U\star X$ by moving
+$U^\vee$ across the tests. Enhanced Yoneda carries the
+coherences, so this is an action-compatible functor.
+
+It remains to prove fullness without assuming any
+composition table for flags. For $f:E\to F[i]$ take
+$U_j\to E$ as in (2). Lift both this arrow and its
+composite with $f$ to analytic arrows from $T(U_j)$.
+Complete the first lift to a triangle
+\[
+            T(U_j)\to A_E\to B_j\to T(U_j)[1].
+\]
+The obstruction to extending the second lift is a map
+$B_j[-1]\to A_F[i]$. Its image by $C$ vanishes since
+$f$ exists. Every composite from a probe is therefore
+zero by faithfulness on maps from probes. The third
+condition kills the obstruction itself. An extension
+now exists and its spectral image equals $f$ by (2).
+Injectivity follows by the third condition with source
+$A_E$. This holds in every shift, hence on mapping
+complexes. Thick generation in both variables and
+Theorem~\ref{gen} finish the proof. Conversely transport
+the flag objects and use (2).
+\end{proof}
+
+
+
+\section{What to calculate on the analytic side}
+
+For a constant probe with coefficient $U$, (1) has a
+concrete right side. Let $B_P^0$ be the coordinate ring
+of the open upper pair space for one fixed flag and
+$\operatorname{Kos}_{\pp}(F)$ its equation complex. Then
+\[
+ \RHom_{\cD}(U,I_P(D))=
+ R\Gamma\left(P,\ U^\vee|_P\otimes D\otimes
+          \operatorname{Kos}_{\pp}(F;B_P^0)\right).          \tag{3}
+\]
+This is adjunction along the proper flag projection followed
+by the identification of the equivariant flag space with
+the quotient by $P$. The formula uses derived rational
+invariants. Retaining the module structure over the probes
+in (3) is part of the comparison.
+
+\begin{proposition}[A hyperplane and a line]\label{hyper}
+For the parabolic of type $(a,1)$ in every rank $a+1$,
+the upper equation complex in (3) resolves the ordinary
+ring of upper solutions. In rank three this holds for
+every flag type required by Theorem~\ref{gen}.
+\end{proposition}
+\begin{proof}
+Write the upper matrices as
+\[
+ S=\begin{pmatrix}A&b\\0&t\end{pmatrix},\quad
+ \Phi=\begin{pmatrix}H&v\\0&z\end{pmatrix},\quad
+ Q=\sum_{i=0}^{q-1} A^i t^{q-1-i}.
+\]
+After the diagonal equations the remaining column is
+\[
+                   (H-zQ)b+(tI-A^q)v=0.                    \tag{4}
+\]
+On geometric points $t^{q-1}=1$. Powering permutes the
+spectrum of $A$ and fixes $t$, so the image of $tI-A^q$
+equals that of $tI-A$. On $V_a/(A-tI)V_a$ the operator
+$Q$ is scalar $qt^{q-1}=q$.
+Here $V_a$ denotes the hyperplane. The operator $H$
+acts on this quotient. The defect $r$ of the rank of
+(4) is precisely the cokernel dimension of $H-qz$ on it.
+
+Fix the Jordan type of $A$. The allowed $H$ form a coset
+of the centralizer of $A$. One conjugator acts as the
+identity on the quotient. On the generalized $t$-space
+use substitution $T\mapsto(t+T)^q-t$ on each
+$k[T]/T^j$ with $T=A-tI$. The other generalized
+eigenspaces contribute nothing to the quotient.
+On the quotient the centralizer maps onto a parabolic
+with blocks indexed by the lengths $j$, grouping equal
+lengths. Indeed a homomorphism between these $t$-primary cyclic
+modules has arbitrary constant coefficient exactly
+when the source is at least as long as the target.
+All such triangular matrices lift, and invertibility
+lifts by Nakayama. In particular the diagonal blocks
+are independent general linear matrices.
+
+For fixed $z$ the condition that the characteristic
+polynomial contain $(Z-qz)^r$ has codimension at least
+$r$ in this parabolic. Distribute the required multiplicity
+among its diagonal blocks. In each square block of size
+$l$ and required multiplicity $h$, choose an invariant
+$h$-plane carrying $qz$ plus a nilpotent. The Grassmannian
+cost and the lower zero block cancel, while the nilpotent
+cone has dimension $h^2-h$. This proves the codimension
+bound, which applies in particular to the rank defect.
+The diagonal pair stratum has dimension $a^2$ by \S2,
+and $z$ adds one. The fibre of (4) has dimension $a+r$.
+Thus the whole upper scheme has dimension at most
+$a^2+1-r+a+r=\dim P$. The equation count in the smooth
+ambient gives the reverse bound on every component,
+so the equations are regular also scheme-theoretically.
+
+For $(1,1,1)$ apply (4) with the first pair already
+upper of size two. Its scheme has dimension three by
+the preceding result. A defect of at least one requires
+$qz$ to be an eigenvalue, costing at least one by the
+free choice of $z$. Defect two requires $A=tI_2$ and
+$H=qzI_2$, leaving only one parameter among the four
+diagonal-pair and $z$ parameters. The same dimension
+argument finishes the full flag. The unflagged case
+was proved in \S2.
+\end{proof}
+
+In particular for the plane in rank three the calculation
+on the right of (3) uses the two-by-two equation, the
+line equation $t^{q-1}=1$ and the two entries of (4).
+In the original unipotent case with $\ell\mid q-1$,
+replacing $t$ by one in the ring would change the test.
+The eigenvalue argument above was only on geometric points. The result does not remove derived
+invariants or higher direct images along the flag.
+
+\subsection*{What remains of the comparison}
+The analytic candidates for proper flags are normalized
+geometric Eisenstein objects from the corresponding Levi
+Whittaker translates. Theorem~\ref{criterion} specifies
+what has to be established for these candidates, including
+their shifts and twists. Even at the plane in rank three,
+identifying the analytic probe complex with (3) compatibly
+with the action remains an independent calculation.
+So do compact generation on the analytic side, the unit
+test, and detection of arrows into the chosen objects.
+A vanishing test for degree-zero maps between smooth
+projectives alone does not test arrows out of the cones
+$B_j[-1]$.
+
+The role of enhanced Whittaker coefficients and Eisenstein
+compatibility in the broader local conjecture is developed
+by Hansen and Mann \cite{HM}. We have not used a theorem
+asserting that compatibility in the modular case. The
+argument here gives a generator calculation on the stated
+spectral component and a necessary and sufficient test for
+a marked analytic comparison. It does not supply an
+unconditional analytic equivalence in higher rank. It also
+does not require the rank-two analytic comparison of
+\cite[Theorem 12.1]{Torus} or identify any constructed
+automorphic category with the independent one by definition.
+
+
+\section{Several orbits of wild inertia}
+
+The preceding calculation has an extension where the
+tame matrices occur on multiplicity spaces. We specify
+the presentation so that the assertion about support
+has an unambiguous meaning. For context on local
+parameter stacks see \cite{DHKM,FS}.
+
+\begin{corollary}\label{prod}
+For a finite product of the pair stacks of \S1, allowing
+different ranks and powers $q_i$ prime to $\ell$, impose
+the hypersurface condition on the direct sum of the
+equations, with every component of the direction nilpotent.
+The external products of the flag generators generate
+the resulting category.
+\end{corollary}
+\begin{proof}
+Use one projective space on the sum of equation spaces.
+There are finitely many projective nilpotent orbits for
+the product group. Each nonzero nilpotent is conjugate
+to every nonzero scalar multiple of itself by rescaling
+Jordan chains. Thus the tuples are classified by their
+component types, allowing zero entries. At a zero entry
+use the one-step flag. The coefficient of the tuple
+of Frobenius matrices is the tuple of the $L_i$ of
+\S4, whose zero locus is the product of the indicated
+towers. On the upper spaces the number of equations
+is $\sum c_i$. Removing the zero lower tuple gives the
+single kernel of rank $\sum c_i-1$ in \S5. The closure
+map uses the projectivization of $\bigoplus\uu_i$ on
+the product of the flags. The argument of \S6 now
+gives the exterior products, since simple representations
+of a product of Levi groups are exterior products.
+
+For clarity, the cohomology bound of \S3 also holds
+for the product. Use one characteristic coefficient
+from one factor at a time. The ambient affine algebra
+on that open is a tensor product of the individual good
+filtration algebras, one with the projective localization
+and the others with affine direction coordinates.
+More precisely, in the total homogeneous localization
+before taking degree zero the factors are independent.
+For a finite module over this tensor product apply
+\cite{SVK} to the first group, treating the other algebras
+as trivial for this group. The cohomology is bounded
+and finite over the first invariant ring tensored with
+the remaining algebras. The invariant ring is finitely
+generated by reductive invariant theory. Iterate by the
+group cohomology spectral sequence. For a finite module
+over the degree zero algebra, first extend it to the
+homogeneous localization. Its degree zero summand is
+the original module, so the bound descends. This proves
+the only additional boundedness needed.
+\end{proof}
+
+\begin{proposition}[A fixed wild quotient]\label{wild}
+Let $F_0$ be a local field of residue size $q$ and
+residue characteristic $p\ne\ell$. Fix an open subgroup
+of wild inertia normal in the Weil group and quotient
+by it, leaving finite wild group $D$.
+Consider representations on finite locally free modules
+over discrete $k$-algebras with continuous inertia.
+Fix the multiplicities of the irreducible $D$-types,
+constant on Weil orbits. After choices of extensions the
+parameter groupoid in families is the product of the
+pair stacks on the multiplicity spaces, one per occurring
+orbit. In this presentation with componentwise nilpotent
+directions Corollary~\ref{prod} applies.
+\end{proposition}
+\begin{proof}
+The tame quotient of the Weil group is the semidirect
+product of procyclic prime-to-$p$ inertia by the infinite
+cyclic Frobenius, acting by the $q$th power in our
+convention. For a fixed simple $D$-type $\tau$, take
+its stabilizer $W_\tau$ in the quotient Weil group.
+Modulo $D$ its inertia is an open subgroup of tame
+inertia and the image of its degree map is $f\mathbb Z$.
+Choose a generator of this inertia and a lift of degree
+$f$. Their tame relation has exponent $q^f$.
+One may lift the inertia generator to an element $s$
+whose procyclic closure has prime-to-$p$ order in the
+profinite sense. Indeed discard the pro-$p$ factor of
+the closure of any lift in inertia. The remaining closure
+maps isomorphically to the specified tame subgroup as
+its kernel is a subgroup of $D$. Write $\phi$ for the
+degree lift. Then $\phi s\phi^{-1}=d s^{q^f}$ with $d\in D$.
+
+Choose intertwining matrices for $s$ and $\phi$ on
+$\tau$. The action of $s$ on $D$ has finite order prime
+to $p$. The corresponding power of its intertwiner
+is scalar by Schur's lemma. Rescale to make that power
+one. The two sides of the remaining relation then differ
+by a scalar. Rescaling the $s$ intertwiner again by a
+$(q^f-1)$st root of that discrepancy in the appropriate
+direction enforces the relation. The conjugate $\phi s\phi^{-1}$ has prime-to-$p$
+pro-order. The already extended representation of
+$D\rtimes\overline{\langle s\rangle}$ is continuous,
+so the matrix for $d s^{q^f}$ in it has order prime
+to $p$. The matrix obtained by conjugating the $s$
+intertwiner has the same property. Since the two differ
+by a scalar they commute, proving the assertion about
+the discrepancy. As $q^f-1$ is prime to $p$ the second
+rescaling is continuous. The relations now define an
+extension $\widetilde\tau$ to $W_\tau$, by continuity
+on inertia and the splitting by the degree lift.
+
+The algebra $k[D]$ is split semisimple. Hence formation
+of the multiplicity space $\Hom_D(\tau,-)$ commutes
+with base change and gives finite locally free modules.
+Using $\widetilde\tau$ on the source of this Hom gives
+an action factoring through $W_\tau/D$. The inverse
+construction tensors by $\widetilde\tau$ and induces
+over the finite set of cosets. Evaluation on each
+isotypic summand proves that these constructions are
+mutually inverse, also on arrows.
+
+Finally the tame matrix equation for $q^f$ automatically
+gives continuous inertia on discrete coefficient rings.
+In the universal finite type matrix ring the eigenvalues
+at geometric points have orders dividing some common
+integer $b$ prime to $p$ by the cycle argument in \S2.
+Thus $S^b-I$ is nilpotent by Cayley--Hamilton and
+nilpotence of the nilradical. A sufficiently high
+$\ell$-power kills the unipotent part, so $S$ has
+bounded finite prime-to-$p$ order universally.
+This proves the assertion for families.
+\end{proof}
+
+This product presentation concerns the spectral groupoid
+and its stated support condition. It does not assert a
+matching factorization of sheaves on bundles. In particular
+passing from a multiplicity-space flag to an analytic
+Eisenstein object still requires the functorial calculation
+in (1).
+
+\subsection*{Finite checks}
+The accompanying \texttt{verify\_inertia\_flags.py} checks
+the rank defects in (4) and the critical normalization
+in small finite fields, and the kernel flag and transverse
+rank calculation for the twisted centralizer. These are
+checks of matrix identities, not of generation or of
+the analytic hypotheses.
+
+
+\section{The first lost map gives the hyperplane object}
+
+Return to the independent comparison of \S7. In (3) even
+the target of a probe is presented as a derived calculation
+on a parabolic. We now compute the target before taking
+probes. This also identifies the relation between the image
+construction of \cite{Missing} and the flags used here.
+Throughout this section $n\ge2$. On the frame put $R=k[X]$,
+write $V_R=R\otimes V$, and let
+\[
+  D=R[t^{\pm1},z^{\pm1}]/(t^{q-1}-1),\qquad
+  C=V_R/(S^{q-1}-1)V_R .
+\]
+The image in the denominator is stable under $\Phi$.
+Indeed the relation gives containment, which is equality
+since powering permutes the spectrum and the divided
+difference at each $(q-1)$st root is invertible there
+on the corresponding primary part. More directly,
+$\Phi$ induces a surjection on the quotient, hence an
+automorphism by Noetherianity. On $C$ the operators
+$S,\Phi$ commute. They give the $D$-action of $t,z$.
+
+Let $f:Y_1\to X$ forget a stable hyperplane and let $L$
+be the universal quotient line. This is the ordinary
+incidence scheme by Proposition~\ref{hyper}. There is a
+lift to $\operatorname{Spec}D$ using the actions on $L$.
+In particular $Y_1$ is the relative projectivization of
+one-dimensional quotients of the following $D$-module:
+\[
+        \operatorname{coker}\big[\,S-t,\ \Phi-z\,\big]
+                         \simeq C.                           \tag{5}
+\]
+For (5), the relations reduce every Laurent monomial on
+a vector to another vector, and force $S^{q-1}=1$.
+Conversely the commuting actions on $C$ give the inverse.
+The projectivization assertion follows on arbitrary bases.
+By itself a projectivization does not compute its sections.
+
+\begin{theorem}[The quotient and its powers]\label{quotient}
+Equivariantly on the frame, for every $j\ge1$,
+\[
+                 Rf_*L^j=\operatorname{Sym}_D^j C             \tag{6}
+\]
+in degree zero, by the natural quotient map. Also $Rf_*\cO$
+and $Rf_*L^{-1}$ are concentrated in degree zero. The three
+modules at $j=-1,0,1$ are maximal Cohen--Macaulay wherever
+nonzero, and the first and last are $R$-duals.
+For geometrically unipotent $S$ and $\ell\mid q-1$, put
+$m=(q-1)_\ell$. Then
+\[
+          0\longrightarrow (S-I)^m V_R\longrightarrow V_R
+                        \longrightarrow f_*L\longrightarrow0. \tag{7}
+\]
+Thus the first missing image is the kernel of passage to
+the universal hyperplane quotient.
+\end{theorem}
+
+\begin{proof}
+Use first the ambient affine ring of $A$ from \S2 in place
+of $R$ in $D$, calling the result $D_0$. Work on the
+projective space of line quotients of $V$ over $D_0$,
+with $\cO(1)=L$ and kernel bundle $K$. The two row
+equations
+\[
+                    \lambda(S-t)=\lambda(\Phi-z)=0
+\]
+for the universal quotient $\lambda$ cut out a scheme $B$.
+They are a regular sequence of length $2n$. On each
+standard chart one solves for one row of each matrix,
+retaining the open conditions. This uses no reduction of
+the $t$ ring. On $B$ the remaining relator $F$ takes values
+in $\Hom(V,K)$ since $t^q=t$. Its $n(n-1)$ equations are
+regular. Indeed $B$ is Cohen--Macaulay of dimension
+$2n^2-n$, and Proposition~\ref{hyper} gives dimension
+$n^2$ for the resulting incidence with varying flag.
+The variables $t,z$ are uniquely recovered on that incidence.
+
+Use the Koszul complex on $B$ for the remaining equations.
+Its term of degree $-b$ before twisting is
+$\bigwedge^b(V\otimes K^*)$. Resolve this bundle on the
+projective space by the exterior quotient sequence of
+\[
+         0\to V\otimes L^{-1}\to V\otimes V^*
+                                      \to V\otimes K^*\to0.
+\]
+In resolution degree $-i$, $0\le i\le b$, the term has
+line twist $-i$ and constant coefficient
+$\Gamma^i V\otimes\bigwedge^{b-i}(V\otimes V^*)$,
+where $\Gamma$ denotes divided powers. Exactness follows
+by locally splitting and using the dual homogeneous Koszul
+complexes. Resolve restriction to $B$ by the row Koszul
+complex, whose degree $-l$ has twist $-l$.
+One may compute these last two resolutions for each
+individual term of the first complex. No global lift of
+the remaining section off $B$ is needed.
+
+After twisting by $j$, a contributing projective cohomology
+degree $h$ has total degree $h-l-i-b$.
+Degree zero cohomology gives no positive total degree.
+Top cohomology requires $l+i\ge n+j$, hence contributes
+in total degree at most $-1-j-b$. This proves the
+vanishing for $j\ge-1$ since the original pushforward
+has no negative cohomology. For $j\ge1$ the top row also
+misses total degree $-1$. For $b=0$ the degree zero
+answer before imposing $F$ is therefore the ordinary
+degree $j$ symmetric quotient by the two row relations.
+For $b=1$ the degree zero sections on $B$ of the twisted
+exterior bundle are generated by sections with constant
+matrix coefficient and homogeneous polynomials of degree
+$j$, by the same estimate before the shift by $-b$.
+Their image is precisely the ideal of entries of $F$
+times the row quotient. Terms with $b\ge2$ cannot supply
+a differential into degree zero since their total degree
+is at most $-2$. This gives (6), including the claimed map.
+
+For the duality statement, both $X$ and the flag incidence
+are Gorenstein of the same dimension. Their dualizing lines
+agree under pullback. In fact for any regular upper
+presentation of \S8, the flag canonical line is
+$\det(E/\pp)^{-1}$, the two lower conditions contribute
+$\det(E/\pp)^2$ and the upper equation contributes
+$\det\pp=\det(E/\pp)^{-1}$. The ambient matrix spaces
+and the full equation have trivial determinant characters.
+Proper duality therefore gives
+\[
+                  R\Hom_R(Rf_*L^j,R)=Rf_*L^{-j}.
+\]
+Vanishing in both directions for $|j|\le1$ proves the
+depth assertion by local duality. Finally $S-I$ is
+nilpotent over $R$ on the indicated component. Factoring
+$S^{q-1}-1$ there gives $(S-I)^m$ times a unit, proving
+(7).
+\end{proof}
+
+For example an analytic construction of the degree-one
+object in (7) by a cone on the lost endomorphism would
+leave its kernel in degree $-1$. One needs a quotient
+by the image, or an independent construction with the
+same module of tests. The distinction persists when
+the last power is nonzero.
+
+\section{The unmarked incidence and the centralizer}
+
+There is a useful second way to recover a flag object,
+using only commuting endomorphisms of the quotient.
+Let $G_0=f_*\cO$. This is a finite $R$-algebra acting
+on $C$.
+
+\begin{theorem}\label{central}
+There are natural isomorphisms
+\[
+ G_0 \ \simeq\ D/\operatorname{Ann}_D C \ \simeq\
+                  \End_D C
+       =\{a\in\End_R C:[a,S]=[a,\Phi]=0\}.                  \tag{8}
+\]
+In particular the algebra on the right is commutative.
+\end{theorem}
+\begin{proof}
+The projective degree calculation for $b=0,j=0$ still
+shows that $D_0\to H^0(B,\cO)$ is surjective, since
+the top cohomology has total degree at most $-1$.
+For $b>0$ the bound is at most $-b$.
+Thus $D\to G_0$ is surjective. To prove the rest we
+keep track of the size of the noncyclic locus.
+
+For a geometric pair let $r(t,z)$ be the dimension of
+the simultaneous quotient of $V$ with eigenvalues $t,z$,
+that is, the dimension of the fibre of (5).
+The locus where some $r(t,z)\ge2$ has codimension at
+least two in $X$. Fix the conjugacy class of $S$.
+Only finitely many $t$ can occur. On the $t$-coinvariants
+the matrices induced by $\Phi$ run over a parabolic
+with constant fibre dimension, by the centralizer
+description in Proposition~\ref{hyper}. For fixed $z$,
+requiring a cokernel of dimension at least $r$ in a
+parabolic costs at least $r(r+1)/2$ dimensions. Here
+are details. For upper triangular matrices stratify
+the kernel $r$-planes by pivot positions
+$i_1<\cdots<i_r$ using last nonzero positions.
+The cell has dimension $\sum(i_j-j)$. Requiring the
+given upper triangular matrix minus $z$ to kill the
+plane gives $\sum i_j$ independent equations, first
+on a coordinate plane and then by upper triangular
+conjugation. For a parabolic, choose refining complete
+flags inside its diagonal blocks stable by those blocks.
+This triangularizes the matrix and the parameter cost
+of the flags is exactly the difference of the dimensions
+of the parabolic and its Borel. The bound follows.
+Varying $z$ costs one dimension. The pair strata all
+have dimension $n^2$, as used in \S2.
+
+Remove this closed exceptional locus, denoting the open
+by $U$. Closedness also follows from the finite scheme
+of possible eigenvalue pairs, using the two characteristic
+polynomials. On $U$ the module $C$ over $D$ is locally
+cyclic at each point of its support by Nakayama.
+The projectivization there is the spectrum of the
+annihilator quotient, and its tautological bundle
+corresponds to an invertible module on that quotient.
+Consequently $G_0\to\End_D C$ is an isomorphism there.
+
+Both sides extend uniquely through codimension two.
+For $G_0$ and $C$ this follows from Theorem~\ref{quotient}
+by depth. For the endomorphisms, extend the images of
+a finite list of generators of $C$ by that same depth
+property. All relations and commutations extend by
+uniqueness. This proves the isomorphism globally and
+identifies the kernel of $D\to G_0$ as asserted.
+\end{proof}
+
+The use of the joint centralizer is essential. Taking
+the $R$-endomorphisms alone would allow mixing different
+marked eigenvalues. This is the same distinction between
+separate observations and a common witness that motivated
+the experiments in \cite[\S\S1--2]{TG}. Here the witness
+is a single quotient line for two operators.
+
+
+
+\section{Ten sheaves in rank three}
+
+In this section $n=3$, $\ell$ is odd, $\ell\mid q-1$
+and inertia is geometrically unipotent. For the full
+flag $\ell_1\subset H\subset V$ put $L=V/H$, $M=\ell_1^*$.
+Write $g$ for the projection of the stable full flags
+and put $B_{jk}=Rg_*(L^jM^k)$. Use the following list,
+retaining the frame actions:
+\[
+  R,\qquad C^\vee_R,\ G_0,\ C,\qquad
+       B_{jk}\quad(-1\le j\le1,\ 0\le k\le1).              \tag{9}
+\]
+Here $C^\vee_R=\Hom_R(C,R)$. A vector bundle tensor
+factor below means a finite rational constant coefficient,
+and we allow all such factors.
+
+\begin{theorem}[A bounded list and unique extension]\label{ten}
+The ten entries in (9) are sheaves and generate $\cD$
+with the indicated tensor factors and thick closure.
+Let $U_*$ be the open in $X$ where both common eigenlines
+and common quotient lines are finite in number on geometric
+fibres. The complement has codimension at least two.
+For $i:U_*\hookrightarrow X$ every entry $B$ satisfies
+\[
+                          B=i_*i^*B                           \tag{10}
+\]
+as an ordinary coherent sheaf. Over $U_*$ all the flag
+projections used in (9) are finite. Their possibly
+nonreduced structure is retained in (10).
+\end{theorem}
+
+\begin{proof}
+The projective plane of hyperplanes is generated
+equivariantly by $L^{-1},\cO,L$ with constant factors,
+by its diagonal resolution. The full flag is the
+projective line bundle of lines in the plane, requiring
+the two additional twists $1,M$. Pull the resulting
+resolutions to the incidence schemes and push. This
+works for the homogeneous coefficient bundles since
+they have finite locally free resolutions on the flag
+in the thick sense. Theorems~\ref{gen} and \ref{quotient}
+give generation and the first four assertions of
+concentration.
+
+We prove concentration for the other six, keeping track
+of a possible higher cohomology term. Write $Z$ for the
+full flag variety, $\Omega=\Omega^1_Z$ and
+$\cO(j,k)=L^jM^k$. The two upper conditions on the
+ambient matrices have Koszul coefficients
+$\bigwedge^a\Omega,\bigwedge^b\Omega$. The upper
+equations then have coefficient $\bigwedge^c\pp^*$.
+Use the exact sequence
+$0\to\Omega\to E^*\to\pp^*\to0$ and the divided power
+resolution of \S10. In degree $-r$ of that resolution
+the nonconstant factor is $\Gamma^r\Omega$, with
+$0\le r\le c$. Thus a positive direct image can only
+come from cohomology in degree greater than
+$a+b+c+r$ of
+\[
+ \cO(j,k)\otimes\bigwedge^a\Omega\otimes
+                \bigwedge^b\Omega\otimes\Gamma^r\Omega .       \tag{11}
+\]
+The two successive Koszul computations are legitimate
+by Proposition~\ref{hyper}, as in (6).
+
+Here are the required vanishings. The incidence variety
+$Z$ is a divisor of type $(1,1)$ in the product of two
+projective planes. Its line bundles in (9) have no
+positive cohomology by the divisor sequence. The conormal
+sequence shows $H^{\ge2}(\Omega(j,k))=0$. Indeed
+$H^3(\cO(j-1,k-1))=0$ by duality with canonical line
+$\cO(-2,-2)$ up to constant characters. Each restricted
+ambient cotangent summand has zero cohomology in degrees
+at least two by the divisor sequence and the Euler
+sequence on the planes. Explicitly the unshifted
+cotangent twists range from $-1$ to $1$ and have
+cohomology only possibly in degree one. In the subtracted
+term the cotangent twist is at least $-2$ and the line
+twist on the other plane at least $-2$, so no degree
+three or higher is possible.
+
+It remains to check $H^3((\Omega\otimes\Omega)(j,k))=0$,
+which also suffices for $\bigwedge^2\Omega$ since two
+is invertible. Put $T=T_Z$, $a'=2+j\ge1$, $b'=2+k\ge2$.
+By duality we must exclude sections of
+$T\otimes T(-a',-b')$. The two relative tangent lines
+of the projections are $\cO(2,-1)$ and $\cO(-1,2)$
+up to constant characters. Their direct sum in $T$
+has quotient $\cO(1,1)$, by differentiating the two
+projections or taking determinants. A section maps
+to zero in the tensor square of the quotient. Indeed
+on each fibre of either projection the relative tangent
+is killed by this quotient, so the map on that fibre
+factors through the tensor square of a trivial bundle
+twisted by a strictly negative line. The remaining
+filtered pieces before twisting have degrees
+$(3,0),(0,3),(4,-2),(-2,4),(1,1)$. None has sections
+after twisting, by restriction to a ruling of negative
+degree. This proves the desired vanishing. Since
+$\dim Z=3$, these cases exhaust (11), including the
+possibility $r=c=1$.
+
+For extension, the codimension estimate of \S11 and
+the corresponding estimate on dual lines give the
+assertion about $U_*$. In the present rank one can
+see more directly exactly where both projections have
+positive-dimensional fibres. Put $T_0=S-I$ at a
+geometric point. Since $m\ge3$, $S^q=S$ there.
+If $T_0$ is regular there is just one stable full flag.
+For type $(2,1)$ take $T_0=E_{12}$. Then
+\[
+           \Phi=\begin{pmatrix}x&b&c\\0&x&0\\0&d&y\end{pmatrix},
+                         \qquad xy\ne0 .
+\]
+On the kernel and on the quotient by the image the
+two induced triangular matrices have respective
+off-diagonal entries $c,d$. Infinite choices require
+$x=y$ and the respective entry zero. Both failures
+therefore cost three conditions. For $T_0=0$, a
+nonregular three-by-three $\Phi$ has codimension at
+least three by Jordan type. Here an invariant full
+flag fibre has dimension at most one unless $\Phi$
+is scalar. Indeed for a double semisimple eigenvalue
+one chooses a line in its plane and the order of the
+remaining eigenvalue. For a single nontrivial block
+of type $(2,1)$ the line is the image or the plane
+is the kernel of the nilpotent part. The same description
+bounds the fibres for $T_0$ of type $(2,1)$. The scalar
+pair locus has codimension eight.
+
+Proper quasi-finite flag maps on $U_*$ are finite. For
+the full flag entries, proper duality as in \S10 gives
+\[
+          R\Hom_R(B_{jk},R)=Rg_*(L^{-j}M^{-k}).
+\]
+At points of codimension two the right side has no
+higher cohomology. In a neighborhood one of the line
+or plane projections to the frame is finite. Over that
+partial incidence the remaining flag lies in a projective
+line bundle as a closed subscheme. The remaining twist
+has degree at least $-1$. Its first direct image
+vanishes by the ambient line bundle sequence, since
+the kernel sheaf has no second direct image. At points
+of codimension at least three away from the scalar
+pairs the right side has amplitude at most one by the
+fibre bound, and at scalar pairs at most three. These
+bounds use the cohomological dimension theorem for
+proper maps, equivalently formal functions on the
+infinitesimal fibres.
+
+As $R$ is Gorenstein, local duality now gives depth
+at least two everywhere on the complement of $U_*$
+for each full flag entry. The first four entries have
+this depth already by \S10. Vanishing of the first two
+local cohomology groups gives (10). All extension
+statements respect equivariance by uniqueness.
+\end{proof}
+
+\subsection*{A description without projective pushforward on the open}
+In the indicated rank $U_*$ is covered by the opens
+where $A=S+\alpha\Phi$ is cyclic, for scalars $\alpha$.
+For regular $T_0$ use zero. In the displayed $(2,1)$
+case with $x\ne y$, on the repeated eigenvalue the
+effective upper entry is $1+\alpha b$ plus a multiple
+of $\alpha cd/(x-y)$, nonzero for general $\alpha$.
+For $x=y$ and $cd\ne0$ the square of the nilpotent
+part has entry $\alpha^2cd$ in position $(1,2)$.
+For scalar $S$ use regularity of $\Phi$. Conversely
+any cyclic matrix admits only finitely many invariant
+flags of the prescribed dimensions at geometric points.
+
+Choose a cyclic basis for $A$, so $V_R$ becomes
+$R[Z]/P_A(Z)$, with $P_A$ the characteristic polynomial.
+Over this chart a stable full flag is described by
+\[
+          P_A=(Z-a)(Z-b)(Z-c),\quad
+          H=(Z-a),\quad \ell_1=((Z-a)(Z-b))
+                    \quad\text{in } R[Z]/P_A.               \tag{12}
+\]
+Impose in addition preservation of both ideals by
+$\Phi$. This suffices since $S=A-\alpha\Phi$.
+For a hyperplane take just the first monic factor
+and preserve its ideal. To justify (12) over test
+rings, each locally free quotient by an invariant
+step is cyclic, generated by the image of one.
+Cayley--Hamilton makes it a quotient of the corresponding
+monic polynomial algebra of identical rank, hence
+isomorphic. Nested kernels give the monic divisibilities
+by polynomial division. Conversely each displayed ideal
+is a subbundle by the monic bases. The resulting finite
+algebra with its tautological lines computes the ordinary
+direct image on this chart. The extra preservation equations
+cannot be dropped merely because the matrices commute
+on geometric points. In particular the chart still
+tests nonreduced families over the scalar centre.
+
+
+\section{Recovering a probe module from the frame}
+
+Let $N$ be an exact enhanced contravariant functor on $\cP$
+to complexes of vector spaces. Put
+\[
+ \operatorname{fr}(N)=\mathop{\rm colim}_{U\subset k[G]}
+                          N(R\otimes U^\vee),                \tag{13}
+\]
+using finite-dimensional rational subrepresentations for
+regular translation and derived filtered colimit.
+Call $N$ bounded below on coefficients if $N(R\otimes U)$
+has a common cohomological lower bound for all finite
+rational $U$.
+
+\begin{lemma}[Frame reconstruction]\label{frame}
+There is a canonical realization $\mathcal L N$ in the
+derived category of equivariant $R$-modules with underlying
+complex (13). If $N$ is bounded below on coefficients,
+the unit
+\[
+                 N\longrightarrow Y_{\cP}(\mathcal L N)       \tag{14}
+\]
+is an equivalence. In particular if (13) has cohomology
+only in degree zero, the ordinary equivariant $R$-module
+there determines the entire enhanced module of tests.
+\end{lemma}
+\begin{proof}
+Take the colimit-preserving extension of the inclusion
+of $\cP$ into the derived category of equivariant modules
+along Yoneda, equivalently the derived coend with that
+inclusion. It is left adjoint to testing. On each
+representable its underlying complex is (13). Indeed
+derived rational invariants on a uniformly bounded-below
+system commute with this filtered union by the rational
+bar complex. The diagonal tensor with $k[G]$ is coinduced
+from the underlying space by change of variables.
+Evaluation at one computes its invariants, with no higher
+ones. Both functors of $N$ preserve colimits after
+forgetting, so agreement on representables proves the
+identification. This construction retains the $R$-action
+and commuting frame translations. For any bounded-below
+target the same coinduction calculation recovers the
+underlying complex from its tests. Under these identifications
+the frame of (14) is the identity by adjunction.
+
+Let $Q$ be the cone of (14). It is bounded below on
+coefficients since (13) is bounded below and derived
+invariants are left exact in degree zero. Extend the
+covariant assignment $U\mapsto Q(R\otimes U^\vee)$ to
+arbitrary rational modules by filtered unions, calling
+it $q_0$. Short exact sequences go to triangles by the
+same property on finite representations and exactness
+of filtered colimits. Every representation $B$ embeds
+by its coaction into a cofree representation, a sum of
+copies of $k[G]$. The functor vanishes on this cofree
+term by $\operatorname{fr}(Q)=0$. For successive cokernels
+$B_j$ we get $q_0(B)\simeq q_0(B_j)[-j]$. The common lower
+bound forces vanishing in every degree. The finite free
+tests therefore kill $Q$, hence it vanishes on their
+thick closure.
+\end{proof}
+
+For an analytic object $A$ put $N_A=\RHom_{\cA}(T(-),A)$
+and $C_A=\mathcal L N_A$. Tensoring $A$ by a constant
+coefficient tensors $C_A$ by that coefficient. Indeed
+one moves the dual across the tests by rigidity. The
+resulting module operation preserves colimits and the
+identification holds on representables, so it extends
+coherently.
+
+\begin{corollary}[A test at a collision]\label{hartogs}
+On the component of \S12 suppose $N_A$ is bounded below
+on coefficients. To identify it with the tests of an
+entry $B$ of (9) it suffices that (13) be concentrated
+in degree zero with finite $R$-module $H$, of depth at
+least two on $X\setminus U_*$ where nonzero, and that
+one give an equivariant identification
+$H|_{U_*}\simeq B|_{U_*}$ including the $R$-action.
+Conversely the prescribed probe equivalence implies these
+properties.
+\end{corollary}
+\begin{proof}
+Local cohomology gives $H=i_*i^*H$, so (10) extends the
+identification uniquely. Apply Lemma~\ref{frame}.
+Conversely use coinduction and Theorem~\ref{ten}.
+\end{proof}
+
+Agreement at reduced geometric points does not suffice.
+The open contains points where $\Phi$ has a single
+eigenvalue. Formula (12) computes over rings with the
+relations still imposed.
+
+
+\section{Failure of comparison forces an exact rate}
+
+One can dispense with the arrow-detection assumption
+of Theorem~\ref{criterion} if one can control a rate.
+This reduction works in any rank with sheaf generators.
+In rank three we use the ten entries of (9).
+
+Assume the compact analytic category is generated thickly
+by candidates $A_E$ and their constant tensor translates,
+with $A_R=W$. Assume the unit test and the probe
+identifications for the sheaves $E$, for instance by
+Corollary~\ref{hartogs}, using the actual unit map for
+$W$. Thus realization on these compacts lands in $\cD$,
+is exact, respects the action and identifies maps out
+of probes by \S13 or the first half of the proof of
+Theorem~\ref{criterion}. We do not assume faithfulness
+on the other maps.
+
+For each $E$ set $A_0=A_E$. Given $A_j$ with realization
+a sheaf $E_j$, choose a finite equivariant free cover
+$P_j=R\otimes U_j\to E_j$ and lift it from the probe.
+Take the triangle
+\[
+            A_{j+1}\to T(P_j)\to A_j\to A_{j+1}[1].         \tag{15}
+\]
+The next realization is the kernel $E_{j+1}$. Free
+covers exist by finite stable spans of generators.
+This construction only uses maps out of probes.
+For a fixed target $A_F$ define
+\[
+ b_j(E,F)=\inf\{r\in\mathbb Z:\ \Hom_{\cA}
+       ((R\otimes U)\star A_j,A_F[r])\ne0
+                \text{ for some finite rational } U\}.
+\]
+Use $+\infty$ for an empty set and allow $-\infty$.
+
+\begin{theorem}[The exact alternative]\label{rate}
+For each ordered pair $E,F$ exactly one of the following holds.
+\begin{enumerate}
+\item The comparison on maps from every constant translate
+of $A_E$ into $A_F$ is an isomorphism in all degrees.
+Then $b_j(E,F)\ge0$ for every $j$.
+\item Either $b_j(E,F)=-\infty$ for every $j$, or there
+is an integer $c$ such that $b_j(E,F)=c-j$ for all
+sufficiently large $j$.
+\end{enumerate}
+The second case occurs precisely when comparison fails
+for that pair. Thus the necessary and sufficient rate
+test for equivalence is
+\[
+                  \limsup_{j\to\infty}(b_j(E,F)+j)=+\infty
+                            \quad\text{for every pair}.       \tag{16}
+\]
+It is independent of the covers. A common lower bound
+for each pair suffices.
+\end{theorem}
+
+\begin{proof}
+Fix $U$ and form the fibre $\Delta_j(U)$ of the comparison
+of mapping complexes
+\[
+ \RHom_{\cA}((R\otimes U)\star A_j,A_F)
+               \longrightarrow
+ \RHom_{\cD}(U\otimes E_j,F).
+\]
+The middle term of (15) after tensoring is still a probe.
+Its comparison fibre is zero. Exactness therefore gives
+\[
+                   \Delta_j(U)\simeq\Delta_0(U)[j].          \tag{17}
+\]
+The spectral mapping complex between sheaves has no
+negative cohomology, including after rational invariants.
+For every $r<0$ this gives
+\[
+ \Hom_{\cA}((R\otimes U)\star A_j,A_F[r])
+                       =H^{r+j}\Delta_0(U).                  \tag{18}
+\]
+If every fibre is zero the first assertion follows.
+Otherwise take the infimum of the nonzero cohomology
+degrees of $\Delta_0(U)$ over all $U$. If unbounded
+below, so is the collection on the left for every $j$.
+If the infimum is a finite integer $c$, then for $j>c$
+the first negative degree is exactly $c-j$. This proves
+the alternative including independence of the eventual
+intercept. Rigidity moves any second tensor translate to
+the source. Thick generation in both variables now gives
+full faithfulness, and the spectral list gives essential
+surjectivity.
+\end{proof}
+
+For each $h$ one may recover the entire $h$th defect group
+from any $j>h$ by (18). An extra analytic map and a missing
+spectral map both force negative analytic maps arbitrarily
+far down the same sequence, with the same coefficient $U$
+retained. No second composition law on flags is required.
+For the ten entries the row with source $R$ is already
+settled by the probe property. At most ninety ordered pairs
+remain in (16), each still ranging over coefficients and
+arbitrarily high kernels. This is not a finite verification.
+
+\subsection*{What remains to prove analytically}
+For example the putative plane translate with quotient
+coefficient must give the framed module $V_R/(S-I)^m V_R$
+with no other cohomology. Proving this on $U_*$ and proving
+depth on its complement would suffice for the module
+identification once concentration is known. The unit
+calculation, compact generation and bounds on the analytic
+side of (16) must also be established for the independent
+action. A lower bound only for the original ten candidates
+does not give (16), since the sources change at each step.
+Neither the finite matrix checks nor the spectral calculation
+proves these assertions.
+
+\section{What the actual Whittaker object sees}
+
+Take a finite extension of $\mathbf Q_p$ with residue size $q$,
+$k=\overline{\mathbf F}_\ell$, $\ell$ odd, $m=\ell^a$ the
+full $\ell$-part of $q-1$, $a>0$. Use the trivial prime-to-$\ell$
+inertia block for $\GL_n$, in any rank. Choose normalized
+reciprocity coordinates and the square root reducing to one.
+Let $W$ be extension by zero from the trivial bundle of the
+block summand of the compact Gelfand--Graev representation.
+Put $A=\End^0(W)$ in the analytic category. Fully faithful
+extension from the stratum computes this in smooth representations.
+Here we can go beyond a criterion.
+
+Write $D_0=k[e_1,\ldots,e_n,e_n^{-1}]$ for the coefficients
+(elementary symmetric convention) of Frobenius, acting by
+spectral scalars, and $\Delta$ for its discriminant. Write
+\[
+ B=k[u_1^{\pm1},\ldots,u_n^{\pm1},h_1,\ldots,h_n]/
+          (h_1^m,\ldots,h_n^m).
+\]
+The pairs $(u_i,1+h_i)$ are ordered Frobenius and tame values.
+Let $Y_\ell$ be the locus in $\operatorname{Spec}D_0$ of
+polynomials having a root of multiplicity at least $\ell$.
+
+\begin{theorem}[Exact support of the maps lost by Jacquet]
+Projected normalized Borel Jacquet gives an exact sequence
+\[
+       0\longrightarrow K\longrightarrow A
+          \xrightarrow{J} B^{\mathfrak S_n}\longrightarrow0,
+       \qquad \operatorname{Supp}_{D_0}K=Y_\ell .
+\]
+Here support means nonzero localization. For $P$ the largest
+power of $\ell$ at most $n$, $\Delta^P K=0$. The kernel
+is precisely the $\Delta$-power torsion. In particular Jacquet
+is an isomorphism for $n<\ell$ and remains one near every
+polynomial whose repetitions are all smaller than $\ell$.
+\end{theorem}
+
+\begin{proof}
+We specify the integral inputs. Work over $\cO=W(k)$ with
+compatible Whittaker data and denote its uniformizer by $\pi$.
+Use the integral Bernstein projector, writing $W_\cO$ for
+the corresponding smooth summand and $A_\cO$ for its endomorphisms.
+We use Helm's projective Whittaker theorem and the integral
+centre identification of Helm--Moss
+\cite[\S\S3,5]{HelmW}, \cite[Corollary 7.7]{HelmM}.
+Thus $A_\cO$ is the block centre, torsion free, detected by
+ordinary characteristic-zero supercuspidal supports with trivial
+prime-to-$\ell$ inertia. Indeed the ordinary centre consists of
+regular functions on the support components and the integral
+centre embeds in the generic one. Reduction gives $A_\cO/\pi=A$
+by applying projectivity to multiplication by $\pi$ on the
+torsion-free object and using scalar adjunction.
+For the Jacquet calculation see \cite[Proposition 5.9]{BH}
+and the proof of (W) in \cite{XX}, ``A filtration with independent twists''. Projection to the
+torus block trivial on the pro-$p$ units and the prime-to-$\ell$
+residue units gives its regular module
+\[
+ B_\cO=\cO[\mathbf Z^n\times(C_m)^n]
+      =\cO[u_i^{\pm1},v_i]/(v_i^m-1)_{1\le i\le n}.
+\]
+Only the indicated total projector contributes, as can be
+checked on ordinary torus characters and then by torsion
+freeness. Jacquet commutes with reduction and $v_i$ reduces
+to $1+h_i$.
+
+On an ordinary torus character the resulting homomorphism
+$J_\cO:A_\cO\to B_\cO$ evaluates the centre at the unordered
+sum of the characters, by first adjunction and the support
+of normalized induction. This determines the integral answer
+since after extension to an algebraic closure in characteristic
+zero the finite group algebra splits and Laurent polynomials
+are detected on points. In particular the image is symmetric.
+For the action of spectral scalars we use the integral centre
+map and compatibility with coefficient change, tori, induction
+and ordinary $\GL_n$ in \cite[Proposition I.9.3 and Theorem
+I.9.6]{FS}. A polynomial invariant in finitely many Weil
+matrices acts at ordinary supports by evaluating on their
+semisimple parameters. We take fixed Weil lifts of $\Phi,S$.
+This argument uses integral operators before reduction.
+Testing only on residual characters would discard every $h_i$.
+
+In fact every orbit sum of monomials in $B_\cO$ occurs.
+Take the distinct nonconstant pairs $(r_b,s_b)$ in a monomial,
+with $r_b\in\mathbf Z$, $0\le s_b<m$, of multiplicities $d_b$.
+Use the coefficient of $\prod y_b^{d_b}$ in the invariant
+\[
+              \det(1+\sum_b y_b\Phi^{r_b} S^{s_b}).
+\]
+On ordered characters the product expansion picks each
+distinct assignment exactly once. Orbit sums form a basis
+also after reduction since the group permutes a monomial
+basis. Consequently the integral map onto invariants is
+surjective and its kernel $K_\cO$ reduces exactly to $K$,
+by flatness of the target over $\cO$.
+
+On every ordinary support inertia is finite cyclic of
+$\ell$-power order. Frobenius permutes the eigencharacters
+by powering (or its inverse). All orbit sizes are powers of
+$\ell$ since $q\equiv1\bmod\ell$. If they are all one,
+semisimplicity gives a sum of characters and $K_\cO$ vanishes
+there. On every other support the characteristic polynomial
+of Frobenius has a factor $Z^\ell-w$ for some nonzero $w$.
+Indeed on an orbit of length $d>1$ transport a basis around
+the cycle starting with eigenvectors of $\Phi^d$ on the
+initial space. Each cycle contributes $Z^d-b$ with $\ell\mid d$.
+Thus $\operatorname{disc}(\Phi^P)$ annihilates $K_\cO$
+by ordinary detection. Its reduction is $\Delta^P$.
+Multiplication by $\Delta$ is injective on $B$ by Laurent
+freeness, giving the torsion assertion.
+
+For the sharper upper bound suppose $n\ge\ell$. In the
+integral coefficient space consider the multiplication map
+$(w,H)\mapsto (Z^\ell-w)H$ with both constant terms units,
+$H$ monic of degree $n-\ell$. It is finite. Indeed the
+space of monic factorizations of fixed degrees is finite
+by adjoining ordered roots and taking symmetric functions
+in each packet, and the special shape of the first factor
+is closed. Its image ideal (kernel on functions) kills
+$K_\cO$ by the same detection argument. By lying over, the
+special fibre of the image has underlying set exactly
+$Y_\ell$. When $n<\ell$ all ordinary supports already split.
+
+For the reverse inclusion localize the integral coefficient
+ring at a closed special point in $Y_\ell$. There exists an
+ordinary support specializing to it with one orbit of length
+$\ell$. Take a primitive $m\ell$-th root $\zeta$ as inertia
+character and its $q$-orbit, of length $\ell$ by binomial
+expansion. Let Frobenius cycle these lines with return scalar
+lifting the $\ell$-th power of the chosen repeated root.
+Fill the remaining slots with unramified characters lifting
+the remaining roots. This semisimple Weil representation is
+an ordinary support in the given block by ordinary local
+Langlands and the integral block description above.
+
+The integral scalar $f=\tr(S^m)-n$ belongs to $K_\cO$.
+Its value here is $\ell(\zeta^m-1)\ne0$. Evaluation of
+$A_\cO$ at this support is integral by the integral centre
+identification (the displayed matrices preserve a lattice),
+and remains integral after the indicated localization since
+the denominators evaluate to units. Thus $f$ cannot lie in
+arbitrarily high powers of $\pi$ times the localized kernel.
+Divide there by the largest possible power. The result has
+nonzero reduction in the localized $K$, whether or not $f$
+itself survives. To pass to all points use finiteness.
+$A_\cO$ is a finite type $\cO$-algebra by the integral
+Bernstein theorem, hence Noetherian, and $K$ is a finite
+$A$-module. Its support over $D_0$ is constructible by
+Chevalley. A nonempty constructible difference in the
+finite type $k$-scheme would contain a closed point.
+\end{proof}
+
+The support calculation puts a restriction on a possible
+repair by flags. In rank three at $\ell=3$ a double collision
+with a separate third eigenvalue still loses no degree-zero
+Whittaker endomorphism. At a triple collision even the full
+nonreduced torus loses some. The division step is important.
+The characteristic-zero separating function alone would
+give no such conclusion in characteristic three.
+
+\section{Scalar comparison and its exact cost}
+
+Use the geometrically unipotent factor of $X$ with coordinate
+ring $R$. In this section the $c_i$ denote
+$\tr(\Phi^i(S-I))$ for $0\le i<n$.
+
+\begin{theorem}[Scalar comparison on distinct Frobenius]
+On inverting $\Delta$ the spectral action on $W$ gives
+\[
+ R^G[1/\Delta]\ \xrightarrow{\ \sim\ }\ A[1/\Delta]
+ \ \xrightarrow[\ J\ ]{\ \sim\ }\ B[1/\Delta]^{\mathfrak S_n}
+ \simeq D_0[1/\Delta][c_0,\ldots,c_{n-1}]/(c_i^m)_i .
+\]
+The comparison on derived endomorphisms of the unit and of
+$W$ localized here is concentrated in degree zero.
+\end{theorem}
+\begin{proof}
+Pass to the finite faithfully flat ordered-root cover of
+the discriminant open and choose eigenframes of $\Phi$.
+Write $T=S-I$. Some power of $T$ is zero since $T^n$
+vanishes at geometric points and the nilradical is nilpotent.
+Conjugation by $\Phi$ sends $T$ to $T$ plus terms of degree
+at least two. Thus conjugation minus identity is nilpotent
+on the span of positive powers. On off-diagonal entries it
+is multiplication by the units $u_i/u_j-1$. Hence $S$ is
+diagonal even on the thickening. Its entries satisfy
+$(1+h_i)^{q-1}=1$, equivalent here to $h_i^m=0$ since the
+prime-to-$\ell$ factor gives a unit after removing the linear
+term. Conversely these entries suffice. The residual diagonal
+torus acts trivially and has exact invariants. This computes
+the ordered quotient, including vanishing of higher structure
+sheaf cohomology. Flat base change on the affine group cochain
+complex and faithful descent give the same vanishing downstairs.
+
+The $c_i$ become $\sum_j u_j^i h_j$ by restriction, and by
+\S15 the analytic operators give exactly these same elements.
+The Vandermonde change is invertible and carries the ideal
+of $m$-th powers to itself by Frobenius. Permutations fix the
+new variables, so descent gives the displayed presentation
+without symmetric group averaging. Now apply Theorem~15.1.
+On the analytic side projectivity and fully faithful extension
+give vanishing in other degrees. Here localization of maps
+means tensoring the mapping cohomology with $D_0[1/\Delta]$.
+\end{proof}
+
+\begin{theorem}[Exact cost inside the unlocalized analytic ring]
+Set $x_i=\Delta^P c_i$ in $A$ with $P$ as in Theorem~15.1.
+They generate a retract $L=k[x_0,\ldots,x_{n-1}]/(x_i^m)_i$
+of $A$. For $0\ne f\in L$ the least embedding dimension
+of a commutative local Artin $k$-algebra with residue $k$
+detecting $f$ by a unital $k$-algebra map from $A$ is
+\[
+ \min_{\alpha\in\operatorname{Supp} f}
+ \max_{0\le j<a}
+ \left\lceil\frac{\sum_i\lfloor\alpha_i/\ell^j\rfloor}
+ {m/\ell^j-1}\right\rceil .
+\]
+Use the reduced monomial expansion. In particular
+$\prod_i x_i^{m-1}$ is nonzero and has minimum width $n$
+and minimum length $m^n$.
+\end{theorem}
+\begin{proof}
+$J(c_i^m)=0$, hence $\Delta^P c_i^m=0$ by Theorem~15.1.
+This gives the homomorphism $L\to A$. Specialize $J$ at any
+ordered distinct nonzero $u_j\in k$, retaining all the $h_j$.
+The composite is an isomorphism onto $k[h_j]/(h_j^m)_j$
+by the same Vandermonde change and a nonzero scalar. Composing
+with its inverse gives a retraction. Every test on $L$ therefore
+extends to $A$ and every test on $A$ restricts to $L$. Apply
+\cite[Theorem 16.1]{Missing}. For length, every nonzero ideal
+in $L$ meets its one-dimensional socle by taking the last
+nonzero product with powers of the maximal ideal. Detection
+of the displayed generator therefore requires injection of
+$L$, and the retraction attains equality.
+\end{proof}
+
+For $n=\ell=m=3$ one thus needs length at least $27$ and
+three parameters even on the independent Whittaker object.
+These operators survive the nonreduced torus. The kernel of
+Theorem~15.1 is a different obstruction, invisible even there.
+Neither calculation identifies the analytic images of the
+other nine rank-three sheaves. A next comparison on the
+collision locus must account for the kernel itself, including
+its module structure, before pointwise agreement can serve
+as evidence for recovery of the maps.
+
+\section{Removing the discriminant from the unit comparison}
+
+Two tools in \cite{XX} fit together here. Apply the lemma
+\emph{Two Koszul complexes} to the original pair space, then
+\emph{Integral central comparison, all depths} to its lift.
+
+\begin{theorem}[All unit maps, including collisions]
+In the setting of \S15 the spectral action gives a quasi-isomorphism
+\[
+ R\Gamma([X/G],\cO)\ \longrightarrow\ \RHom(W,W)
+\]
+on the geometrically unipotent component. Hence $P\mapsto
+P\star W$ identifies the thick subcategory generated by the
+structure sheaf with the thick subcategory generated by $W$,
+with idempotents split on both sides.
+\end{theorem}
+\begin{proof}
+Write $\widetilde R$ for the integral tame frame ring on this
+prime-to-$\ell$ type. Recall the chart of \cite{DHKM,HelmM}.
+Trivial prime-to-$\ell$ inertia leaves a single pro-$\ell$
+tame generator and Frobenius. The possible characteristic
+polynomials of inertia in the equation have roots of orders
+dividing some $q^d-1$, $d\le n$. Keep the cluster reducing
+to the unipotent polynomial. The clusters are disjoint
+closed sets exhausting both fibres (take finite unions of
+closures after splitting the roots, then their finite images),
+so define open and closed factors. Here a sufficiently high
+$\ell$-power of $S$ is one modulo $\pi$ by nilpotence of
+$S-I$ in the special fibre, as required for pro-$\ell$
+inertia. In either geometric fibre a fixed Jordan class
+of $S$ contributes its orbit dimension plus the dimension
+of its centralizer, since the possible $\Phi$ form a torsor
+when nonempty. There are finitely many classes. Thus the
+$n^2$ equations have expected codimension and form a regular
+sequence also with $\pi$ appended at special points by
+Cohen--Macaulayness. In particular the ring is flat and
+$\widetilde R/\pi=R$ with all nilpotents retained.
+
+Let $M$ be the ambient coordinate ring of invertible pairs
+over $k$. The ring $M$ tensored with any finite tensor product
+of symmetric powers of the equation coordinates $E^*$ is
+acyclic for rational invariants by the matrix good filtration
+argument of \S3. Call such a tensor $N$. The homogeneous
+polynomial Koszul strand resolves $\bigwedge^j E^*$ to the
+right by $\bigwedge^i E^*\otimes\operatorname{Sym}^{j-i}E^*$
+in positions $j-1-i$, for $i=j-1,\ldots,0$. Thus for $j>0$
+\[
+ H^r(G,N\otimes\bigwedge^j E^*)=0\qquad(r\ge j).
+\]
+Indeed by induction the terms with $i>0$ reach total degree
+at most $j-2$, and the last at most $j-1$. In the equation
+Koszul complex the exterior power sits in degree $-j$.
+Every column except zero contributes only in negative total
+degrees. Positive cohomology vanishes and $M^G$ surjects on
+invariants of the solution, hence also on our direct factor.
+
+By the matrix invariant theorem \cite[Theorem 6.2]{DM},
+$M^G$ is generated by characteristic coefficients of words
+and inverse determinants. These lift integrally. Flatness
+also gives injectivity of $\widetilde R^{\GL_n}/\pi\to R^G$,
+since an invariant divisible by $\pi$ has invariant quotient
+by torsion freeness of the coaction target. This proves base
+change in the precise case needed.
+
+Finally $\widetilde R^{\GL_n}\simeq A_\cO$ by the integral
+centre theorem of \cite{HelmM,HelmW}. This is the actual
+spectral map by the ordinary character comparison of \S15
+and integral torsion freeness, with identical normalization.
+Reduction gives the desired degree-zero isomorphism. All
+other groups vanish by the preceding calculation and
+projectivity on the stratum. Exactness, cones and retracts
+in each variable extend full faithfulness from the one
+generator and give the asserted image.
+\end{proof}
+
+\begin{theorem}[A finite ideal of lost operators]
+Identify $A=R^G$ by Theorem~17.1. With independent variables
+$y_{ij}$ the coefficients of the following polynomial
+generate $K$ as an ideal of $A$:
+\[
+ \det\left(I+\sum_{0\le i,j<n} y_{ij} S^i\Phi^j(S^m-I)\right)-1 .
+\]
+\end{theorem}
+\begin{proof}
+Call this ideal $I_0$. It vanishes on the ordered torus.
+Set $D=S^m-I$. In the matrix algebra over $R$ generated over
+$A$ by the pair and their inverses every word is in the
+$A$-span of the indicated $S^i\Phi^j$. Remove inverses by
+Cayley--Hamilton, order by $\Phi S=S^q\Phi$ and reduce each
+power once more. The two-sided ideal of $D$ consists of
+left multiples of $D$. Indeed $D$ commutes with $S$ and
+$D\Phi=\Phi(U-I)$ with $U=\Phi^{-1}S^m\Phi$. Then
+$U^q=S^m$ and $1+U+\cdots+U^{q-1}$ is invertible since
+$U$ is geometrically unipotent. Its inverse belongs to the
+same algebra by Cayley--Hamilton and invariance of its
+unit determinant. Thus $U-I$ is a left multiple of $D$.
+This suffices also for inverse letters.
+
+Consequently the determinant of any expression $M$ in words
+is unchanged modulo $I_0$ by adding any $ND$ from this ideal.
+Indeed factor $I+tM$ out of $I+tM+tND$ over formal series
+and apply the defining identity to $t(I+tM)^{-1}ND$, whose
+left coefficient has the same finite spanning set over
+$A[[t]]$. Compare coefficients of $t^n$. The argument works
+with arbitrary polynomial variables.
+
+Imposing $D=0$ makes the matrices commute since $m\mid q-1$.
+Thus the determinant modulo $I_0$ gives a multiplicative
+homogeneous polynomial law of degree $n$ on
+$C=k[u^{\pm1},v]/(v^m-1)$. Lift monomials by $u\mapsto\Phi$,
+$v\mapsto S$ in a fixed order and take determinants of
+finite linear combinations. Changes by the defining relations,
+including interchanging letters, have just been shown harmless.
+
+Expand $(\sum t_b b)^{\otimes n}$ for distinct monomial
+basis elements $b$ of $C$. Its coefficients are exactly the
+orbit-sum basis of $(C^{\otimes n})^{\mathfrak S_n}$ as the
+finite set varies. Send each coefficient to the corresponding
+coefficient of the law. This defines a linear map to $A/I_0$,
+multiplicative by comparing independent variables in the
+law of a product, and unital by evaluation at one. Its image
+contains all characteristic coefficients of words by using
+$1+t b$, including determinants of inverse letters. Hence
+it is onto. Restriction back to ordered characters composes
+with it to the identity on orbit sums. Therefore $A/I_0$
+maps isomorphically to $B^{\mathfrak S_n}$.
+\end{proof}
+
+The first lost power supplies both the hyperplane quotient
+of \S10 and every degree-zero scalar missed by Jacquet.
+All those scalars survive on the analytic unit. The unit
+calculation still does not compute maps out of every constant
+twist of the unit, nor does it prove compact generation on the
+analytic side. Those are separate requirements in \S\S13--14.
+
+\begin{thebibliography}{9}
+\bibitem{HelmW} D. Helm, \emph{Whittaker models and the integral
+Bernstein center for $\GL_n$}, Duke Math. J. 165 (2016), 1597--1628.
+\bibitem{HelmM} D. Helm and G. Moss, \emph{Converse theorems and
+the local Langlands correspondence in families}, Invent. Math.
+214 (2018), 999--1022.
+\bibitem{BH} J.-F. Dat, D. Helm, R. Kurinczuk and G. Moss,
+\emph{Local Langlands in families. The banal case},
+\href{https://arxiv.org/abs/2406.09283}{arXiv:2406.09283}.
+\bibitem{XX} Jason Gray, assisted by OpenAI Astra,
+\href{https://github.com/Jason1649/Math/blob/bdd0c543af7161fb59579d91d2777cad1f74f35f/organization/eidetic-langlands/Langlands.tex}{\emph{Eidetic Langlands}, Edition XXIII}, Part XV.
+\bibitem{DM} H. Derksen and V. Makam, \emph{Generating invariant
+rings of quivers in arbitrary characteristic},
+\href{https://arxiv.org/abs/1610.06617}{arXiv:1610.06617}.
+\bibitem{TG} Jason Gray, assisted by OpenAI Astra,
+\href{https://github.com/Jason1649/Math/blob/bdd0c543af7161fb59579d91d2777cad1f74f35f/research/tensor-galois/Tensor-Galois-VI.tex}{\emph{Galois theory for tensor extensions VI. What the comparisons cannot see}},
+December 2026.
+\bibitem{DHKM} J.-F. Dat, D. Helm, R. Kurinczuk and
+G. Moss, \emph{Moduli of Langlands parameters},
+\href{https://doi.org/10.4171/JEMS/1599}{J. Eur. Math. Soc.
+\textbf{27} (2025), 1827--1927}.
+\bibitem{Torus} Jason Gray, assisted by OpenAI Astra,
+\href{https://github.com/Jason1649/Math/blob/79ae2ca0df7ec5976a271ce46c3c7d1f4b6171d6/organization/eidetic-langlands/The-Map-Lost-on-the-Torus.tex}{\emph{The map lost on the torus}},
+especially \S14 for the rank-two hypersurface argument.
+\bibitem{Missing} Jason Gray, assisted by OpenAI Astra,
+\href{https://github.com/Jason1649/Math/blob/4e1dc63e3ed6c4dd9a30faf7d589460e62f7e587/organization/eidetic-langlands/The-Missing-Map-and-the-Missing-Object.tex}{\emph{The missing map and the missing object}},
+\S\S4, 12--13.
+\bibitem{FS} Laurent Fargues and Peter Scholze,
+\emph{Geometrization of the local Langlands correspondence},
+\href{https://arxiv.org/abs/2102.13459}{arXiv:2102.13459}.
+\bibitem{HM} David Hansen and Lucas Mann,
+\emph{The categorical local Langlands conjecture},
+\href{https://arxiv.org/abs/2606.00983}{arXiv:2606.00983}.
+\bibitem{J} Jens Carsten Jantzen, \emph{Representations of
+Algebraic Groups}, second edition, II.4.
+\bibitem{SVK} V. Srinivas and W. van der Kallen,
+\emph{Finite Schur filtration dimension for modules over an
+algebra with Schur filtration}, Transformation Groups
+\textbf{14} (2009), 695--711.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,448 @@
+\section{A Whittaker test for the entire modular centre}\label{sec:detect17}
+
+There is a possible obstruction to using even a perfectly
+normalized Whittaker comparison. A central operation might vanish
+on the Whittaker object and survive on a different projective.
+We now rule this out for smooth $\GL_n$. The argument uses
+ordinary representations. It is independent of the trace square,
+of the Coxeter bound and of the depth.
+
+The key is to vary the factors of a parabolic induction
+\emph{independently}. Twisting the whole representation by a
+single unramified character would give the same exponent on
+every term of the geometric lemma.
+
+\begin{lemma}[Separation in a universal induction]\label{lem:separate17}
+Let $P$ have ordered Levi $M=\prod_{j=1}^s\GL_{n_j}(F)$.
+Write $i_P$ for normalized induction and $r_P$ for its
+\emph{left} adjoint. Let $A$ be a commutative Noetherian
+$k$-algebra and $V$ an admissible smooth $A[M]$-module. Suppose
+$\pi I_{n_j}$ in the $j$th factor acts by some $a_j\in A^\times$.
+For
+\[
+ L=k[T_1^{\pm1},\ldots,T_s^{\pm1}],\qquad
+ V_T=(V\otimes_k L)\otimes\prod_j T_j^{v_F\det_j}
+\]
+put $D_T=\ker(r_P i_P V_T\to V_T)$, using the counit. Then
+\[
+               \Hom_{(A\otimes_k L)[M]}(D_T,V_T)=0 .
+\]
+No reducedness or flatness over $A$ is required.
+\end{lemma}
+\begin{proof}
+Use the geometric lemma for $P\backslash G/P$. The identity
+cell is closed, and evaluation there is the counit. Its kernel
+has a finite filtration by the other cells. Write $h_{ij}$ for
+the size moved from input block $j$ to output block $i$.
+Row and column sums are the prescribed block sizes. The identity
+matrix of sizes is $\diag(n_1,\ldots,n_s)$. For any other cell
+choose a row $i$ with $h_{ii}<n_i$.
+
+The cell subquotient before twisting is a module $B$ formed by
+Jacquet restriction, permutation and induction inside $M$.
+It is admissible over $A$ by \cite[Corollary 1.5]{DHKMFin17}
+and admissibility of parabolic induction. The geometric lemma
+works here with the coefficient action retained. Indeed the
+support filtration is by the finitely many parabolic orbits.
+On each orbit restriction gives compactly supported sections
+from the intersection subgroup. Taking radical coinvariants
+integrates the free unipotent directions and takes Jacquet
+coinvariants on the input intersection. These operations are
+exact since the radical is exhausted by compact pro-$p$ groups,
+and commute with the Laurent extension. The remaining modulus
+factors cancel with normalized induction and restriction. In
+particular the cell is $B\otimes_k L$ as a module, and the
+output central element $z_i=\pi I_{n_i}$ acts as
+\[
+         U_i\prod_j T_j^{h_{ij}},
+\]
+where $U_i$ is its untwisted action on $B$. This exponent formula
+also follows immediately by taking determinants on the intersections.
+On the target the same element acts as $a_i T_i^{n_i}$.
+
+For any $b\in B$ choose a compact open subgroup fixing it.
+Its invariant module is finite over $A$ and stable under $U_i$.
+The determinant trick supplies a monic polynomial
+$P_b(Z)\in A[Z]$ annihilating $b$ under $U_i$, even when the
+invariants are not free. For an intertwiner $g$ the vector
+$g(b\otimes1)$ is therefore killed by
+\[
+             P_b\!\left(a_i T_i^{n_i-h_{ii}}
+                                \prod_{j\ne i}T_j^{-h_{ij}}\right).
+\]
+This Laurent polynomial acts injectively on $V\otimes_k L$.
+Its highest $T_i$ coefficient is a unit times a Laurent monomial
+in the other variables. Take the highest $T_i$ power of any
+nonzero vector of finite Laurent support. Its contribution
+cannot cancel. Thus $g=0$ on each subquotient. Induction along
+the filtration proves the lemma.
+\end{proof}
+
+\begin{theorem}[Centralizer of independent inducing scalars]
+\label{thm:commute17}
+For each factor take the modular universal Whittaker object
+$W_j$ of any one block. Put
+\[
+        V=\boxtimes_j W_j,\quad
+        A=\bigotimes_j\End(W_j),\quad X=i_P V .
+\]
+Then the commutant of the inducing algebra is exactly that algebra,
+\[
+                   \End_{A[G]}(X)=A .
+\]
+Moreover a natural endomorphism of the smooth identity functor
+which vanishes on the full Gelfand--Graev representation $W_G$
+vanishes on $X$.
+\end{theorem}
+\begin{proof}
+By Helm's theorem and projective reduction, $A$ is commutative
+Noetherian, $V$ is admissible over $A$ and the central
+uniformizers act by units of $A$. Admissibility follows by
+taking pro-$p$ invariants in the integral admissible objects
+of \cite[Proposition 5.3]{HelmWhittakerIntegral2016}, then
+using product open subgroups. The natural map
+$A\to\End_M(V)$ is an isomorphism. Indeed each $W_j$ is a
+finitely generated projective, hence a summand of a finite sum
+of compact inductions from pro-$p$ opens. On these sums the
+Hom formula for external products follows from invariants and
+then passes to the summands.
+
+We first remove the variables in Lemma~\ref{lem:separate17}.
+For the \emph{full} Whittaker induction on one factor the
+universal twist is trivialized over the Laurent ring by
+multiplying a function at $g$ by $T^{v_F\det g}$, or its inverse
+according to direction. This is defined since support is compact
+modulo the unipotent group. It restricts to every block summand.
+Indeed specialization at each $T\in k^\times$ preserves the
+block because unramified twists preserve inertial support.
+Vanishing of the component in its complement at every such
+specialization gives Laurent polynomial vanishing, coefficient
+by coefficient. Apply this also to the inverse. Taking products
+gives an $L[M]$-isomorphism $V_T\simeq V\otimes_k L$.
+
+This isomorphism need not fix $A$ elementwise. It normalizes
+$A\otimes_k L$, since this algebra is the entire $L[M]$-endomorphism
+ring on either side. For the constant family this follows from
+smallness and the Laurent basis. For the twisted family untwist
+both arguments. Consequently a map commuting with the inducing
+algebra still commutes with it after transport on both source and
+target. Formation of the counit and its kernel commutes with this
+flat base change, by the compact picture for induction and the
+coinvariant description of restriction. Hence a map in
+\[
+     \Hom_{A[M]}(\ker(r_P i_P V\to V),V)
+\]
+extends to a map as in Lemma~\ref{lem:separate17}. Faithful
+flatness proves that this Hom is zero.
+
+By first adjointness an $A$-linear endomorphism of $X$ is a map
+$r_P i_P V\to V$ commuting with $A$. It therefore factors
+uniquely through the counit, which is onto by evaluation on
+sections near the identity. The remaining map is in
+$\End_{A[M]}(V)=A$. Under adjunction the original endomorphism
+is exactly its induction. This proves the commutant assertion.
+
+Now let $z$ be a central operation killing $W_G$. Its value on
+$X$ commutes with every induced endomorphism, so equals $i_P(a)$
+for $a\in A$. There is a map $W_G\to X$ corresponding by first
+adjointness to a surjection
+\[
+                   r_P W_G\simeq W_M\twoheadrightarrow V.
+\]
+Here we use Bushnell--Henniart's Jacquet formula over these
+coefficients \cite[Proposition 5.9]{DHKMBanal2024}. Choose the
+opposite generic subgroup as necessary or conjugate the
+parabolic. Generic characters for each split general linear
+group are conjugate. The last map is block projection.
+Naturality gives zero upon composition with $i_P(a)$, hence
+$a=0$ by the surjection. This proves the second assertion.
+\end{proof}
+
+\begin{theorem}[Full modular centre]\label{thm:fullcenter17}
+For every smooth block of split $\GL_n(F)$ over $k$ the two
+canonical maps
+\[
+ Z_{\mathcal B}/\ell Z_{\mathcal B}
+      \longrightarrow Z(\mathcal B)
+      \xrightarrow{\ \mathrm{ev}_{W_{\mathcal B}}\ }
+                           \End_G(W_{\mathcal B})
+\]
+are isomorphisms. In particular the comparison on Whittaker
+endomorphisms detects equality of coherent scalar actions on
+the entire ordinary derived smooth block.
+\end{theorem}
+\begin{proof}
+The composite is an isomorphism by the integral Whittaker
+theorem and projectivity as in Theorem~\ref{thm:one17}.
+For injectivity of evaluation extend an operation in its kernel
+by zero on all other blocks. It kills $W_G$, which is the direct
+sum of its block projections. By Theorem~\ref{thm:commute17}
+it kills all the induced objects $X$ there.
+
+We verify generation, including the possible cuspidal but
+nonsupercuspidal simples. The $X$ are projective by second
+adjointness and exactness of the opposite Jacquet functor
+\cite[Corollary 1.3]{DHKMFin17}. For a nonzero simple smooth
+module choose a parabolic with a nonzero Jacquet module and
+with Levi minimal among such choices. Allow the whole group.
+This Jacquet module is finitely generated. Indeed the
+Iwasawa decomposition expresses the group as the parabolic
+times a compact subgroup, whose orbit on each smooth generator
+is finite. Passing to coinvariants leaves only the Levi action. It has a simple
+quotient. Every proper Jacquet module of that quotient vanishes
+by transitivity, exactness and minimality. Thus the quotient is
+cuspidal on the product Levi.
+
+Here is a verification that this quotient is generic. For one
+factor take twisted coinvariants successively in the last
+columns of the upper left subgroups of sizes $n,n-1,\ldots,2$.
+At size $j$ prescribe a nontrivial character on entry $(j-1,j)$
+alone. The remaining upper left mirabolic of size $j-1$ fixing
+its last row stabilizes that character. At the next step its
+column subgroup therefore acts on the quotient already taken. A nonzero smooth module for the
+additive group $F^j$ has a nonzero twisted coinvariant for some
+smooth character. To see this, fix a nonzero vector and exhaust
+$F^j$ by compact open lattices. Its character decomposition at
+each lattice has finite support by smoothness and pro-$p$
+averaging. The nonzero projections form a finitely branching
+tree under restriction, since each projection refines into a
+finite sum. An infinite path gives a compatible character for
+which the vector survives at every stage and hence in the
+coinvariant limit. Every finite relation already lies at one
+stage. In the column argument the trivial character at each
+stage is excluded by vanishing of coinvariants for the
+rectangular radical of type $(j-1,n-j+1)$ at size $j$.
+Indeed all other entries of this rectangle belong to columns
+already taken, where their characters are trivial. Killing
+the remaining column with trivial character would therefore
+give a quotient of the ordinary rectangular coinvariants. Transitivity of the smaller
+general linear group on nontrivial additive characters gives
+the desired character at each step. For products run the
+argument factor by factor. The vanishing conditions on the
+other factors persist because their coinvariants commute with
+the operations already performed.
+
+By the representability of the top derivative
+\cite[Section 3]{HelmWhittakerIntegral2016}, the resulting
+simple quotient receives a nonzero map from a product of
+Whittaker block projectives. One can also use the product
+version by taking derivatives one factor at a time. Lift that
+map by projectivity to the Jacquet module. Second adjointness
+for the opposite parabolic gives a nonzero map from some $X$
+to the original simple. Finally every nonzero cyclic smooth
+module has a simple quotient and the maps just obtained lift
+through the quotient. Applying this to cyclic submodules of
+a cokernel of the sum of all images, and lifting by projectivity,
+shows that the $X$ generate all smooth modules. Thus the given
+operation is zero. The last statement follows by the diagonal
+bimodule argument of Theorem~\ref{thm:fs17}.
+\end{proof}
+
+\paragraph{A shorter test for the future.}
+For a scalar comparison in Section~44 it now suffices to check
+the list of Proposition~\ref{prop:finite16} on $W_1$ alone.
+There is no residual operation on other projectives to check.
+In fact for any operation $z$ on the smooth category its value
+on $i_P V$ is induced by the single element of $A$ read on the
+projection $r_P W_G\to V$. This follows by applying the final
+adjunction calculation of Theorem~\ref{thm:commute17} without
+assuming $z_{W_G}=0$. This determines the restriction of the
+smooth centre to induction. Comparing it to a spectral
+direct-sum formula still requires knowing how a proposed
+correspondence identifies this projection.
+
+\begin{corollary}[Arbitrary scalar extension of a block centre]
+\label{cor:base17}
+Let $B$ be any commutative $\OO$-algebra. Keep the entire
+summand defined by the original integral block projector,
+allowing it to split further. Its smooth centre over $B$ is
+$Z_{\mathcal B}\otimes_{\OO} B$.
+\end{corollary}
+\begin{proof}
+Take Helm's small projective generator $P$ for the integral
+block \cite[Corollaries 11.18--11.19 and their proof]{HelmBernsteinGeneral}.
+Put $H=\End(P)$. As a summand of a finite sum of compact
+inductions from pro-$p$ opens, $P$ is torsion free, hence so is
+$H$. Its scalar extension is a small projective generator of
+the same summand over $B$, by the free scalar extension
+adjunction. Its algebra is $H\otimes B$ by the same summand
+argument and averaging. Write $Z=Z(H)$. The quotient $H/Z$ is
+torsion free, by testing commutators. Thus $Z\otimes B$ always
+injects.
+
+By Theorem~\ref{thm:fullcenter17} the result holds for $B=k$.
+Inductively, a central element modulo $\ell^a$ first agrees
+modulo $\ell$ with an integral central element. Subtract the
+lift. The remainder is $\ell y$, and torsion freeness makes
+$y$ central modulo $\ell^{a-1}$. This proves surjectivity
+modulo every power. Equivalently the simultaneous kernel of
+$[h,-]\otimes1$ for all $h\in H$ on $H\otimes M$ is $Z\otimes M$
+for $M=\OO$ and for $M=\OO/\ell^a$. It follows for every
+finitely generated $\OO$-module by the structure theorem.
+Any given tensor over an arbitrary $B$ uses a finitely generated
+$\OO$-submodule $M\subset B$. Since $H$ is flat, every one of
+its commutator equations already holds in $H\otimes M$. Apply
+the finite module assertion. This last step avoids commuting an
+infinite product of tests with a filtered colimit.
+\end{proof}
+
+The conclusion is blockwise. The centre of the whole smooth
+category is a product over the projectors, and unrestricted
+tensor product need not commute with this infinite product.
+
+
+\subsection{A direct inverse for the top derivative}
+
+The centralizer proof used the commutation enjoyed by a central
+operation. To treat arbitrary maps we change the argument.
+The point is already visible in rank two. If a locally constant
+compactly supported function on $F$ has Fourier transform zero
+at all nonzero frequencies, its transform vanishes at zero as
+well. Over a finite field the corresponding assertion is false.
+Over a local field we can use a \emph{nonzero} frequency to read
+the zero coefficient of any prescribed finite Fourier transform.
+
+Use left actions and write $L(a)f(g)=f(a^{-1}g)$.
+Fix a smooth additive character $\psi:F\to\OO^\times$ of
+conductor $\mathfrak o$, the ring of integers of $F$, and any
+commutative $\OO$-algebra $B$. Write $U$ for the upper unitriangular
+group and $\chi(u)=\psi(\sum_{i<n}u_{i,i+1})$. Use unnormalized
+twisted coinvariants
+\[
+ \partial D=D_{U,\chi}=D/\langle u v-\chi(u)v\rangle .
+\]
+We use the classical successive-column construction of the
+Bernstein--Zelevinsky functors, in the coefficient convention of
+\cite[Section 3.1]{EH18} and \cite[Section 3]{HelmWhittakerIntegral2016}.
+All integrals below are finite sums with the additive volume of
+$\mathfrak o$ equal to one. Nonidentity values of $\psi$ differ
+from one by units, since their orders are powers of $p$.
+
+Let $K=\GL_n(\mathfrak o)$, $K_m=1+\pi^m M_n(\mathfrak o)$
+for $m\ge1$, $N=n(n-1)/2$, and $P_j^\natural$ the mirabolic
+of $\GL_j(F)$ fixing the last row covector, embedded at the
+upper left. Write $P_1^\natural=1$. In the following formulas
+$f$ may take values in any $B$-module.
+
+\begin{lemma}[Finite inversion by generic characters]\label{lem:inverse18}
+Let $f$ be locally constant and compactly supported on $G$,
+left $K_m$-invariant. Fix $g\in G$ and $R\ge0$ such that
+every matrix in $(\supp f)g^{-1}$ has entries in
+$\pi^{-R}\mathfrak o$. There is a list of
+$q^{(m+R)N}$ pairs $(k,\lambda)$ depending only on $m,R$ and
+choices of representatives, with
+$k\in K\cap P_n^\natural$ and $\lambda_i\ne0$, such that
+\[
+ f(g)=q^{-RN}\sum_{(k,\lambda)}
+   \int_U f(k u k^{-1}g)\,
+          \psi\left(\sum_{i<n}\lambda_i u_{i,i+1}\right)\,du .
+ \tag{F}\label{eq:inverse18}
+\]
+Each summand is obtained from $[L(a)f]_\chi$ for some
+$a\in P_n^\natural$. In particular only the translates of a
+single generic character are used.
+\end{lemma}
+
+\begin{proof}
+Write $c_j(x)$ for the identity with the first $j-1$ entries
+of column $j$ replaced by $x\in F^{j-1}$. Put $U_{>j}$ equal
+to the subgroup with free columns $j+1,\ldots,n$. A partial
+integral at a node of the construction has the form
+\[
+ \int_{U_{>j}} f(k u k^{-1}g)
+        \psi\left(\sum_{i\ge j}\lambda_i u_{i,i+1}\right)du .
+\]
+Start at $j=n$ with $k=1$. Insert $c_j(x)$ immediately after
+$u$ in the integrand and call the resulting function $A(x)$.
+The old integral is $A(0)$. In $u c_j(x)$ the new column has
+entries $x$ and all later columns are unchanged. Conjugating
+by $k$ preserves the matrix bound, so $A$ is supported on
+$\pi^{-R}\mathfrak o^{j-1}$. It is invariant under translation
+by $\pi^m\mathfrak o^{j-1}$. Indeed move $c_j(\delta)$ to
+the left past $u$ by conjugation. This preserves the later
+simple entries and Haar measure, and the remaining left
+translation is in $K_m$ by normality.
+
+Finite Fourier inversion now says
+\[
+ A(0)=q^{-R(j-1)}\sum_b
+       \int_{F^{j-1}} A(x)\psi(b x)\,dx ,
+ \qquad b\in(\pi^{-m}\mathfrak o/\pi^R\mathfrak o)^{j-1}.
+\]
+The sum of characters on the support is zero off
+$\pi^m\mathfrak o^{j-1}$ and equals $q^{(m+R)(j-1)}$ there.
+This proves the formula with the indicated normalization over
+$B$. Choose a nonzero row lift of \emph{every} class, including
+$\pi^R(0,\ldots,1)$ for the zero class. For each lift choose
+$k'\in\GL_{j-1}(\mathfrak o)$ with
+$b k'=\lambda_{j-1}(0,\ldots,1)$, by completing a primitive row.
+Change $x$ to $k'x'$ and conjugate $u$ by this embedded $k'$.
+The later simple entries are fixed, including entry $(j,j+1)$.
+We obtain the next node with $k$ replaced by $kk'$.
+Iterating to $j=2$ gives the formula, since the column product
+coordinates give product Haar measure.
+
+Finally choose $t$ diagonal with $t_n=1$ and
+$t_i/t_{i+1}=\lambda_i$. For $a=t k^{-1}$ the functional
+\[
+  [v]_\chi\longmapsto\int_U v(u a g)\chi(u)\,du
+\]
+on coinvariants of compact functions is well defined by left
+translation. On $v=L(a)f$, changing $u$ to $t u' t^{-1}$
+gives the corresponding summand times
+$\prod_{i<j}|t_i/t_j|_F$, a unit. This proves the last assertion.
+\end{proof}
+
+\begin{theorem}[Detection of all maps into projectives]\label{thm:faithful17}
+Let $Q$ be smooth projective over $B[G]$. Even after restriction
+to $P_n^\natural$, for every smooth $B[P_n^\natural]$-module
+$D$ the map
+\[
+ \Hom_{P_n^\natural}(D,Q)\longrightarrow
+              \Hom_B(\partial D,\partial Q)
+\]
+is injective. This applies in particular to $G$-maps.
+\end{theorem}
+\begin{proof}
+First take $Q=B[G/J]$ for a compact open pro-$p$ subgroup
+$J$, realized by functions on $G$ with compact support and
+right $J$-invariance. For a map $b$ with $\partial b=0$ and
+a vector $d$ we have $[L(a)b(d)]_\chi=0$ for every
+$a\in P_n^\natural$, by applying $\partial b$ to $[ad]_\chi$.
+Take $f=b(d)$ in Lemma~\ref{lem:inverse18}. Every value is zero.
+Every smooth projective is a summand of a sum of these
+permutation modules, since invariants under $J$ are exact by
+averaging and all smooth vectors are fixed by such subgroups.
+Compose with inclusion and each coordinate projection.
+\end{proof}
+
+\begin{corollary}[Integral saturation and the centre]\label{cor:maps17}
+For compact open pro-$p$ permutation projectives $P,Q$ over
+$\OO$ the injection on $G$-maps has torsion-free cokernel.
+Theorem~\ref{thm:fullcenter17} and Corollary~\ref{cor:base17}
+also follow directly from Theorem~\ref{thm:faithful17} and
+the integral Whittaker endomorphism theorem.
+\end{corollary}
+\begin{proof}
+The Hom is free on double cosets and commutes with change of
+coefficients. Derivatives of permutation modules are free on
+the $U$-orbits with stabilizer in the character kernel, as
+follows by taking the quotient on each orbit separately.
+If the derivative matrix is divisible by $\ell$, apply the
+theorem over $k$ to see that the original map is divisible by
+$\ell$. Cancel $\ell$ in the torsion-free target Hom and iterate.
+
+For the second assertion, if a central operation vanishes on
+the block Whittaker object, its value on any projective in the
+block has zero derivative by representability and naturality.
+It therefore vanishes, and projectives generate. Over any $B$
+use the free extension adjunction for representability and
+the compact-induction summand description for base change of
+Whittaker endomorphisms. The composite from the scalar extension
+of the integral centre to those endomorphisms is already an
+isomorphism by Helm. This proves both assertions on centres
+without classification of the simple constituents of an induction.
+We retained the independent argument above for its calculation
+of restriction to a Levi.
+\end{proof}
+

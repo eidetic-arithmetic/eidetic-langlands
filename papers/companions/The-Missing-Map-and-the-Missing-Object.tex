@@ -1,0 +1,1964 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\cJ}{\mathcal J}
+\setlength{\emergencystretch}{3em}
+\title{The missing map and the missing object\\[4pt]
+\large What a failed restriction determines in every rank}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra.}}
+\date{December 16, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A family of tests can retain the objects one started with
+and erase a map between them. Its image is then a candidate
+for the object one should have been studying. We give a setting
+where increasingly discriminating tests determine a sequence
+of such objects, including their equations. For affine complete intersections we characterize exactly
+when all truncated one-parameter tests suffice. The construction
+starts with a self-map of a formal disc. It computes the
+Jordan type of the marked coordinate on a fixed symmetric
+power. On tame parameters it gives the exact nilpotence index
+of inertia in every rank, the components supporting each
+missing image and sharp lengths of Artin test rings required
+for detection. Matrix entries of a single tensor operator
+recover the prime of any chosen component by annihilation.
+We compute the hypersurface obstruction directions of the
+images on the regular locus and their rank-one part at a
+multiple collision. A Frobenius argument gives the exact
+number of parameters required in arbitrary Artin tests
+on the tame frame. A determinant obstruction separates
+recovering a component from generating its reduced module.
+For a module of finite projective dimension $c$ we prove
+that the $(c(P-1)+1)$st power of its annihilator kills its
+Frobenius pullback at $P=p^a$. This gives the entire
+kernel of arbitrary tests at each width for truncated
+polynomial rings with Frobenius power truncations.
+No analytic comparison is assumed.
+\end{abstract}
+
+\section{The question behind the example}
+
+Suppose a calculation with two ordered characters says that a
+certain endomorphism is zero. There are two questions. Can one
+produce a family on which the endomorphism is nonzero? If one
+can, what does the endomorphism itself know about the part of
+the family that was left out?
+
+The example in \cite{Torus} was a tame operator $S$ on a
+two-dimensional bundle $V$. Write $T=S-I$. In characteristic
+$\ell$ with $\ell$ odd and $\ell\mid q-1$, put
+$m=\ell^{v_\ell(q-1)}$. On the two ordered universal characters
+$T^m=0$. On the full family $T^{2m-1}\ne0$. The proposal
+there for the object corresponding to the odd basic generator
+was $\im T^m$. One obtains this object by asking for the
+first lost power, before identifying its endomorphism algebra.
+
+Suppose instead that all direct sums of families of ranks
+at most $b$ are available, including their nonreduced
+parameters. Which power do these tests first lose? Can its
+image locate every component they miss? How large a coefficient
+ring is necessary to expose the loss?
+
+\subsection*{The principal answers}
+Let $k$ be algebraically closed of characteristic $\ell$,
+$q>1$ an integer with $q\equiv1\pmod\ell$. On the component
+where $S$ is unipotent on geometric points impose
+$\Phi S\Phi^{-1}=S^q$ scheme-theoretically. Put
+\[
+ d_i=\ell^{v_\ell(q^i-1)},\qquad E_b=\sum_{i=1}^b d_i,\qquad E_0=0.
+\]
+The first universal zero power in rank $n$ is $E_n$.
+For $1\le b<n$ the first power lost by the smaller tests
+is $E_b$. The sheaf $\cJ_b=\im T^{E_b}$ has support the
+union of the components indexed by partitions having a part
+greater than $b$. On the regular Jordan chart its equations
+say that a marked root can be followed for $b+1$ successive
+positions in its orbit, counting repetitions. Each extra
+position has its own cost $d_i$.
+
+Define $h_0=1$ and $n h_n=\sum_{i=1}^n d_i h_{n-i}$.
+For odd $\ell$ the sharp universal length of a local Artin
+test for a nonzero bundle map in rank $n$ is $m^n$.
+If the map vanishes on all the smaller tests, the answer
+drops to $h_{b+1}m^{n-b-1}$. These are worst-case bounds
+with a test allowed to depend on the map. Their sharpness
+holds already for maps made out of the two operators on
+tensor powers.
+
+\subsection*{The elementary part of the principle}
+For a map $a:U\to V$ in an abelian category, every factorization
+$U\to L\to V$ with first map epic and second monic identifies
+$L$ uniquely with $\im a$ compatibly with both arrows.
+In an arbitrary factorization the same object occurs as a
+subquotient of $L$. This is the usual image theorem.
+Restriction alone seldom singles out $a$. We use a filtration
+of tests and a distinguished operator to do so, then compute
+the image and the information it recovers.
+
+An important distinction is visible already for multiplication
+by $t$ on $k[t]/t^2$. After setting $t=0$ the map is zero
+but the pullback of its image is one-dimensional. Throughout,
+loss refers to a map. It never licenses replacing pullback
+of an image by image of the pulled-back map.
+
+\section{A marked root of a fixed divisor}
+
+Let $f(t)\in k[[t]]$ have $f(0)=0$, $f'(0)=1$, and assume
+none of $f,f^2,\ldots,f^n$ is the identity, where powers here
+mean iteration. Set $d_i=\ord_t(f^i(t)-t)$ and use the same
+$E_b$ as above. A degree $r$ divisor on the formal disc is
+a monic polynomial reducing to $Z^r$ over a local Artin
+$k$-algebra. For a monic $Q$ let $f_*Q$ be the characteristic
+polynomial of multiplication by $f(Z)$ modulo $Q$.
+Equivalently send each root to its image under $f$.
+Adjoining successive roots by monic equations is faithfully
+free, so this description works also for repeated roots.
+In particular $f_*$ commutes with multiplication of divisors.
+
+Let $C_r$ be the complete local coefficient ring of $f_*Q=Q$,
+with $C_0=k$, and $h_r=\dim_k C_r$. For $1\le a\le n$ put
+$r=n-a$ and define $D_{n,a}$ in the variables $t$ and the
+$r$ lower coefficients of $Q$ by
+\[
+           (Z-t)Q(Z)=(Z-f^a(t))(f_*Q)(Z).                  \tag{1}
+\]
+A point consists of a fixed divisor with a chosen initial
+segment $\prod_{i=0}^{a-1}(Z-f^i(t))$ and a residual divisor
+$Q$. Cancel the common intermediate factors to obtain (1).
+Cancellation by a monic polynomial works over any ring.
+For the universal fixed polynomial $P$ of degree $n$,
+\[
+ D_{n,1}=C_n[t]/P(t),\qquad D_{n,n}=k[[t]]/(t^{d_n}).
+\]
+All rings here are Artin complete intersections. Indeed pass
+to a prime of a finite complete splitting extension over a
+given prime of the fixed locus, with roots in its maximal
+ideal. Equality of monic products in the fraction field permutes
+the roots. Every cycle has length $i\le n$ and $f^i(z)-z$
+is $z^{d_i}$ times a unit. Every root is therefore zero.
+The marked rings are quotients of the first marked ring by
+monic division. In each presentation the number of equations
+equals the number of parameters, proving the claim.
+
+\begin{theorem}[The next position]\label{next}
+For $a<n$, put $D=D_{n,a}$, $p=f^a(t)-t$ and
+$g=Q(f^a(t))$. Then
+\[
+  \Ann_D(p)=(g),\quad \Ann_D(g)=(p),\quad
+  D/(g)=D_{n,a+1},\quad
+  D/(p)=C_{n-a}\otimes_k k[t]/t^{d_a}.                      \tag{2}
+\]
+Multiplication by $p$ on lifts embeds $D_{n,a+1}$ in $D$
+as a module with image $t^{d_a}D$.
+\end{theorem}
+\begin{proof}
+Divide the difference in (1) by $Z-f^a(t)$. The quotient
+gives $r$ equations. The remaining equation is exactly $pg=0$.
+This is an invertible triangular change of equations. In the
+ring defined by just the quotient equations, $pg$ is regular
+by the complete-intersection calculation. Both factors are
+therefore regular there. Cancellation modulo their product
+gives both annihilators. Setting $p=0$ cancels $Z-t$ and
+leaves the fixed residual divisor freely. Setting $g=0$
+gives $Q=(Z-f^a(t))Q'$. Substitution and cancellation give
+(1) at $a+1$, with inverse by multiplication.
+\end{proof}
+
+\begin{corollary}[The image as a scheme]\label{image}
+As a $D_{n,1}$-module, $t^{E_b}D_{n,1}$ is isomorphic to
+$D_{n,b+1}$ for $0\le b<n$. Its annihilator defines the
+latter scheme in the former. The index of $t$ is $E_n$.
+Its last nonzero power spans the socle of $D_{n,1}$.
+\end{corollary}
+\begin{proof}
+Compose (2), absorbing units into the choice of generator.
+The last ring gives the exact index and a one-dimensional
+last image, killed by the maximal ideal. The socle is a line
+since an Artin complete intersection is Gorenstein.
+\end{proof}
+
+With $h_{-1}=0$, the Jordan blocks of multiplication by $t$
+on $D_{n,1}$ have lengths and multiplicities
+\[
+          E_a\quad\text{with multiplicity}\quad
+          h_{n-a}-h_{n-a-1}\qquad(1\le a\le n).              \tag{3}
+\]
+Indeed the quotient by the first $d_a$ powers at stage $a$
+is free of rank $h_{n-a}$ over $k[t]/t^{d_a}$. Each remaining
+block has at least that length, and precisely $h_{n-a-1}$
+continue to the next stage. Moreover
+\[
+ n h_n=\dim D_{n,1}=\sum_{a=1}^n d_a h_{n-a},\qquad
+ \sum_{n\ge0}h_n s^n=\exp\left(\sum_{a\ge1}d_a s^a/a\right). \tag{4}
+\]
+The second identity is over the rationals, truncated at
+the last allowed rank. The first uses freeness of the
+universal root algebra over its coefficient ring. Thus the
+marked module over $k[t]$ depends only on the contact orders
+of the iterates, even though (1) remembers the series.
+
+\section{Restriction in arbitrary rank}
+
+Write $X_n$ for the scheme of pairs $(T,\Phi)$ with $\Phi$
+invertible, $T$ nilpotent at geometric points and
+$\Phi T\Phi^{-1}=f(T)$. Precisely, base change the
+characteristic coefficients of $T$ to $\Spec C_n$, then
+impose the displayed relation. The root identity and
+Cayley--Hamilton give $T^{E_n}=0$, so power series here
+are finite operations. For $f(t)=(1+t)^q-1$ this is the
+entire unipotent component of the original equation since
+the eigenvalues of $S$ lie in a finite set of cycles of
+length at most $n$, and the local factor at $(Z-1)^n$
+of its characteristic polynomial picks out exactly this
+component. The fixed characteristic polynomial space and
+smoothness at regular unipotent inertia are established
+features of the tame deformation problem, see Shotton
+\cite[Theorem 2.22 in the preprint]{Shotton}. Our additional
+calculation concerns the marked orbit segments.
+
+The universal module $V$ and all subsequent maps are equivariant
+for simultaneous conjugation, so also define sheaves and maps
+on the quotient stack. A test of size $b$ is restriction to
+all block sums with block sizes at most $b$, with arbitrary
+base algebras and changes of frame. Size one includes the
+entire ordered character scheme in the tame example.
+
+\begin{theorem}[Exact loss of powers]\label{loss}
+For $1\le b<n$ the kernel of size-$b$ tests on $k[T]$ is
+$(T^{E_b})$ inside $k[T]/T^{E_n}$. The same two-sided ideal
+description holds in the algebra generated by $T,\Phi^{\pm1}$
+over $k$, which is the skew Laurent extension with relation
+$\Phi T=f(T)\Phi$. In particular the ideal generated by the
+commutators is $(T^{d_1})$.
+\end{theorem}
+\begin{proof}
+Realize the full index by the companion family. Take
+the rank $n$ free $C_n$-module $D_{n,1}$ with $T$ multiplication
+by $t$ and $\Phi$ substitution $t\mapsto f(t)$. This is an
+automorphism by the fixed divisor equation and invertibility
+modulo the maximal ideal. Corollary~\ref{image} proves sharpness.
+Multiply $\Phi$ by a new invertible indeterminate. In a finite
+Laurent sum this separates all powers of $\Phi$, proving that
+no further relations occur. Repeat in rank $b$, adding
+trivial lines, and use the upper bound on all smaller blocks.
+Finally $(\Phi T-T\Phi)\Phi^{-1}=f(T)-T$ generates the stated
+ideal and its quotient is commutative.
+\end{proof}
+
+Write $\cJ_b=T^{E_b}V$, including $\cJ_0=V$ and $\cJ_n=0$.
+On the cyclic locus choose a vector whose successive powers
+under $T$ are a basis. Every allowed $\Phi$ in this basis
+is substitution followed by multiplication by a unit in
+the root algebra, since the centralizer of the companion
+is that algebra. The chart with a chosen cyclic vector is
+the product of the coefficient scheme, the frame group
+and the open of units in affine $n$-space. It is faithfully
+flat over the cyclic locus by its description as the open
+of cyclic vectors. The images on the chart are flat
+extensions of the calculation in (2). Thus
+\[
+ \cJ_b\simeq D_{n,b+1},\qquad
+ \cJ_b/\cJ_{b+1}\simeq C_{n-b-1}\otimes k[t]/t^{d_{b+1}}     \tag{5}
+\]
+in a cyclic trivialization, with chart factors understood.
+Changing the cyclic vector changes a generator by a unit.
+It leaves the annihilator unchanged. The identification is
+of modules for the root algebra. On the generator $t^{E_b}$
+the substitution part of $\Phi$ contributes the unit
+$(f(t)/t)^{E_b}$.
+
+In particular for rank two and odd $\ell\mid q-1$ the first
+image comes from $(Z-t)(Z-f(t))$ with $f^2(t)=t$.
+Since $d_2=d_1$, the two roots coincide even in this ring.
+The orbit description continues to hold after that equality
+ceases to hold.
+
+\section{What survives away from the cyclic chart}
+
+Let $\lambda=(r_1,\ldots,r_s)$ run through partitions of $n$.
+Write $X_\lambda$ for the reduced closure of the stratum of
+Jordan type $\lambda$ of $T$, and $\mathfrak p_\lambda$ for
+its prime in the frame ring $R_n$.
+
+\begin{lemma}[The generic rings]\label{generic}
+The $X_\lambda$ are precisely the components. The frame
+is a complete intersection locally with no embedded primes.
+The length at the generic point of $X_\lambda$ is
+\[
+                         H_\lambda=\prod_{i=1}^s h_{r_i}.     \tag{6}
+\]
+After a smooth change of coordinates and separation of the
+distinct eigenvalues of $\Phi$, its transverse algebra is
+$\bigotimes_i C_{r_i}$.
+\end{lemma}
+\begin{proof}
+A nilpotent Jordan matrix $T$ and $f(T)$ have the same
+Jordan type. The conjugators are a torsor for the group of
+units in the centralizer algebra. It is irreducible. Varying
+the frame gives an irreducible stratum of dimension $n^2$
+for every partition, by orbit dimension. Hence the closures
+are distinct components. At a closed point complete in the
+smooth ambient of two matrices. The $n^2$ conjugacy equations
+alone impose the characteristic coefficient condition since
+the matrices are topologically nilpotent for substitution
+and their characteristic polynomials agree after applying
+$f$. Thus the earlier presentation adds no equations here.
+The dimension just computed proves the complete-intersection
+claim, hence unmixedness.
+
+The generalized eigenspaces of $\Phi$ are preserved by $T$.
+In fact $\operatorname{Ad}(\Phi)-1$ strictly raises the power
+filtration on positive powers of $T$, so a power kills $T$.
+On off-diagonal blocks between disjoint residual spectra
+this operator is invertible. This proof works over Artin bases
+after lifting the coprime residual factors of the characteristic
+polynomial, and hence on the corresponding \'etale chart.
+Each block can be taken cyclic generically, with distinct
+residual eigenvalues for different Jordan blocks. To see this,
+use the companion on each, multiplying the substitutions
+by different nonzero scalars. There cannot be more distinct
+eigenvalues than blocks since every eigenspace contributes
+at least one block. The maximum is an open condition
+(for instance use the closed sets of monic polynomials with
+at most a given number of distinct roots). With that maximum
+the generalized eigenspaces are exactly cyclic blocks.
+
+On this open, ordering the factors and choosing frames of
+the summands and cyclic vectors gives just the product
+of the cyclic calculations of \S3 with free changes of basis,
+up to the open condition of disjoint spectra. Conversely
+direct sum recovers the pair, and the coprime decomposition
+recovers the summands over every infinitesimal base.
+The generic lengths are unchanged by these smooth coordinates because
+a composition series at the generic point pulls back to one
+after localization at a generic point of the smooth fibre.
+This proves (6).
+\end{proof}
+
+\begin{theorem}[Recovery from the images]\label{support}
+The support of $\cJ_b$ is the union of $X_\lambda$ for which
+$\max r_i>b$. At the generic point of a component put
+\[
+ L_b=\frac{\length(\cJ_b)}{H_\lambda}.
+\]
+Then $L_0=n$, $L_n=0$, and
+\[
+          \frac{L_b-L_{b+1}}{d_{b+1}}
+            =\sum_{r>b} m_r(\lambda)\frac{h_{r-b-1}}{h_r},
+                 \qquad 0\le b<n,                          \tag{7}
+\]
+where $m_r$ counts the parts of size $r$. In particular these
+normalized lengths recover the whole partition.
+\end{theorem}
+\begin{proof}
+Use (5) in each summand of the generic chart. The other
+factors multiply lengths by $H_\lambda/h_r$. This gives
+(7), triangular with nonzero diagonal starting at $b=n-1$.
+A submodule of a free module has associated primes among
+those of the ring. By Lemma~\ref{generic} its support is
+therefore exactly the union of the indicated components.
+\end{proof}
+
+There is an intrinsic formulation even for bundle maps outside
+the algebra of Theorem~\ref{loss}. Let
+$I_b=\sqrt{\Ann_{R_n}\cJ_b}$, the ideal of this union.
+For a map of vector bundles three conditions agree. The map vanishes on size-$b$ tests, it vanishes generically
+\emph{with thickness} on all components with parts at most
+$b$, and its image is killed by some power of $I_b$.
+Indeed the block tests cover the generic charts there.
+Conversely their source products have no embedded primes
+and at their generic points all summands have disjoint
+spectra between distinct blocks. Allowing change of frame,
+the generic product chart maps to the generic chart of
+the concatenated partition. Hence generic vanishing gives
+vanishing on each entire test. The last equivalence is
+Theorem~\ref{support} and finite generation. In particular
+the ideal of all invisible scalar functions on the frame is
+$0: I_b^\infty$. Thus the support of one image
+determines the entire kernel on functions.
+
+\section{One operator for one component}
+
+The supports in Theorem~\ref{support} are nested. To separate
+a partition one needs to ask whether the long powers occurred
+on \emph{different} summands. On $V^{\otimes s}$ let subscripts
+indicate slots. For $\lambda=(r_1,\ldots,r_s)$ set
+\[
+ B_\lambda=\left(\prod_i T_i^{E_{r_i}-1}\right)
+           \left(\prod_{i<j}(\Phi_i-\Phi_j)^{D}\right),
+ \qquad D=2n\max_{\mu\vdash n} H_\mu .                       \tag{8}
+\]
+The order of the two products is part of the definition.
+The exponent is deliberately generous.
+
+\begin{theorem}[A component from one missing map]\label{one}
+Let $M_\lambda=\im B_\lambda$ and let $J_\lambda$ be the
+ideal of its matrix entries, meaning the entries of (8).
+Then
+\[
+ \Ann M_\lambda=\Ann J_\lambda=\mathfrak p_\lambda,\qquad
+ \Ann\Ann J_\lambda=\Hom_{R_n}(R_n/\mathfrak p_\lambda,R_n)
+                                                                  \tag{9}
+\]
+with the last module embedded by evaluation at one.
+The generic length of $M_\lambda$ on its component is
+$\prod_r m_r(\lambda)!$. The ideal $J_\lambda$ itself has
+generic length one. Thus even when identical blocks cannot
+be ordered by an averaging projector, a rank-one object
+on the reduced component can be recovered.
+\end{theorem}
+\begin{proof}
+Work first on the generic chart of a partition $\mu$.
+Decompose the tensor product according to assignments of
+its slots to generalized eigenspaces. If two slots are
+assigned the same eigenvalue, the corresponding difference
+has power $2n$ zero modulo the maximal ideal, by the binomial
+formula for two commuting nilpotents. Over a local ring
+of length $H_\mu$ its $2nH_\mu$ power vanishes. If all
+assignments are distinct, the differences are invertible.
+Each assigned block must now have size at least the requested
+$r_i$ by Theorem~\ref{loss}. The total sizes are both $n$,
+so there are no unused blocks and all the inequalities are
+equalities. Thus only $\mu=\lambda$ survives.
+
+For one matching assignment the image is an exterior tensor
+product over $k$ of the last images in the companion
+calculations, followed by scalar extension in the free chart
+coordinates. Each is a line in the module socle by
+Corollary~\ref{image}. In a free basis its entries therefore
+generate the one-dimensional socle of the corresponding
+coefficient ring. Their product generates the socle of
+the tensor product. Distinct assignments give distinct
+direct summands, proving the two lengths. At generic points
+the annihilator is now exactly the localization of
+$\mathfrak p_\lambda$. Multiplying by any member of that
+prime kills the map generically everywhere, hence everywhere
+by unmixedness. No element outside it can annihilate the
+surviving generic line. Finally $\Ann J_\lambda=\Ann M_\lambda$
+by entries, and taking another annihilator gives (9).
+\end{proof}
+
+For any regular ambient embedding as in Lemma~\ref{generic},
+the last module in (9) is, up to the ambient dualizing line
+of the complete intersection, the canonical module of the
+component by change of rings. The equality of annihilators
+does not require the component itself to be Cohen--Macaulay.
+There is no preferred splitting of the repeated assignments
+in this argument. A factorial can be zero in the coefficient
+field while still counting actual summands.
+
+\subsection*{The rank-two distinction}
+When $n=2$ the power $T^m$ recovers the entire remaining
+orbit segment. The deeper power $T^{2m-1}$ sees only its
+last line at the generic regular block for odd $\ell\mid q-1$.
+The former retains deformation parameters that the latter
+has spent in order to isolate a reduced component. Which
+map to take depends on what one hopes to recover.
+
+\section{The exact size of a detecting experiment}
+
+A test now means a point over a commutative local Artin
+$k$-algebra with residue field $k$. Its cost is its length.
+Each map can be tested at its own point. Let $c(n)$ be
+the least uniform bound on cost for detecting all nonzero
+maps of vector bundles on the frame, one at a time. Define
+$c(n;b)$ with the extra promise of vanishing on size-$b$
+block sums. The same definitions make sense on the quotient
+by testing the equivariant maps on frames.
+
+\begin{theorem}[Sharp cost]\label{cost}
+On both the frame and the quotient,
+\[
+ c(n)=\max_{\lambda\vdash n}H_\lambda,\qquad
+ c(n;b)=\max_{\lambda\vdash n,\ \max r_i>b}H_\lambda .
+                                                                  \tag{10}
+\]
+For each partition the operator (8) itself has minimum
+detecting cost $H_\lambda$.
+\end{theorem}
+\begin{proof}
+A nonzero map has a nonzero entry on some thick generic
+chart. The chart is open in free parameters over the
+constant algebra $\bigotimes C_{r_i}$, of length $H_\lambda$.
+Specialize the free parameters to $k$ retaining this algebra.
+To keep the entry nonzero, clear the
+denominators, take a nonzero coefficient in a $k$-basis
+of the algebra and avoid its zero locus and the excluded
+closed sets. This proves the upper bounds, including the
+promised case by \S4.
+
+Suppose (8) is detected over a ring of smaller length.
+Split $\Phi$ by its distinct residual eigenvalues. As in
+Lemma~\ref{generic} this splits $T$, with no cyclicity
+assumption. The exponent $D$ still kills repeated assignments.
+For distinct assignments the universal index bound again
+forces exact equality of all the assigned ranks. On such a
+rank-$r$ block its characteristic polynomial supplies a map
+$C_r\to R$ into the test ring. By Cayley--Hamilton the
+coefficient vector of $t^{E_r-1}$ in the free companion
+basis evaluates to an expression for the last power on
+this block. Every coefficient lies in the socle of $C_r$
+by Corollary~\ref{image}. Thus a nonzero tensor product of
+the last powers forces the map $\bigotimes C_{r_i}\to R$
+to preserve a nonzero element of the source socle.
+Every nonzero ideal of this Artin Gorenstein ring contains
+the socle, by multiplying up to the last nonzero power of
+its maximal ideal on the ideal. The map must be injective.
+This contradicts the length assumption. Theorem~\ref{one}
+and the block criterion give the required promise for (8).
+\end{proof}
+
+In particular the optimal test for (8) is rigid in one
+respect. At exactly that length its coefficient ring must
+be isomorphic to the displayed tensor product. One can
+therefore force the algebra of the experiment, beyond
+forcing a numerical budget.
+
+\begin{corollary}[Tame arithmetic]\label{tame}
+For $f(t)=(1+t)^q-1$, $\ell$ odd dividing $q-1$, put
+$m=(q-1)_\ell$. Then
+\[
+ \begin{split}
+ d_i&=m\ell^{v_\ell(i)},\\
+ E_n&=m\left(n+\sum_{j\ge1}
+       (\ell^j-\ell^{j-1})\lfloor n/\ell^j\rfloor\right),\\
+ c(n)&=m^n,\qquad c(n;b)=h_{b+1}m^{n-b-1}.
+ \end{split}                                                   \tag{11}
+\]
+In particular $E_n=m(1-1/\ell)n\log_\ell n+O(mn)$ for
+fixed $\ell$. For $n<\ell$, $E_n=mn$ and
+$h_n=\binom{m+n-1}{n}$.
+\end{corollary}
+\begin{proof}
+The first nonzero term of
+$(1+t)((1+t)^{q^i-1}-1)$ has degree $(q^i-1)_\ell$ by
+Frobenius. The binomial expansion preserves the valuation of
+$q-1$ on powering by a unit modulo $\ell$ and raises it by
+one on powering by $\ell$ since $\ell$ is odd. Sum the
+result by counting multiples. Replacing the floors by
+their arguments costs $O(n)$ inside the parentheses.
+The binomial formula follows from (4) with constant $d_i=m$
+in the indicated range.
+
+Put $a_i=d_i/m^i$, $b_i=h_i/m^i$. We have $b_0=b_1=1$
+and the $b_i$ decrease weakly. Indeed, by induction
+$n b_n\le(n-1)b_{n-1}+a_n$ using the recurrence for
+$n-1$ on the first $n-1$ terms. Also
+\[
+ a_n\le n/m^{n-1}\le
+ \binom{m+n-2}{n-1}/m^{n-1}\le b_{n-1},
+\]
+where the last bound follows by comparison with the constant
+sequence $d_i=m$ in (4). Maximizing the product of the
+$b_{r_i}$ with the given constraint now gives (11), attained
+by singletons and at most one required larger part.
+\end{proof}
+
+For $\ell=2$ and $q$ odd the same theorems through (10)
+hold with $d_i=2^{v_2(q^i-1)}$. It would be wrong to extend
+the maximization in (11) without checking it. For $q=7$,
+$d_1=2,d_2=16$, hence $h_2=10>h_1^2=4$.
+This coefficient issue needs no analytic assumption.
+
+
+\section{When no length in one variable suffices}
+
+Consider $n\ge2$, put $m=d_1\ge2$ for the general series,
+and write $\Delta$ for the discriminant of the characteristic
+polynomial of $\Phi$. On $V^{\otimes n}$ put
+\[
+ A=\Delta^N (T^{m-1})^{\otimes n},\qquad
+ K=E_n+m+3,\qquad N=\max\{n(m-1)K,\max_\lambda H_\lambda\} .
+\]
+\begin{theorem}\label{curve}
+$A$ is nonzero and has minimum detecting cost $m^n$.
+It vanishes over every $k[u]/u^L$, for every $L$.
+Its image has annihilator $\mathfrak p_{(1^n)}$.
+\end{theorem}
+\begin{proof}
+Generically on the singleton component the discriminant
+is a unit and a tensor with one occurrence of each line
+survives over $\bigotimes C_1$. Repeating a line kills
+that tensor since $2(m-1)\ge m$. On every other component
+the discriminant has zero residue. Its $N$th power is therefore zero there by length.
+Unmixedness now gives the annihilator as in (9). At cost
+less than $m^n$ the discriminant must be a unit for the map
+to survive, since $H_{(1^n)}=m^n$. The splitting into
+lines then forces injection of $\bigotimes C_1$ by the
+socle argument of \S6. The displayed singleton test attains
+the bound.
+
+For the assertion about curves, distinct residual eigenvalues
+would immediately give $n$ scalars of valuation at least
+$L/m$. The issue is collision. Lift the matrices arbitrarily
+to $k[[u]]$. Use the valuation $v(u)=1$, extended to a
+splitting field of the lifted characteristic polynomial of
+$\Phi$, and write $v$ of a matrix for the minimum entry
+valuation. Put $d=v(\Delta)$. We may assume $Nd<L$.
+Then all eigenvalues are distinct units and every pairwise
+difference has valuation at most $d$.
+
+Choose eigenvectors with integral coordinates and a unit
+coordinate in each. Their column matrix $P$ satisfies
+$v(P^{-1})\ge-d$, since the spectral projectors are
+\[
+              \prod_{j\ne i}
+              \frac{\Phi-\alpha_j I}{\alpha_i-\alpha_j}.
+\]
+Indeed a row of the projector is a unit times the relevant
+row of the inverse. Write $Y=P^{-1}TP$. We have $v(Y)\ge-d$.
+Modulo $u^L$ the equation gives
+$(\operatorname{Ad}\Phi-1)^{E_n}T=0$ by the power filtration.
+After the basis change this gives
+\[
+                 v(Y_{ij})\ge L-(E_n+1)d \quad (i\ne j)
+\]
+by division by $(\alpha_i/\alpha_j-1)^{E_n}$.
+Also modulo $u^L$ we have
+$T^m=((\operatorname{Ad}\Phi-1)T)U$ with $U$ integral,
+by inverting the unit series $(f(t)-t)/t^m$ at $T$ in
+the quotient and lifting. In the eigenbasis the first
+factor has zero diagonal and the second has valuation
+at least $-d$. Thus $v(Y^m)\ge L-(E_n+2)d$.
+In a diagonal entry of this power, every term other than
+$Y_{ii}^m$ contains an off-diagonal entry and has valuation
+at least $L-(E_n+m)d$. Hence
+\[
+ v(Y_{ii})\ge (L-(E_n+m)d)/m,\qquad v(T)\ge L/m-Kd
+\]
+after changing back. Every entry of $A$ now has valuation
+at least $Nd+n(m-1)(L/m-Kd)\ge L$. This proves the claim
+also at collisions.
+\end{proof}
+
+This example concerns the cost of detecting all maps.
+It already fails on the ordered characters themselves.
+It is distinct from the failure of those characters to see
+the map $T^m$. The next criterion explains both losses.
+
+\subsection*{A criterion independent of the two operators}
+The local condition below is classical in another form.
+Compare Goto's criterion for integral closedness of
+complete-intersection ideals \cite{Goto}. In a smooth
+ambient, the valuative test for integral dependence explains
+the connection. A function integral over the defining
+ideal vanishes on every truncated curve in the subscheme,
+as one sees by lifting the curve and comparing orders
+in the integral equation. We give a direct proof that
+also locates the invisible function on a prescribed component.
+
+\begin{theorem}[When curves suffice]\label{general}
+Let $X$ be an affine scheme of finite type over $k$ which
+is locally a complete intersection. Maps to $X$ from
+$\Spec k[u]/u^L$, for all $L$, jointly detect all functions,
+equivalently all bundle maps, if and only if every generic
+local ring has embedding dimension at most one.
+For each offending component there is an invisible function
+whose annihilator is exactly its minimal prime.
+\end{theorem}
+\begin{proof}
+Write $X=\Spec R$. At a minimal prime $\mathfrak p$ the
+local ring is Artin. If its embedding dimension is at most
+one it has the form $K[u]/u^h$ by the equicharacteristic
+coefficient field theorem, with $K$ its residue field.
+One may take the coefficient field over $k$ by lifting
+a separating transcendence basis and then the finite
+separable extension by Hensel's lemma. Any function
+nonzero there survives a test over $k$. Indeed the images
+of finitely many algebra generators involve finitely many
+coefficients in $K$. Specialize their finitely generated
+$k$-algebra at a closed point keeping one nonzero
+coefficient of the function nonzero. All relations persist.
+Unmixedness detects every nonzero function at some generic
+point. Bundle maps are direct summands of matrices on
+this affine scheme.
+
+For the converse embed $X$ in affine space with ideal $I$
+and localize the ambient at the prime over $\mathfrak p$.
+In this regular local ring choose regular generators for
+$I$ beginning with $y_1,\ldots,y_d$ whose linear parts
+span those of $I$ independently. Complete them to regular
+parameters $(y,x)$ with $e$ remaining parameters $x_i$,
+where $e$ is the embedding dimension in question.
+Subtract multiples of the $y$ from the remaining generators
+so they have the form $Ax$ with $A$ an $e$ by $e$ matrix
+of elements of $(x)$. This is possible since modulo $y$
+these generators lie in $(x)^2$.
+
+The socle generator is $\det A$. Indeed compare the
+Koszul complexes of $(y,Ax)$ and $(y,x)$ by the block
+matrix with blocks $1,A$. On top Ext the residue field
+maps to the class of the determinant in the quotient.
+This map is injective since Ext into the ambient below
+its dimension vanishes for finite length modules, by
+the parameter resolution and a composition series.
+The target has one-dimensional socle by complete
+intersection duality.
+
+Suppose $e\ge2$. The decisive identity is
+\[
+         (\det A)x=\operatorname{adj}(A)(Ax)
+                        \in I(x)^{e-1}\subseteq I(x).        \tag{12}
+\]
+It applies to any ambient lift $z$ of any element of the
+generic socle, since adding an element of $I$ preserves
+$zx_i\in I(x)$. Clear denominators, first representing
+the $x_i$ by polynomials after common scaling and writing
+$J$ for their ideal. For a global lift $z$ representing
+a nonzero generic socle element there is a polynomial
+$g$ outside the prime such that
+\[
+                        gzJ\subset IJ,\qquad gz\in J+I .
+\]
+The second inclusion uses $\det A\in(x)$.
+At a truncated curve lift coordinates to $k[[u]]$.
+If $J$ evaluates to zero the second inclusion suffices.
+Otherwise cancel its evaluated ideal in the discrete
+valuation ring using the first inclusion. Either way
+$gz$ vanishes modulo $u^L$. To ensure precisely the
+claimed annihilator, multiply further by one element
+outside the prime clearing the generic annihilation
+relations for a finite generating set of $\mathfrak p$.
+The function still survives generically. This proves
+both necessity and the last assertion.
+\end{proof}
+
+\begin{corollary}[Two independent losses]\label{both}
+Assume $d_1\ge3$ or $\ell=2$, as holds in the tame case.
+For every partition in rank $n\ge2$ there is an equivariant
+bundle map with image annihilator exactly $\mathfrak p_\lambda$
+which vanishes over every $k[u]/u^L$. It has minimum
+detecting cost $H_\lambda$ and is lost on size-$b$ tests
+whenever $\max r_i>b$. For partitions with at least two
+parts the assumption on $d_1$ is unnecessary.
+\end{corollary}
+\begin{proof}
+The embedding dimension at a generic point is the sum
+of those of the $C_{r_i}$ by the smooth generic chart
+(the maximal ideal extends and cotangent spaces extend
+by the residue field). Every factor contributes at least
+one. For a single block of rank $n\ge2$, a correction to
+the $i$th elementary symmetric function under $f$ has
+root degree at least $i+d_1-1$. When $d_1\ge3$ the first
+two coefficient variables cannot occur linearly. When
+$d_1=2$ and $\ell=2$, the only possible additional linear
+term in those variables comes from the sum of the squares
+of the roots, which is the square of their sum. Thus in
+these cases the dimension is at least two.
+
+Apply (12) simultaneously to the entries of $B_\lambda$,
+which belong to the generic socle by \S5, taking a common
+$g$ outside the prime. This makes $gB_\lambda$ invisible
+on every curve while preserving its generic image.
+To restore equivariance take the finite-dimensional span
+$W$ of the conjugation translates of $g$ in the frame ring
+(regular functions on an affine group scheme action are
+locally finite). Use the map from $W\otimes V^{\otimes s}$
+to $V^{\otimes s}$ sending $w\otimes v$ to $w B_\lambda v$.
+Every translate has the same vanishing by change of frame.
+The map still contains the nonzero generic column for $g$.
+Its annihilator and lower cost bound follow from (9) and
+\S6, and specialization on that component attains the bound.
+\end{proof}
+
+\subsection*{The price of detecting an arbitrary component}
+
+There is also a general reason for the lengths in (10).
+It does not require a constant transverse family.
+
+\begin{theorem}[Generic length and the cost of detection]\label{universal}
+Let $R$ be a nonzero finitely generated $k$-algebra without
+embedded primes whose generic local rings are Gorenstein.
+The least uniform length detecting every nonzero bundle
+map on $\Spec R$ is the maximum of the lengths of the
+generic local rings. For each component a single
+function with annihilator $\mathfrak p$ attains its price.
+\end{theorem}
+\begin{proof}
+Put $D=R_{\mathfrak p}$ with residue field $K$.
+Choose a coefficient field over $k$ as in Theorem~\ref{general}.
+Given an entry nonzero in $D$,
+specialize the multiplication table, identity,
+generator images and a nonzero coordinate of the entry
+as in Theorem~\ref{general}. Choose a basis beginning with
+one and continuing with a basis of the maximal ideal.
+The vanishing of all sufficiently long products in the
+latter and closure under multiplication persist, so the
+specialization stays local of the same length. This gives
+the upper bound.
+
+For the reverse inequality set $h=\length D$ and take
+a function $z$ with annihilator $\mathfrak p$, hence
+generating the generic socle. Such a function exists by
+clearing denominators. Any test centered at the generic
+point that keeps $z$ must inject $D$ into the test algebra
+$B$, even allowing an extension of residue fields. This
+requires $\length B\ge\length D$. Indeed $B$ contains
+$K$ via the injection. The images of a $K$-basis adapted
+to a composition series of $D$ are independent in the
+following sense. Order it $v_1,\ldots,v_h$ so that the
+successive tails span ideals. For each $i$ choose $w_i$
+with $w_iv_i$ a nonzero socle element and $w_iv_j=0$
+for $j>i$. Such elements exist by the perfect multiplication
+pairing against a functional nonzero on the socle.
+The orthogonal of a tail ideal is its annihilator.
+Thus $v_i$ cannot belong to the $B$-ideal generated by
+the later terms, giving $h$ strict inclusions.
+
+Tests of any fixed length $l<h$ keeping $z$ have centers
+in a constructible subset of $\Spec R$. Use structure
+constants with identity the first vector, the other vectors
+spanning a nilpotent ideal of exponent at most $l$, and
+coordinates for the generators subject to the relations.
+Projection to residue coordinates is a finite type map
+on the open where $z$ survives. By the preceding paragraph
+its image misses the generic point, even over extensions.
+The image lies in $V(\mathfrak p)$ since $z$ is killed by
+$\mathfrak p$. Choose $g$ outside $\mathfrak p$ vanishing
+on the closures for the finitely many $l<h$. Then $g^h z$
+is killed by every short test and retains its annihilator.
+Specialization gives equality.
+\end{proof}
+
+\section{Which singular directions does the object see?}
+
+On the cyclic chart we can ask more than where the image
+lives. Which equations separately obstruct a finite free
+resolution? Write $A_0=k[[c_1,\ldots,c_n]]$,
+$P=Z^n+\sum c_iZ^{n-i}$ and $F_i=[Z^{n-i}](P-f_*P)$.
+For $0\ne\eta\in k^n$ let $H=\sum\eta_i F_i$.
+Call the direction bad for a module if its projective
+dimension over $A_0/(H)$ is infinite. The definition
+retains the original equations even when some have
+independent linear terms.
+
+\begin{theorem}[The flag of directions]\label{flag}
+For the cyclic model $D_{n,a}$ of $\cJ_{a-1}$ the bad
+directions are exactly
+\[
+                dH(0)=0,\qquad
+                \eta_1=\cdots=\eta_{n-a+1}=0.              \tag{13}
+\]
+In particular the last nonzero image $\cJ_{n-1}$ sees
+all obstruction directions with nilpotent matrix covector
+at regular nilpotent inertia.
+\end{theorem}
+\begin{proof}
+Adjoin $t$ to $A_0$ by formal power series, giving $B$.
+For this module finite projective dimension modulo $H$
+is unchanged. In one direction restrict scalars along the
+flat extension, obtaining finite flat dimension, hence
+finite projective dimension for the finite module over
+the Noetherian local base. In the other direction extend
+a finite resolution and use the exact presentation of
+$M$ by $M[[t]]\xrightarrow{t-t_M}M[[t]]$ with cokernel
+$M$, where $t_M$ is its nilpotent action. Evaluation and
+division are valid by nilpotence, which also gives injectivity.
+
+In $B$, divide $P$ by the marked degree-$a$ product of
+\S2. Its $a$ remainder coefficients $R$ and the coefficients
+of the monic quotient $Q$, together with $t$, are formal
+coordinates by monic division. Let $G_j$ be the $n-a+1$
+coefficients in descending order of the difference in (1).
+The ideal $I=(R,G)$ of $D_{n,a}$ is generated by a regular
+sequence. Modulo $R$,
+\[
+       P-f_*P=\prod_{i=1}^{a-1}(Z-f^i(t))
+                      \sum_{j=1}^{n-a+1}G_j Z^{n-a+1-j}.
+\]
+In $I/\mathfrak m_B I$ the $G$ coordinates of $H$ are
+therefore the first $n-a+1$ entries of $\eta$. If these
+vanish, the remaining class is a combination of the $R$,
+whose linear terms are independent. It vanishes exactly
+when $dH(0)=0$.
+
+For completeness, a nonzero class can replace one of the
+regular generators by an invertible change of basis. The
+others resolve the quotient by a finite Koszul complex
+modulo $H$. For a zero class write $H=\sum b_i u_i$
+in the regular generators $u_i$ with $b_i\in\mathfrak m_B$.
+The Koszul complex on the $u_i$ modulo $H$ has homology
+$B/I$ in degrees zero and one only, with the degree-one
+generator represented by $\sum b_i e_i$. This follows
+from the connecting map for multiplication by the nonzero
+$H$ on the original Koszul resolution. Adjoin a divided
+power variable of degree two whose differential is that
+cycle, with the differential of its $j$th divided power
+equal to the cycle times the preceding divided power.
+Filtering by divided power index pairs each positive
+copy of degree zero with the preceding copy of degree one
+on Koszul homology. This resolves $B/I$ and is minimal
+since all differential entries lie in the maximal ideal.
+It continues forever, proving (13).
+
+Finally, at a regular nilpotent matrix $U=f(T)=\Phi T\Phi^{-1}$
+the differential of the characteristic polynomial in
+direction $D$ is $-\tr(\operatorname{adj}(ZI-U)D)$.
+Thus the covector on the matrix difference for $H$
+is $-\sum_i\eta_i U^{i-1}$ under trace pairing, nilpotent
+exactly when $\eta_1=0$. These are independent covectors
+by regularity. To see they account for all relations among
+the matrix differentials, the differential of the
+characteristic coefficients of $T$ is surjective by the
+same calculation. Varying $\Phi$ fills the tangent to the
+conjugacy orbit, the kernel of the coefficient differential
+at $U$ by dimension. Hence every relation is of this form
+with $dH(0)=0$. Multiplicative normalization by $1+U$
+in the tame case preserves nilpotence.
+\end{proof}
+
+For $n<m$ the coefficient differential of $P-f_*P$ vanishes.
+Indeed a correction in an elementary symmetric function
+of degree $i$ has total root degree at least $i+m-1>n$,
+hence no linear term in the coefficients. The flag then
+adds one direction at each step. In larger ranks the
+linear condition matters. The calculation is on the cyclic
+chart. It says nothing by itself about generation at
+intersections of components or about equivariant descent of
+a resolution.
+
+\section{Three different measurements}
+
+Take $q=4$ in characteristic three. The first four contact
+orders are $3,3,9,3$. The successive indices are $3,6,15,18$
+and the coefficient lengths are $3,6,12,21$. In rank three
+the marked operator has three blocks of length three, two
+of length six and one of length fifteen. This accounts for
+all $36$ dimensions. Tests by lines lose the third power,
+and tests by lines and planes lose the sixth. Yet a worst
+case among all bundle maps costs $27$, among those missed
+by lines costs $18$, and among those missed even by planes
+costs $12$. The last bound is attained by $T^{14}$.
+The middle one can be attained by a map that also defeats
+every single-parameter test if its transverse algebra has
+two factors, as it does here by Corollary~\ref{both}.
+
+Change the series to $t+t^3$ in the same characteristic.
+Iteration is powering $1+\mathrm{Frob}$ in the additive
+polynomial ring. The first three orders become $3,3,27$.
+Now $E_3=33$ and $h_3=18$. Identical first failures in two
+ranks concealed a different third experiment. Conversely,
+(3) and (4) show how the contact data determine every
+marked Jordan type. Reading the maximum lengths in successive
+ranks recovers the contact orders by subtraction.
+
+The accompanying \texttt{verify\_missing\_object.py}
+computes small local coefficient rings and marked Jordan
+types independently by polynomial reduction. These examples
+check the formulas in finite cases. The general arguments
+are written proofs.
+
+\subsection*{Questions for the continuation in \S\S10--14}
+The first problem is to compute the analogue of (13) along
+the noncyclic boundary. For a concrete test take two blocks
+of size two with colliding Frobenius eigenvalues. No
+separation into cyclic charts is available there. Determine
+whether limiting directions from the separated charts
+exhaust the obstruction directions of $\cJ_1$.
+
+The second is to determine which of the modules (9) are
+generated, with the appropriate support condition, by
+the successive images (5) and their tensor operations.
+Even in the simplest case a radical annihilator only gives
+ordinary support. A calculation of morphisms and extensions
+is required to identify a candidate on another side of a
+correspondence. Nothing here uses the proposed comparison
+in \cite[\S12]{Torus} or establishes a higher-rank one.
+
+Finally, replace length by the minimum embedding dimension
+of a detecting ring. Corollary~\ref{both} gives a lower bound
+of two and (10) gives explicit candidates. An injection
+into a larger Artin ring need not induce an injection on
+cotangent spaces. Thus the rigidity at minimum length
+leaves this question genuinely distinct.
+
+
+\section{How many independent parameters are necessary?}
+
+Write $p=\ell$. The width of a local Artin test $B$ with
+residue field $k$ is $\dim_k\mathfrak m_B/\mathfrak m_B^2$.
+Equivalently it is the least $d$ for which $B$ is a quotient
+of $k[[u_1,\ldots,u_d]]$, by lifting a cotangent basis.
+There is no bound on length in this definition. We use
+$P=p^a$ with $a\ge1$ and
+\[
+             L_s(P)=k[x_1,\ldots,x_s]/(x_1^P,\ldots,x_s^P).
+\]
+We first solve the problem of detecting its last monomial.
+The same argument will determine all invisible functions for
+$P=p$. The fact that tests can have arbitrary relations is
+essential. Restricting to polynomial substitutions of degree
+one would give an easy lower bound on the cost of that
+restricted procedure alone.
+
+\begin{theorem}[An extra factor kills the product]\label{extra}
+In a local Artin test of width at most $d$, if
+$z_1^P=\cdots=z_d^P=w^P=0$, then
+\[
+                     (z_1\cdots z_d)^{P-1}w=0.              \tag{14}
+\]
+More generally in $S=k[[u_1,\ldots,u_d]]$, for arbitrary
+$f_1,\ldots,f_d,g$,
+\[
+             (f_1\cdots f_d)^{P-1}g
+                        \in(f_1^P,\ldots,f_d^P,g^P).
+\]
+\end{theorem}
+\begin{proof}
+The second assertion implies the first by lifting, padding
+the presentation of the test with unused variables if needed.
+The case $d=0$ is immediate. Units among the inputs make
+the ideal the whole ring. First suppose $I=(f_1,\ldots,f_d)$
+is primary to the maximal ideal. Put $I^{[P]}=(f_i^P)$,
+$D=S/I^{[P]}$ and $b=(f_1\cdots f_d)^{P-1}$.
+The ring $D$ is Artin Gorenstein, and $bI=0$ in $D$.
+Frobenius is flat here, directly by the basis of monomials
+with exponents below $P$ over the subring of $P$th powers.
+Applying it to the kernel of multiplication by $g$ gives
+\[
+                     (I^{[P]}:g^P)=(I:g)^{[P]} .
+\]
+For each $c\in(I:g)$ we have $bgc^P=b(gc)c^{P-1}=0$
+in $D$. Thus $bg$ kills the annihilator of $g^P$.
+The double annihilator identity in $D$ gives $bg\in g^PD$.
+Indeed orthogonality for a linear functional nonzero on
+the socle computes ideal annihilators.
+
+For arbitrary $f_i$ perturb each one modulo $\mathfrak m^N$
+to a system of parameters. Successively avoid the finitely
+many minimal primes of the preceding partial system. Each
+has positive-dimensional quotient before the last choice,
+so the forbidden affine subspaces of $\mathfrak m^N$ are
+proper and their finite union cannot exhaust it. The result
+holds modulo every $\mathfrak m^N$ for the original inputs,
+hence holds by Krull intersection.
+\end{proof}
+
+\begin{corollary}[No compression by increasing length]\label{nocomp}
+A test preserving $(x_1\cdots x_s)^{P-1}$ in $L_s(P)$
+has width at least $s$ and length at least $P^s$. Both
+minima are attained simultaneously. In particular an
+injection of this algebra into an arbitrary local Artin
+test over $k$ cannot decrease embedding dimension.
+\end{corollary}
+\begin{proof}
+Use (14) for $d<s$ with $w=x_{d+1}$, then multiply by
+the remaining factors. The length bound follows by the
+socle argument. The identity attains both.
+\end{proof}
+
+This result does not say that the tangent map of the
+injection has full rank. Sending $x_i$ to $u_i^2$ in
+$L_s(2P)$, using the same truncated polynomial notation
+for arbitrary bounds, gives zero on cotangent spaces and
+preserves the product.
+
+\begin{theorem}[The entire kernel at the first power]\label{allwidth}
+In $L_s(p)$ the functions lost on all tests of width at
+most $d$ form precisely
+\[
+                    (x_1,\ldots,x_s)^{d(p-1)+1}.            \tag{15}
+\]
+Linear substitutions into $L_d(p)$ suffice. The minimum
+width detecting a nonzero function of least total degree
+$r$ is $\lceil r/(p-1)\rceil$, allowing the field in
+width zero. The same formula uses the least degree among
+the entries of a matrix.
+\end{theorem}
+\begin{proof}
+For the upper degree vanishing take the space of elements
+$z$ of a test satisfying $z^p=0$. It is a vector space.
+By (14), $d$ groups of $p-1$ identical elements, followed
+by one more element, have zero product. Polarize each
+group separately by substituting a linear combination
+and extracting its squarefree coefficient. Each factorial
+$(p-1)!$ is invertible and the field is infinite. This
+gives the vanishing for arbitrary factors.
+
+Conversely distribute the $r\le d(p-1)$ occurrences of
+variables in one nonzero monomial among $d$ boxes of
+capacity $p-1$. Substitute $x_i=\sum_j a_{ij}u_j$
+with independent scalar parameters. The prescribed
+allocation contributes a monomial in the $a_{ij}$ whose
+row sums recover the input and whose column sums give a
+surviving output. Its multinomial coefficients are units
+since all input exponents are less than $p$. No other
+input can cancel it. Specialize over $k$.
+\end{proof}
+
+For example in characteristic three, $x_1^2x_2x_3$
+needs two parameters, and $x_1^2x_2^2x_3$ needs three.
+The latter has degree five, one step short of the socle.
+In general the restriction kernel already starts
+$p-2$ degrees below the socle when just one parameter
+is omitted. Equivalently, if $J$ is any ideal in $S$,
+polarizing (14) gives $J^{d(p-1)+1}\subseteq J^{[p]}$.
+Over $S/J^{[p]}$ the same argument uses the identity
+of the theorem in $S$, so no primary hypothesis is needed.
+The maximal ideal gives equality of the threshold in
+the worst case.
+
+\subsection*{What changes at higher Frobenius powers}
+\begin{proposition}\label{digits}
+The monomial $x^\alpha$ in $L_s(P)$ is detected by a
+linear substitution into $L_d(P)$ exactly when
+\[
+ \sum_i\lfloor\alpha_i/p^j\rfloor
+                \le d(P/p^j-1)\quad(0\le j<a).             \tag{16}
+\]
+For arbitrary tests the inequality at $j=a-1$ is still
+necessary. More generally, at any $j$ a monomial with
+$d$ exponents at least $P-p^j$ and another at least $p^j$
+is lost on all tests of width $d$.
+\end{proposition}
+\begin{proof}
+Expand each power by base-$p$ digits using Frobenius.
+Each digit supplies that many indivisible pieces of size
+$p^j$. In a box of capacity $P-1$ the available units
+of size $p^j$ number $P/p^j-1$. Pack largest first.
+Previously placed larger pieces subtract exactly their
+size in these units, so (16) is also sufficient. The
+coefficient argument of (15) applies digit by digit,
+since the digits sent from one row to one box have no
+carry. For general tests apply (15) to the $p^{a-1}$st
+powers, or (14) to the $p^j$th powers at exponent $P/p^j$.
+\end{proof}
+
+Equal total degree can conceal different widths. In characteristic two
+with $P=4$, both $x_1^2x_2^2x_3^2$ and
+$x_1^3x_2^3$ have degree six. Only the second survives
+in width two, even allowing arbitrary tests. The next argument eliminates
+the linear restriction through width three. For the general
+proof one can go directly to \S\S15--16.
+
+\begin{theorem}[Nonlinear tests through width three]\label{three}
+For $d\le3$ and every $P=p^a$, (16) is necessary and
+sufficient for detection in arbitrary width-$d$ tests
+of a monomial. A polynomial survives exactly when one
+of its terms does. Equivalently, linear substitutions
+already give the entire test kernel in these widths.
+\end{theorem}
+\begin{proof}
+The key containment for any ideal $J$ in
+$S=k[[u_1,\ldots,u_d]]$ is
+\[
+                  J^{d(P-1)+1}\subseteq J^{[P]}.            \tag{*}
+\]
+First replace $J$ by $J+\mathfrak m^N$ and pass back by
+Krull intersection. A proper primary ideal of finite
+colength is a finite intersection of ideals with Artin
+Gorenstein quotients. Indeed for each member $\alpha$
+of a basis of the dual of $S/J$ take the radical of
+the multiplication pairing $\alpha(xy)$, omitting zero
+functionals. Their intersection is zero in the quotient.
+Flatness of Frobenius preserves finite intersections, so
+it suffices to prove (*) for these Gorenstein ideals.
+In dimension at most two they are parameter ideals.
+For dimension two the minimal free resolution has length
+two and final rank one by the socle calculation of top
+Tor using the parameter Koszul complex. Alternating ranks
+give two generators. Pigeonholing proves (*) for every
+ideal generated by at most $d$ elements.
+
+In dimension three use the Buchsbaum--Eisenbud structure
+theorem \cite{BE}. The ideal is generated by the
+submaximal Pfaffians of an odd alternating matrix.
+Prove (*) before substituting its entries. For the generic
+alternating matrix of size $l=2r+1\ge3$ in a polynomial
+ring let $U$ be its submaximal Pfaffian ideal.
+Its zero set has rank at most $l-3$ and is irreducible
+of codimension three. Indeed choose a three-plane in the
+kernel and an alternating form on the quotient. The
+generic kernel is exactly this plane, and
+$3(l-3)+\binom{l-3}{2}=\binom l2-3$. The grade-three
+Pfaffian resolution \cite{BE} gives unmixedness.
+On inverting a principal Pfaffian of size $l-3$ the
+remaining alternating block after elimination has size
+three, and its three entries generate $U$ there.
+For $l=3$ take the empty Pfaffian to be one.
+
+The inverted element is regular modulo $U$ and remains
+regular modulo $U^{[P]}$ by Frobenius flatness (first
+for its $P$th power). Thus the three-generator containment
+on this open holds globally by cancellation. Substitution
+of the actual entries preserves this ideal containment
+without a flatness requirement. This proves (*).
+
+In a test lift the images $f_i$ of the variables to $S$.
+If the $j$th inequality fails, apply (*) to the ideal
+generated by the $f_i^{p^j}$ at exponent $P/p^j$.
+The monomial is then in $(f_i^P)$ and vanishes.
+Sufficiency for polynomials follows from the independent
+scalar parameters in Proposition~\ref{digits}.
+\end{proof}
+
+In all dimensions the same reduction shows that a failure
+of (*) would force an Artin Gorenstein quotient which
+cannot be obtained by substituting in an unmixed, generically
+complete intersection ideal of height $d$ in a polynomial
+ring. Indeed the preceding localization argument works
+at every minimal prime of such an ideal. A counterexample
+would therefore obstruct a way of presenting the algebra
+itself.
+
+\section{Sharp width on the tame frame}
+
+The problem at a collision is that splitting into characters
+is unavailable over the test. A generic computation alone
+could miss a cheaper experiment centered on the boundary.
+We turn a generic product into a global one before testing.
+
+\begin{lemma}[Clearing the power relations]\label{clear}
+Let $R$ be a finite type $k$-algebra, $\mathfrak p$ a
+minimal prime, and $D=R_{\mathfrak p}$ Gorenstein.
+Suppose a finite local \'etale extension $D'$ contains
+$z_1,\ldots,z_s$ with $z_i^P=0$ and
+$(\prod z_i)^{P-1}\ne0$. If a matrix $B$ over $R$ has
+annihilator $\mathfrak p$ and nonzero generic image,
+some $g\notin\mathfrak p$ makes $gB$ vanish over every
+test of width less than $s$.
+\end{lemma}
+\begin{proof}
+Choose a basis $e_j$ of $D'$ over $D$ lifting a basis
+of the finite separable residue extension. The $e_j^P$
+also form a basis. Indeed a finite separable field
+extension is linearly disjoint from the purely inseparable
+extension adjoining $P$th roots of the base, so the powers
+remain independent on residue fields. Thus the coefficients
+of $z_i$ in this basis have $P$th powers zero in $D$.
+There are $s$ linear combinations of these coefficients
+over $k$ whose product of last powers is nonzero in $D$.
+Otherwise the polynomial in independent scalar weights
+would vanish identically since $k$ is infinite, contradicting
+evaluation at the $e_j$ upstairs.
+
+Represent the combinations by fractions and multiply each
+by a denominator outside the prime, then by one more such
+factor to make its $P$th power zero in $R$. Call the
+resulting product of last powers $b$. Every nonzero ideal
+of $D$ contains its socle. The entries of $B$ belong to
+that socle, so clearing denominators again gives
+$gB$ with entries in $bR$. Now apply Corollary~\ref{nocomp}
+in the test itself. No decomposition of that test is used.
+\end{proof}
+
+\begin{theorem}[Width and length together]\label{framewidth}
+For tame $q\equiv1\bmod p$, including $p=2$, the least
+uniform width detecting bundle maps on the rank-$n$ frame
+or its quotient is exactly $n$. Every nonzero map can be
+detected with width at most $n$ and length at most $c(n)$
+simultaneously. For each partition $\lambda$ of length $s$
+there is an equivariant map with annihilator
+$\mathfrak p_\lambda$ requiring both width at least $s$
+and length at least $H_\lambda$. Its minimum length is
+$H_\lambda$. On the singleton component both bounds are
+sharp for the same map.
+\end{theorem}
+\begin{proof}
+In \S6 the detecting ring $\bigotimes C_{r_i}$ has at
+most $\sum r_i=n$ generators for its maximal ideal.
+For the converse use the generic coprime factorization
+of $\Phi$ in Lemma~\ref{generic}. Ordering its coprime
+blocks requires only a finite separable residue extension.
+In fact their idempotents are unique lifts of the
+idempotents of the finite algebra generated by $\Phi$
+after separable extension. Purely inseparable extension
+cannot split a local factor further. Over the resulting
+local \'etale algebra put
+\[
+             z_i=\det(S|_{V_i})-1,\qquad P=m=(q-1)_p .
+\]
+The relation gives $z_i^m=0$ since the determinant is
+a $(q-1)$st root of unity reducing to one. Their product
+of last powers survives. On the smooth chart it suffices
+to check this separately in each $C_r$. A divisor with
+one root $t$ and $r-1$ roots zero is fixed over $k[t]/t^m$,
+and the determinant minus one on it is $t$. This also
+works when $p$ divides $r$.
+
+Apply Lemma~\ref{clear} to $B_\lambda$. Restore equivariance
+with the finite-dimensional span of the translates of $g$
+as in Corollary~\ref{both}. The new map factors entrywise
+through the old one, preserves its generic image, and so
+has the stated minimum length by \S6. It still vanishes
+on block tests of size less than the largest part.
+For $\lambda=(1^n)$ the attaining ring is $L_n(m)$.
+\end{proof}
+
+For odd $p$ this one map forces both universal maxima,
+$n$ and $m^n$. In particular the width cost grows without
+bound even when arbitrarily long test rings are free.
+Under the promise of vanishing on size-$b$ sums, the
+partition $(b+1,1^{n-b-1})$ forces width at least $n-b$
+at the sharp length bound of (11), and even without a
+length bound. The exact width with this promise may be
+larger.
+
+\subsection*{A numerical invariant for other families}
+For a generic Artin Gorenstein ring $D$ in characteristic
+$p$ put $N=\ker(x\mapsto x^p)$ and
+$\nu=\max\{j:N^j\ne0\}$. Then the uniform width required
+on the ambient affine scheme is at least
+$\lceil\nu/(p-1)\rceil$. Indeed choose a nonzero product
+of $\nu$ elements of $N$, clear denominators as above,
+and multiply it into the generic socle. Clear the
+annihilator relations for the prime as in \S7.
+Polarization in (15) kills the resulting nonzero function
+on every narrower test. For $\nu=0$ the bound is vacuous.
+This argument uses the actual products of nilpotent
+elements. Counting their tangent classes would lose the
+injections with zero tangent map in \S10.
+
+\section{Why finding a component does not generate its module}
+
+We now address the second question of \S9. Work in the
+bounded derived category of coherent modules on the frame.
+Let $\mathcal T$ be the thick subcategory generated by
+$V,\cJ_1,\ldots,\cJ_{n-1}$, allowing tensor products
+with arbitrary perfect complexes. This specifies the
+operations. In particular taking the image of an arbitrary
+map is an additional operation.
+
+\begin{theorem}[The determinant obstruction]\label{nongeneration}
+For every tame partition $\lambda$, no coherent module
+whose localization at $\mathfrak p_\lambda$ is a nonzero
+vector space over the residue field belongs to
+$\mathcal T$. This excludes $M_\lambda$, $J_\lambda$,
+the double annihilator in (9), and the reduced component
+ring. The exclusion also holds equivariantly.
+\end{theorem}
+\begin{proof}
+Use the flat generic chart of \S4 and select any one
+factor $C_r$. Over the field of free chart parameters
+write
+\[
+              \delta=\det(1+T|_{V_i})-1,\qquad
+              A=k[\delta]/\delta^m
+\]
+with the same field extension understood on $A$.
+The one-variable ring embeds by the single moving root
+used in \S11. We show that every nonzero cyclic image
+on the chosen block is free over $A$.
+
+Here is a direct proof avoiding any restriction on $p$
+relative to $r$. Present $D_{r,a}$ by (1), with $a\le r$.
+Let $U$ be the product of $1+$root over the entire marked
+divisor, so $\delta=U-1$. Evaluating the difference
+in (1) at $Z=-1$ gives, up to a sign and the unit from
+the cancelled intermediate roots, $U-U^q$. This is a
+unit times $\delta^m$. Evaluation is a linear combination
+of the defining equations with a unit coefficient.
+Consequently $\delta^m$ can replace one regular generator.
+In the quotient by the remaining generators $\delta^m$
+is regular and the quotient by it is Artin. Thus this
+one-dimensional complete ring is finite free over
+$k[[\delta]]$. Indeed lifts of a basis modulo $\delta$
+generate by successive approximation, and torsion
+freeness gives freeness. Reducing modulo $\delta^m$
+proves the assertion. The same evaluation on $P-f_*P$
+gives the assertion for $C_r$ itself.
+
+The other blocks contribute free copies in the selected
+factor. Hence after restriction of scalars every generator
+becomes perfect over $A$. This property persists under
+triangles and retracts. Tensoring with a perfect complex
+on the localized frame uses only finite free terms and
+retracts, so it preserves the property as well. A nonzero
+sum of residue fields is not perfect over $A$. Its minimal
+resolution repeats multiplication by $\delta$ and
+$\delta^{m-1}$ forever. Smooth localization at the generic
+chart carries the hypothesized module to just such a sum
+since the maximal ideal extends to the maximal ideal.
+Forgetting equivariance preserves the allowed operations.
+\end{proof}
+
+This also gives a positive construction of the missing
+operation on the generic chart. In a cyclic block with
+$p\nmid r$ the last image is $D_{r,r}=k[t]/t^{d_r}$.
+For odd $p$, $d_r=m$ and $U-1$ has linear term $rt$.
+The same holds for odd $r$ at $p=2$. Thus this image is
+one free copy of $A$, and the image of multiplication
+by $\delta^{m-1}$ on it is exactly its residue line.
+The cone of that multiplication remains perfect over $A$.
+Its individual image need not. This is a concrete reason
+that identifying objects by their support and closing
+under cones can miss the desired object.
+
+\section{A test at a collision}
+
+Keep the tame equation and work on the frame. At a closed
+point use the matrix relator $F=\Phi S\Phi^{-1}-S^q$.
+For a nonzero constant matrix $C$ test projective dimension
+of $\cJ_b$ over the completed smooth ambient modulo
+$H_C=\tr(CF)$. We call $C$ bad when this dimension is
+infinite. This uses the additive normalization of the
+matrix difference. Write $S_0$ for the residual matrix.
+
+\begin{theorem}[A global exclusion]\label{exclude}
+At every point, even with no cyclic vector or separation
+of eigenvalues, a bad $C$ must satisfy
+\[
+                          \tr(CS_0^q)=0.                    \tag{17}
+\]
+The same exclusion holds for any ordinary tensor product
+of the successive images and their dual modules.
+\end{theorem}
+\begin{proof}
+Write $S=sW$, normalizing one entry of $W$ to one at
+a position where $S_0$ has nonzero entry. Use $y=s^m$
+as an independent coordinate downstairs. The completed
+ambient upstairs is finite free of rank $m$ over that
+downstairs by the power series basis in $s-s_0$.
+With $h=(q-1)/m$, the relator divided by $s$ is the
+pullback of
+\[
+                F'=\Phi W\Phi^{-1}-y^h W^q .
+\]
+Locally the matrix equations suffice by \S4. All powers
+$E_b$ are divisible by $m$. Thus their images descend
+by flat base change from the images of
+$(yW^m-I)^{E_b/m}$ on the downstairs equation scheme.
+Tensor products commute with base change and duals
+do also here by flatness and finite presentation.
+
+If (17) fails then the $y$ derivative of $\tr(CF')$
+is a unit since $h$ is prime to $p$. Its hypersurface
+downstairs is regular, so the descended finite module
+has finite projective dimension there. Pull back a finite
+free resolution along the flat map of hypersurfaces.
+This proves the exclusion.
+\end{proof}
+
+\begin{corollary}
+When $p$ does not divide $n$, even adjoining all ordinary
+tensor words in these modules and their duals before
+taking the thick closure cannot produce the reduced
+component modules of \S12.
+\end{corollary}
+\begin{proof}
+Use $H=\det(\Phi S\Phi^{-1})-\det(S^q)$ instead.
+After division by $s^n$ its downstairs expression is
+$\det W-y^{hn}(\det W)^q$, with invertible $y$ derivative.
+Upstairs it is a unit times $(\det S-1)^m$. The same
+descent proof gives finite projective dimension over this
+hypersurface. Locally $\det S-1$ is a smooth coordinate
+of the ambient. The hypersurface is flat over the
+truncated polynomial ring in that coordinate. A nonzero
+finite module on the reduced component is killed by this
+coordinate and cannot have finite flat dimension over
+the truncated ring, by the periodic resolution in \S12
+tensored with that module. This applies at any closed
+point where it is nonzero.
+\end{proof}
+
+\begin{theorem}[The rank-one part at a multiple collision]\label{collision}
+Let $p$ be odd, $\Phi_0$ scalar and $T_0$ of type
+$(2^s)$, so $n=2s$. Choose a decomposition with
+\[
+                 T_0=\begin{pmatrix}0&I_s\\0&0\end{pmatrix}.
+\]
+For $\cJ_1$ the bad directions contain all
+$\left(\begin{smallmatrix}0&B\\0&0\end{smallmatrix}\right)$
+with $\operatorname{rank}B=1$, and are contained in
+\[
+            \left\{\begin{pmatrix} A&B\\0&A\end{pmatrix}
+                                \ \middle|\ \tr A=0\right\}.
+                                                               \tag{18}
+\]
+In particular the rank-one part is exactly as stated, and
+each such direction is a limit from separated cyclic blocks.
+\end{theorem}
+\begin{proof}
+If the differential of $H_C$ is nonzero, its hypersurface
+is regular. Varying $\Phi$ at a scalar forces $C$ to
+commute with $T_0$ for any bad direction. This gives the
+displayed block form. Now $S_0^q=S_0$ and (17) gives
+$2\tr A=0$. A nonzero $A$ forces rank at least two.
+
+First take $B$ a projection onto one coordinate line.
+Keep $T_0$ fixed and let $\Phi$ act by distinct scalars
+on its two-dimensional blocks. These are points of the
+frame since $T_0^2=0$. We check infinite projective
+dimension on this separated locus in the original ambient.
+Order the coprime residual factors of $\Phi$, choose
+bases varying locally on the summands, and use block
+coordinates for $T$. The off-diagonal equations eliminate
+the off-diagonal blocks of $T$. Indeed their derivative
+there is an invertible scalar difference of eigenvalue
+ratios from one, plus a nilpotent operator from the higher
+terms of $f$. The latter is a polynomial without constant
+term in commuting nilpotent left and right multiplications.
+Setting the off-diagonal blocks to zero solves the equations,
+so their entries themselves can serve as generators.
+These calculations in completed coordinates leave the
+free parameters of the decomposition unchanged.
+
+The selected summand of $\cJ_1$ is a cyclic module over
+the ambient at this point. In its block the two roots
+are $t,t$ with $t^m=0$ by (5), and the first coefficient
+$-2t$ generates that ring. Its defining ideal in the smooth
+ambient is a regular sequence. To see this, put $T$ in
+companion form with a fixed cyclic vector. The equation
+on the first column determines the second column of
+$\Phi$ from the first. The remaining condition is equality
+of characteristic polynomials, since the first column
+and its image under $f(T)$ form a basis. In place of
+those two coefficient equations the selected module sets
+the discriminant to zero and the $m$th power of the first
+coefficient to zero. The other blocks retain their full
+regular sequences, together with the eliminated variables.
+
+Write $K$ for this module ideal. In $K/\mathfrak m K$ the
+class of $H_C$ is zero. Indeed the derivative of the
+constant coefficient of the characteristic polynomial
+of a two by two matrix at $T_0$ on the selected block
+is $D\mapsto-\tr(T_0 D)$. Thus up to sign the class is
+that of the constant coefficient difference for that
+block, by expanding the determinant in the matrix
+relator. In the varying decomposition the off-diagonal
+coefficients vanish at the point and contribute only
+$\mathfrak m K$. On the discriminant locus the coefficient
+difference is $t^2-f(t)^2$, divisible by $t^{m+1}$.
+Its coefficient on the discriminant generator has zero
+residue since the difference has no linear part in the
+characteristic coefficients, as in \S8. This proves the
+claim. The minimal resolution argument of \S8 gives
+infinite projective dimension for the summand.
+
+To justify passage to the limit, the locus of finite
+projective dimension is open in the frame times the
+nonzero direction space. Here are details for the
+dependence on $C$. On the universal hypersurface use
+the module pulled from the frame by adjoining the direction
+parameters. It is flat over those parameters. The ambient
+hypersurface is also flat there locally at each point in
+question, by the local criterion for flatness since the
+specialized nonzero equation is regular in the smooth
+ambient. Nonzeroness follows from independence of the
+regular generators of \S4. A free resolution therefore
+specializes to a resolution, minimal over the local ring
+if chosen minimal there. Finiteness at a fibre point is
+equivalent to finiteness over the total local ring.
+The latter is open by local freeness of a sufficiently
+high syzygy. Completion does not change this test.
+
+Now coalesce the scalars. Simultaneous conjugation by the
+same change of basis on both halves and scaling the
+direction give every rank-one $B$ with nonzero trace.
+These are dense among rank-one matrices by the outer
+product parametrization. Closedness gives the rest.
+\end{proof}
+
+For two blocks (18) gives an explicit remaining question.
+Does $B=I_2$ with $A=0$ give infinite projective dimension?
+It is a sum of two bad directions and cannot be a limit
+of rank-one directions. Neither addition of bad directions
+nor passage from the support of a module to its entire
+set of bad directions is justified by the preceding proofs.
+
+\section{What the failure now determines}
+
+Three answers to the same failure can be read separately.
+The first erased power determines an orbit segment and a
+union of components. Taking the last powers on different
+slots isolates one component. Carrying out that last
+operation inside a category requires care. The determinant
+calculation detects a genuine difference between forming
+cones and retaining individual images.
+
+For a test designer (14) gives a different use of a
+vanishing map. Each independent truncated coordinate has
+a last power. Observe their product once and every
+description by fewer parameters is ruled out, even
+descriptions with arbitrarily complicated equations.
+The experiment need not remember the original names
+of the parameters or preserve their first derivatives.
+
+Two remaining problems are to decide the
+rank-two direction just displayed and to compute the sharp
+width with a block-vanishing promise beyond the bounds of
+\S11, a separate question from the one resolved in \S\S15--16.
+The question of extending (16) to all widths can be
+posed without matrices. Is $J^{d(P-1)+1}\subseteq J^{[P]}$
+for all ideals in $k[[u_1,\ldots,u_d]]$? An affirmative
+answer for all $P$ implies the necessity of (16) by
+using the $p^j$th powers at each smaller exponent.
+Conversely failure produces a surviving product of
+$d(P-1)+1$ generators modulo $J^{[P]}$, still surviving
+after truncation by a sufficiently high maximal ideal
+power, which defeats (16) at $j=0$.
+
+
+\subsection*{Checks for the continuation}
+The same script expands generic linear substitutions by
+ordinary multinomial coefficients and compares them with
+(16) for all $11{,}642$ input monomials in four examples.
+It also multiplies nonlinear ideals modulo Frobenius
+powers in widths two and three, including a five-generator
+Gorenstein example. These are finite checks of the
+arithmetic. They do not check the geometric arguments
+of \S\S11--13.
+
+
+\section{The containment in every dimension}\label{full}
+
+The answer to the last question of \S14 is yes. The key
+is to ask what the $P$ copies in a Frobenius power should
+be copies \emph{of}. We take copies of a free resolution.
+Keeping their permutations allows two different calculations
+of the same module. In one calculation only constant tensors
+survive. In the other, the number of possible homological
+degrees gives exactly the exponent in the question.
+
+\begin{theorem}[A bound by projective dimension]\label{pd}
+Let $R$ be a commutative Noetherian local ring of
+characteristic $p>0$, $M$ a nonzero finite module of finite
+projective dimension $c$, and $P=p^a$ with $a\ge1$. Write
+$F^{a*}$ for extension of scalars along $r\mapsto r^P$.
+Then
+\[
+                 (\Ann_R M)^{c(P-1)+1}F^{a*}M=0.             \tag{19}
+\]
+In particular if $J$ is a proper ideal with
+$\operatorname{pd}_R(R/J)=c<\infty$, then
+\[
+                       J^{c(P-1)+1}\subseteq J^{[P]}.        \tag{20}
+\]
+In a regular local ring of dimension $d$ one can always
+use $d$ in place of $c$. In a power series ring the ideal
+of the first $c$ variables attains the exponent for
+$1\le c\le d$.
+\end{theorem}
+
+Here $J^{[P]}$ is generated by the individual $P$th powers.
+The ordinary power on the left allows all mixed products.
+There is no restriction on the number of generators of $J$.
+For the application to (16) one only needs the power series
+case over $k$. We give the details of the comparison, since
+a permutation argument using an average over the group
+would fail in precisely this characteristic.
+
+\subsection*{A periodic complex that keeps only constant words}
+We can adjoin $a$ indeterminates to $R$ and localize at
+the extension of its maximal ideal. This faithfully flat
+local extension contains $\mathbb F_p(t_1,\ldots,t_a)$.
+Free resolutions, their matrices raised entrywise to $P$th
+powers and the desired annihilation by the original ideal
+all commute with this extension. Write $R$ for the enlarged
+ring during the proof.
+
+Index $P$ slots by the additive group $E=(\mathbb F_p)^a$.
+Let $g_i$ act by translation by the $i$th basis vector.
+Use the operator
+\[
+                      u=\sum_i t_i(g_i-1),\qquad u^p=0 .
+\]
+For an $E$-module $W$ put a copy of $W$ in every vertical
+degree $j\in\mathbb Z$, with differential to $j-1$
+alternately $u$ and $u^{p-1}$, using $u$ at even $j$.
+This is the periodic calculation for a generic shifted
+cyclic subgroup. We need only the following elementary
+property.
+
+\begin{lemma}\label{orbit}
+On a transitive permutation module $R[E/H]$ with $H$
+proper the periodic complex is exact. On a trivial
+module both differentials are zero.
+\end{lemma}
+\begin{proof}
+For $r=\dim_{\mathbb F_p}(E/H)>0$ the group ring of the
+quotient is $R[v_1,\ldots,v_r]/(v_1^p,\ldots,v_r^p)$,
+using basis elements minus one. The image of $u$ has
+nonzero linear part over the rational function field,
+since the images of the basis of $E$ span the quotient.
+Complete that linear part to a basis and use $u$ as
+the first new variable. The change is invertible by the
+finite degree filtration, since its linear part is
+invertible and all new variables have $p$th power zero.
+The module is free over $R[u]/(u^p)$, where the asserted
+exactness follows on the power basis. The trivial case
+is immediate.
+\end{proof}
+
+\subsection*{The differential across the empty columns}
+Let $C$ be a bounded complex of finite free modules in
+nonnegative homological degrees with chosen homogeneous
+bases. Put $D=C^{\otimes_R P}$, with the usual tensor
+differential $\partial$ and signed permutation action.
+Form the double complex with horizontal degree $i$ given
+by $D_i$ and the preceding periodic complex vertically.
+The total differential is $\partial+(-1)^i d_v$. The
+horizontal range is finite. In each total degree there
+are only finitely many terms, and both filtrations are
+finite there. In particular the two spectral sequences
+converge with no completion issue.
+
+\begin{lemma}[The diagonal differential]\label{diag}
+Taking vertical homology first gives zero except in
+columns $i=Pb$, where in every vertical degree there
+is one copy of $F^{a*}C_b$. The first possible differential
+$d_P$ from $(Pb,j)$ to $(P(b-1),j+P-1)$ is the entrywise
+$P$th power of the matrix of $\partial_C$ times a unit
+depending only on the degrees and the chosen periodic
+operator.
+\end{lemma}
+\begin{proof}
+A basis word has a signed permutation orbit. Its stabilizer
+acts trivially on its line, since a $p$-group has no
+nontrivial sign character for odd $p$ and signs coincide
+in characteristic two. Choosing signs on the orbit by
+transport therefore gives an ordinary permutation module.
+Only constant words have stabilizer $E$. Lemma~\ref{orbit}
+leaves exactly the classes $[x^{\otimes P}]$ for basis
+elements $x$ of $C_b$. A chain map acts on these columns
+by raising its matrix entries to the $P$th power. Indeed
+the mixed words drop out and a constant word has the
+indicated coefficient. This identifies the columns
+functorially, including under changes of basis.
+
+The differential $d_r$ has bidegree $(-r,r-1)$, so
+there is no intervening differential for $1\le r<P$.
+To find $d_P$ take the two-term disk
+$R e_b\to R e_{b-1}$ with differential one, $b\ge1$.
+Its tensor power is contractible as an ordinary complex
+by contracting the first slot. Taking horizontal homology
+first therefore gives zero total homology. On the other
+calculation there are just two columns. The sole possible
+differential between them must be an isomorphism in every
+vertical degree. Denote its scalar by $\epsilon_{b,j}$.
+For every basis vector $x\in C_b$ the map of complexes
+sending $e_b$ to $x$ and $e_{b-1}$ to $\partial_C x$
+is defined over $R$. Its tensor power commutes with the
+whole group action. Naturality gives
+\[
+ d_P[x^{\otimes P}]
+       =\epsilon_{b,j}\sum_y(\partial_C)_{yx}^{P}
+                                      [y^{\otimes P}].
+\]
+In particular no combinatorial factorial is being divided
+out. The contractibility used here needs no equivariant
+contracting homotopy.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pd}]
+Choose $C$ a free resolution of $M$ of length $c$.
+The complex with differential matrices raised entrywise
+to $P$th powers resolves $F^{a*}M$. This is the
+Peskine--Szpiro acyclicity theorem \cite{PS}. For
+$k[[u_1,\ldots,u_d]]$ with $k$ perfect it follows at once
+from freeness over the subring of $P$th powers, and exactness
+persists under the preliminary scalar extension.
+By Lemma~\ref{diag} the page after $d_P$ consequently has
+only the column $i=0$, with $F^{a*}M$ in every vertical
+degree. Unit multiples on each arrow do not affect
+kernels or images. There are no possible further
+differentials. In each total degree the homology is
+therefore isomorphic as an $R$-module to $F^{a*}M$.
+
+Take horizontal homology first instead. Each copy of
+$H_i(D)$ is killed by $\Ann_R M$ and
+\[
+                       H_i(D)=0\quad(i>c(P-1)).
+\]
+Indeed, for this ordinary homology calculation replace
+the first factor by $M$ via the augmentation. The other
+$P-1$ factors form a bounded free complex, so this is a
+quasi-isomorphism. Its target has the indicated length
+and is termwise killed by $\Ann_R M$. No group action
+on that target is required. Every subsequent page
+consists of subquotients of the first page. Thus each
+total homology module admits a filtration with at most
+$c(P-1)+1$ nonzero factors killed by the ideal.
+Multiplication by the ideal lowers this filtration one
+step, proving (19) after faithfully flat descent.
+
+Now take $M=R/J$. Its Frobenius pullback is $R/J^{[P]}$.
+Regular local rings have global dimension $d$. For the
+claimed sharp examples, the product of the first $c$
+variables each to power $P-1$ survives modulo their
+individual $P$th powers.
+\end{proof}
+
+The proof supplies more information than an annihilating
+exponent. In the scalar extension used above, each layer
+of the filtration is a subquotient of the corresponding
+homology of the derived $P$-fold tensor product. In
+particular any vanishing gaps there shorten the bound
+by the number of missing degrees. Replacing one factor by $M$ for ordinary tensor homology
+saves exactly $c$ degrees from the naive length $cP$.
+
+
+\section{Exactly what a test of given width can see}\label{alltests}
+
+Return to the algebraically closed field $k$ and
+$L_s(P)$ of \S10. For an element $f$ write $w(f)$ for
+the minimum width of a local Artin test on which $f$
+survives, setting $w(0)=+\infty$. In particular $w(f)=0$
+for units. Put $\mathfrak n=(x_1,\ldots,x_s)$ in $L_s(P)$.
+
+\begin{theorem}[The complete test kernel]\label{kernel}
+For every $d\ge0$ and $P=p^a$, arbitrary tests of width
+at most $d$ have the same joint kernel as linear
+substitutions into $L_d(P)$. It is
+\[
+ K_d=\sum_{j=0}^{a-1}
+   \big(\mathfrak n^{[p^j]}\big)^{\,d(P/p^j-1)+1}.           \tag{21}
+\]
+In particular
+\[
+ w(f)=\min_{\alpha\in\Supp f}
+       \max_{0\le j<a}\left\lceil
+       \frac{\sum_i\lfloor\alpha_i/p^j\rfloor}{P/p^j-1}
+                       \right\rceil,                         \tag{22}
+\]
+where the support here consists of the exponent vectors
+in the unique reduced monomial expansion. The same minimum
+over entries computes the width of a matrix.
+\end{theorem}
+\begin{proof}
+Write a test as a quotient of $S=k[[u_1,\ldots,u_d]]$
+and lift the images of the $x_i$ to $f_i\in S$.
+For a fixed $j$ set $J=(f_i^{p^j})$ and $Q=P/p^j$.
+Theorem~\ref{pd} gives
+\[
+                 J^{d(Q-1)+1}\subseteq J^{[Q]}
+                             =(f_i^P)\subseteq\ker(S\to B).
+\]
+Thus every summand of (21) vanishes. A monomial lies
+in the $j$th summand precisely when the $j$th inequality
+of (16) fails. If any term is outside the sum, the
+allocation in Proposition~\ref{digits} gives a nonzero
+coefficient in the generic linear substitution. The
+row sums of its parameter exponents recover the input
+monomial, so the coefficient survives in the polynomial
+as well. Specialize over the infinite field. Solving
+the simultaneous inequalities for $d$ gives (22).
+\end{proof}
+
+This is an equality of kernels. An individual nonlinear
+experiment need not factor through one of the linear ones.
+For example a test may send a variable to a nonzero square
+and be zero on cotangent spaces. Nevertheless if a map
+survives at all, one linear experiment of no greater width
+detects it. Finitely many maps individually detectable
+at the same width can even be detected simultaneously,
+since the corresponding nonempty open sets of scalar
+matrices intersect.
+
+\subsection*{A case beyond the earlier bounds}
+Take $p=2$, $P=4$ and thirteen variables. The squarefree
+product $x_1\cdots x_{13}$ has width five. In width four
+it exceeds the total capacity twelve. The higher digit
+test alone sees no violation at all. No variable occurs
+to its last power, so (14) does not apply directly.
+In width five send successive groups of sizes $3,3,3,3,1$
+to the five variables. In contrast
+$x_1^2\cdots x_6^2 x_7$ has the same degree and width six.
+All six size-two pieces have to occupy distinct slots.
+Both assertions allow arbitrary nonlinear tests of
+unlimited length.
+
+\begin{corollary}[Unequal truncations]\label{mixed}
+Let $P_i=p^{a_i}\ge p$, $P=\max P_i$ and
+$L=k[x_1,\ldots,x_s]/(x_i^{P_i})$. Formula (22) holds
+after replacing each $\alpha_i$ by $\alpha_i P/P_i$.
+It suffices to use substitutions
+\[
+                     x_i\longmapsto
+                  \left(\sum_j a_{ij}u_j\right)^{P/P_i}
+                      \quad\text{in }L_d(P).
+\]
+\end{corollary}
+\begin{proof}
+Embed $L$ in $L_s(P)$ by $x_i\mapsto y_i^{P/P_i}$.
+The stated substitutions prove sufficiency. For necessity
+write a given width-$d$ test as $B=S/I$ as before.
+Pass to $S'=k[[v_1,\ldots,v_d]]$ by $u_j\mapsto v_j^P$.
+This is finite faithfully free, so $B$ injects into
+$B'=S'/IS'$, still local Artin of width at most $d$.
+Each lift $f_i$ now has a $(P/P_i)$th root by perfection
+of the field and the substitution on exponents. These
+roots have $P$th powers zero in $B'$. They extend the
+original test to $L_s(P)$ without losing the observation.
+Apply Theorem~\ref{kernel}.
+\end{proof}
+
+For any local Artin test algebra $B$ of width $d$ this
+imposes restrictions on its internal multiplication.
+For example if $z_i^{P_i}=0$ and $\prod z_i^{\alpha_i}$
+is nonzero, the single observation certifies all the
+lower bounds in (22) with the indicated rescaling.
+Conversely the substitutions above attain their maximum
+among all possible algebras and choices of elements.
+This is an exact cost for a prescribed nonvanishing
+product with the given power relations.
+
+\subsection*{A sharper question than width}
+At minimum width the substitutions give a length bound
+$P^{w(f)}$. It need not be sharp. For $f=x_1$ and
+$P>2$ the dual numbers suffice. More generally for a
+nonzero homogeneous form of positive degree $r<P$, a
+generic line detects it over $k[t]/t^{r+1}$, and length
+$r+1$ is necessary since the map has image in the $r$th
+maximal ideal power. For the last monomial
+Corollary~\ref{nocomp} gives the other extreme.
+Determine the least length at each feasible width
+for general $f$. The equality of kernels in (21) does
+not assert an equality of these finer costs.
+
+
+\subsection*{Checks on the two calculations}
+In \texttt{verify\_missing\_object.py} the disk test builds
+the signed translation operators and solves the successive
+vertical lifting equations of Lemma~\ref{diag}. For
+$P=2,3,4,5,8$ the last horizontal boundary is nonzero
+in both parities of each grading. The shift coefficients
+for $P=4,8$ are a prime-field basis of the corresponding
+finite field, which suffices in Lemma~\ref{orbit}.
+The script also compares all $4^7$ monomials with the
+linear test in width four, finding $11{,}622$ survivors.
+For a nonlinear check in characteristic two take the
+ideal in four variables generated by all six distinct
+pair products and three differences of squares with
+the first square. Modulo the fourth Frobenius powers
+of the generators, products of ten generators span a
+line and all products of eleven vanish. These finite
+checks illustrate the argument. The dimension-independent
+proof is in \S15.
+
+\begin{thebibliography}{9}
+\bibitem{BE} David A. Buchsbaum and David Eisenbud,
+\emph{Algebra structures for finite free resolutions, and
+some structure theorems for ideals of codimension 3},
+American Journal of Mathematics \textbf{99} (1977), 447--485.
+\bibitem{Goto} Shiro Goto, \emph{Integral closedness of
+complete-intersection ideals}, Journal of Algebra
+\textbf{108} (1987), 151--160.
+\bibitem{Torus} Jason Gray, assisted by OpenAI Astra,
+\href{https://github.com/Jason1649/Math/blob/79ae2ca0df7ec5976a271ce46c3c7d1f4b6171d6/organization/eidetic-langlands/The-Map-Lost-on-the-Torus.tex}{\emph{The map lost on the torus}},
+especially \S\S1--4 and 12, December 2026.
+\bibitem{PS} Christian Peskine and Lucien Szpiro,
+\href{https://doi.org/10.1007/BF02685877}{\emph{Dimension
+projective finie et cohomologie locale}}, Publications
+Math\'ematiques de l'IH\'ES \textbf{42} (1973), 47--119.
+\bibitem{Shotton} Jack Shotton,
+\emph{Generic local deformation rings when $\ell\ne p$},
+\href{https://arxiv.org/abs/2007.13397}{arXiv:2007.13397}.
+\end{thebibliography}
+\end{document}
