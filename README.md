@@ -2,6 +2,8 @@
 
 **Research drafts · December 2026 · Jason Gray.** The original author and AI-assistance acknowledgments are retained in the manuscripts. This repository consolidates selected papers on local representation-theoretic reconstruction, integral Hom lattices, tame block comparison, and local detection. The package is for mathematical review, not an assertion of peer review or independent priority.
 
+**26 December correction:** [Paper 22, Theorem A(1) — global ordered-torus target](PAPER-22-RING-CORRECTION-2026-12-26.md). The introduction erroneously inverts the Frobenius trace coordinate; §2 uses the intended ring. The original PDF and TeX are preserved.
+
 ## Start here
 
 1. [Paper 22: Scalar Tame GL₂ Categorical Comparison, Integral Fourier Saturation, Local-Field Recovery, and Sharp Local Artin Detection (PDF)](papers/paper-22/Tame-GL2-Categorical-Equivalence-and-Local-Detection.pdf) · [LaTeX](papers/paper-22/Tame-GL2-Categorical-Equivalence-and-Local-Detection.tex). Compact account of three pillars, including the stated Fargues–Scholze, Helm–Moss, and Peskine–Szpiro inputs.
